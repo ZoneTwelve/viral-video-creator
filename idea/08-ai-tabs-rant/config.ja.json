@@ -1,0 +1,429 @@
+{
+  "language": "ja",
+  "character": "ja-tech-streamer-luka",
+  "inputs": "ja-ai-tabs",
+  "badge": "26.12.02配信",
+  "faceFocus": 28,
+  "menu": {
+    "title": "Model",
+    "auto": "Auto mode",
+    "autoNote": "Matches your task with the right model.",
+    "section": "Recommended",
+    "more": "More models",
+    "models": [
+      {
+        "name": "GPT-6.2 Astra",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "by": "openai"
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "by": "google"
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "by": "google"
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "by": "google"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "by": "deepseek"
+      }
+    ],
+    "moreModels": [
+      {
+        "name": "Claude Fable 5.1"
+      },
+      {
+        "name": "Claude Fable 5"
+      },
+      {
+        "name": "Claude Opus 5"
+      },
+      {
+        "name": "Claude Opus 4.6"
+      },
+      {
+        "name": "Claude Sonnet 5"
+      },
+      {
+        "name": "Claude Sonnet 4.6"
+      },
+      {
+        "name": "Claude Haiku 5.5"
+      },
+      {
+        "name": "GPT-6 Astra"
+      },
+      {
+        "name": "GPT-6.1 Sol"
+      },
+      {
+        "name": "GPT-6 Sol"
+      },
+      {
+        "name": "GPT-6 Luna"
+      }
+    ]
+  },
+  "takes": [
+    {
+      "id": "a-tabs",
+      "say": "いや、使い分けろって言うけどさ。文章はこのAI、コードはあのAI、調べものはまた別。気づいたらタブだらけ。タブ開きすぎなんよ。",
+      "direction": "Mildly fed up, not angry. Lists the three tools flatly with a small tilt of the head, then delivers the last sentence as a dry aside with a faint smirk."
+    },
+    {
+      "id": "b-which",
+      "say": "で、みんな言うのよ、結局どれ使えばいいのって。YouMindで選べるモデル、二十一個あるんだよ。",
+      "direction": "Quotes the question with gentle sympathy, then states the number plainly with one raised eyebrow.",
+      "start": 0.25
+    },
+    {
+      "id": "c-menu",
+      "say": "しかもタブじゃなくて、ひとつのメニューに全部並んでるのよ。",
+      "direction": "Matter-of-fact, glancing down-left at her second monitor as if reading the menu off it.",
+      "start": 0.55
+    },
+    {
+      "id": "d-auto",
+      "say": "決められない人はオートモード。タスクに合うモデルを選んでくれるって書いてある。タブ、閉じな。",
+      "direction": "Calm, reading the description aloud, then looks back at the lens and says the last two words quietly with a half-smile."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-quote",
+      "take": "a-tabs",
+      "seconds": 2.15,
+      "panel": {
+        "kind": "post",
+        "chip": "よく見るアドバイス（イメージ）",
+        "name": "AI活用アカウント",
+        "handle": "@example（イメージ）",
+        "text": "AIは用途ごとに\n==使い分けるのが正解==。"
+      },
+      "captions": [
+        {
+          "text": "いや{使い分けろ}って言うけどさ",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "02-list",
+      "take": "a-tabs",
+      "seconds": 6.35,
+      "panel": {
+        "kind": "art",
+        "chip": "イメージ画像",
+        "pop": true,
+        "tabs": [
+          "文章AI",
+          "コードAI",
+          "検索AI",
+          "画像AI",
+          "要約AI",
+          "翻訳AI",
+          "スライドAI",
+          "動画AI",
+          "議事録AI",
+          "メールAI",
+          "また別のAI",
+          "さっきのAI"
+        ]
+      },
+      "captions": [
+        {
+          "text": "文章はこのAI",
+          "at": 0
+        },
+        {
+          "text": "コードはあのAI",
+          "at": 1.81
+        },
+        {
+          "text": "調べものはまた別",
+          "at": 3.1
+        },
+        {
+          "text": "気づいたら{タブだらけ}",
+          "at": 5.07
+        }
+      ],
+      "cut": 0.5
+    },
+    {
+      "id": "03-slam",
+      "take": "a-tabs",
+      "seconds": 1.55,
+      "panel": {
+        "kind": "art",
+        "chip": "だれでもこうなる",
+        "dark": true,
+        "small": "タブ",
+        "big": "開きすぎ",
+        "tabs": [
+          "文章AI",
+          "コードAI",
+          "検索AI",
+          "画像AI",
+          "要約AI",
+          "翻訳AI",
+          "スライドAI",
+          "動画AI",
+          "議事録AI",
+          "メールAI",
+          "また別のAI",
+          "さっきのAI"
+        ],
+        "bigAt": 0.25
+      },
+      "captions": [
+        {
+          "text": "{タブ開きすぎなんよ}",
+          "at": 0
+        }
+      ],
+      "cut": 0.45
+    },
+    {
+      "id": "04-voice",
+      "take": "b-which",
+      "seconds": 3.35,
+      "panel": {
+        "kind": "mascot",
+        "pose": "shrug",
+        "chip": "よくある声（イメージ）",
+        "quote": "「結局どれ？」"
+      },
+      "captions": [
+        {
+          "text": "で、みんな言うのよ",
+          "at": 0
+        },
+        {
+          "text": "『結局[どれ使えば]いいの』って",
+          "at": 1.4
+        }
+      ]
+    },
+    {
+      "id": "05-count",
+      "take": "b-which",
+      "seconds": 3.7,
+      "panel": {
+        "kind": "art",
+        "chip": "YouMindのモデルメニュー",
+        "pop": true,
+        "compact": true,
+        "dark": true,
+        "tabs": [
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.1 Terra",
+          "Claude Fable 5.2",
+          "Claude Opus 5.5",
+          "Claude Sonnet 5.5",
+          "Gemini 4 Carbon",
+          "Gemini 4 Neon",
+          "Gemini 4 Hydrogen",
+          "DeepSeek V4.1 Flash",
+          "Claude Fable 5.1",
+          "Claude Fable 5",
+          "Claude Opus 5",
+          "Claude Opus 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 4.6",
+          "Claude Haiku 5.5",
+          "GPT-6 Astra",
+          "GPT-6.1 Sol",
+          "GPT-6 Sol",
+          "GPT-6 Luna"
+        ],
+        "small": "選べるモデル",
+        "big": "21個",
+        "bigAt": 2.3
+      },
+      "captions": [
+        {
+          "text": "{YouMind}で選べるモデル",
+          "at": 0
+        },
+        {
+          "text": "[21個あるんだよ]",
+          "at": 2.3
+        }
+      ],
+      "cut": 0.7
+    },
+    {
+      "id": "06-plate",
+      "take": "c-menu",
+      "seconds": 1.6,
+      "panel": {
+        "kind": "plate",
+        "chip": "出典:YouMind",
+        "role": "モデルメニュー",
+        "name": "YouMind"
+      },
+      "captions": [
+        {
+          "text": "しかも{タブ}じゃなくて",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "07-menu",
+      "take": "c-menu",
+      "seconds": 2.35,
+      "panel": {
+        "kind": "menu",
+        "chip": "出典:YouMindのモデルメニュー",
+        "scroll": true
+      },
+      "captions": [
+        {
+          "text": "{ひとつのメニュー}に",
+          "at": 0
+        },
+        {
+          "text": "[全部並んでる]のよ",
+          "at": 1.15
+        }
+      ]
+    },
+    {
+      "id": "08-receipt",
+      "take": "c-menu",
+      "layout": "clip",
+      "seconds": 2.8,
+      "panel": {
+        "kind": "menu",
+        "chip": "出典:YouMindのモデルメニュー",
+        "steps": [
+          0,
+          3,
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "id": "09-auto",
+      "take": "d-auto",
+      "seconds": 1.85,
+      "panel": {
+        "kind": "menu",
+        "chip": "出典:YouMindのモデルメニュー",
+        "auto": true,
+        "autoAt": 0.8
+      },
+      "captions": [
+        {
+          "text": "決められない人は{Auto mode}",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "10-page",
+      "take": "d-auto",
+      "layout": "page",
+      "seconds": 4.3,
+      "panel": {
+        "kind": "page",
+        "source": "YouMind · Model",
+        "heading": "Auto mode",
+        "text": "==Matches your task with the right model== …",
+        "listLabel": "Recommended",
+        "list": [
+          {
+            "name": "GPT-6.2 Astra",
+            "by": "openai"
+          },
+          {
+            "name": "GPT-6.2 Sol",
+            "by": "openai"
+          },
+          {
+            "name": "GPT-6.1 Terra",
+            "by": "openai"
+          },
+          {
+            "name": "Claude Fable 5.2",
+            "by": "anthropic"
+          },
+          {
+            "name": "Claude Opus 5.5",
+            "by": "anthropic"
+          },
+          {
+            "name": "Claude Sonnet 5.5",
+            "by": "anthropic"
+          },
+          {
+            "name": "Gemini 4 Carbon",
+            "by": "google"
+          },
+          {
+            "name": "Gemini 4 Neon",
+            "by": "google"
+          },
+          {
+            "name": "Gemini 4 Hydrogen",
+            "by": "google"
+          },
+          {
+            "name": "DeepSeek V4.1 Flash",
+            "by": "deepseek"
+          }
+        ],
+        "markAt": 0.15,
+        "markEnd": 1.5
+      },
+      "captions": [
+        {
+          "text": "『[タスクに合うモデル]を",
+          "at": 0
+        },
+        {
+          "text": "選んでくれる』って",
+          "at": 1.1
+        },
+        {
+          "text": "{タブ、閉じな}",
+          "at": 2.95
+        }
+      ],
+      "cut": 0.55
+    }
+  ],
+  "end": {
+    "seconds": 2.8,
+    "title": "FOLLOW ME",
+    "name": ""
+  }
+}

@@ -28,3 +28,6 @@ tools/sam2/examples/output/
 **/assets/persona/sam2-tests/*/
 !**/assets/persona/sam2-tests/88e005db878635b4/
 tools/sam2/wheels/
+
+# Version cuts are video files; the log beside them is tracked.
+idea/*/版本演進/*.mp4
