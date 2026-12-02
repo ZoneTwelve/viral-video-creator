@@ -1,0 +1,284 @@
+{
+  "lang": "en",
+  "url": "youmind.com",
+  "host": "Narrator",
+  "voice": {
+    "speaker": "Samantha",
+    "rate": 180,
+    "gap": 0.14,
+    "volume": 1
+  },
+  "music": {
+    "file": "",
+    "volume": 0.12
+  },
+  "sfx": true,
+  "scenes": [
+    {
+      "type": "board",
+      "url": "whiteboard",
+      "title": "The best {human + AI split} I've seen in a notes tool",
+      "sub": "You write what you think. AI keeps what was said.",
+      "say": [
+        "Here's the best split of work between you and AI that I've seen in a notes tool.",
+        "You write what you're {thinking}. The AI keeps what was {actually said}."
+      ]
+    },
+    {
+      "type": "split",
+      "url": "preview.youmind.com/boards/01a23152…",
+      "left": {
+        "title": "Before the call",
+        "lines": [
+          "brightpath — ~100 ppl?",
+          "pain = search??",
+          "price too high?",
+          "slack integ",
+          "daniel decides alone?",
+          "follow up next wk"
+        ]
+      },
+      "right": {
+        "title": "Brightpath — requirements summary",
+        "sections": [
+          {
+            "heading": "Requirements",
+            "items": [
+              "Fix onboarding, not search",
+              "Spanish-language content for the warehouse",
+              "SSO with Okta is mandatory",
+              "$12 per seat works, if SSO is included"
+            ]
+          },
+          {
+            "heading": "Team",
+            "items": [
+              "About 120 people, adding about 30 next quarter"
+            ]
+          },
+          {
+            "heading": "Next steps",
+            "items": [
+              "Plan a Q2 pilot at the new warehouse",
+              "Prepare for CFO sign-off over $5k a year"
+            ]
+          }
+        ]
+      },
+      "pairs": [
+        {
+          "left": 0,
+          "right": [
+            1,
+            0
+          ]
+        },
+        {
+          "left": 2,
+          "right": [
+            0,
+            3
+          ]
+        },
+        {
+          "left": 1,
+          "right": [
+            0,
+            0
+          ]
+        }
+      ],
+      "say": [
+        "On the left, my notes before a customer call. Messy, mostly guesses.",
+        "On the right, what YouMind wrote after reading the transcript.",
+        "“About a hundred people” became {120 now, 30 more next quarter}.",
+        "“Price too high?” became {12 dollars a seat is fine}, if SSO comes with it."
+      ]
+    },
+    {
+      "type": "quote",
+      "url": "preview.youmind.com/boards/01a23152…",
+      "requirement": "SSO with Okta is mandatory",
+      "quote": "Price is not the blocker. Twelve dollars a seat is fine — but only if SSO comes with it.",
+      "who": "Daniel, Head of Operations",
+      "time": "01:39",
+      "source": "Call transcript — Brightpath (mock)",
+      "say": [
+        "And every requirement comes with the customer's {exact words},",
+        "and the {moment} they said it."
+      ]
+    },
+    {
+      "type": "verdict",
+      "url": "preview.youmind.com/boards/01a23152…",
+      "title": "My guesses vs. the call",
+      "rows": [
+        {
+          "guess": "~100 ppl?",
+          "verdict": "wrong",
+          "note": "About 120 now, 30 more next quarter"
+        },
+        {
+          "guess": "pain = search??",
+          "verdict": "wrong",
+          "note": "The pain is onboarding"
+        },
+        {
+          "guess": "price too high?",
+          "verdict": "wrong",
+          "note": "Fine, if SSO is included"
+        },
+        {
+          "guess": "slack integ",
+          "verdict": "right",
+          "note": "Stand-ups run in Slack"
+        },
+        {
+          "guess": "daniel decides alone?",
+          "verdict": "wrong",
+          "note": "The CFO signs off over $5k a year"
+        },
+        {
+          "guess": "follow up next wk",
+          "verdict": "open",
+          "note": "The summary goes out today"
+        }
+      ],
+      "tally": "4 of 6 guesses were {wrong}",
+      "say": [
+        "Then it checked my guesses against the call.",
+        "{Four of six} were wrong.",
+        "Price wasn't the problem. {SSO} was."
+      ]
+    },
+    {
+      "type": "app",
+      "view": "chat",
+      "board": "Brightpath discovery call",
+      "sidebar": [
+        "Brightpath — requirements summary"
+      ],
+      "time": "14:02",
+      "chat": {
+        "files": [
+          "Call transcript — Brightpath",
+          "Before the call"
+        ],
+        "prompt": "Summarize the requirements from this call. Quote the customer word for word, with the time they said it. Then check each of my notes: confirmed, wrong, or not discussed.",
+        "status": "Done in 36s",
+        "reply": [
+          {
+            "p": "I've created **Brightpath — requirements summary** in this Board."
+          },
+          {
+            "h": "Your notes vs. the call:"
+          },
+          {
+            "li": "**~100 ppl? Wrong.** About 120 now, 30 more next quarter."
+          },
+          {
+            "li": "**Price too high? Wrong.** Twelve dollars a seat is fine, if SSO comes with it."
+          }
+        ]
+      },
+      "typing": {
+        "target": "composer",
+        "text": "Summarize the requirements from this call…",
+        "send": true
+      },
+      "reveal": [
+        {
+          "target": "chips",
+          "at": 1
+        },
+        {
+          "target": "prompt",
+          "at": 1
+        },
+        {
+          "target": "status",
+          "at": 1
+        },
+        {
+          "target": "reply",
+          "at": 1
+        }
+      ],
+      "camera": [
+        {
+          "target": "composer",
+          "zoom": 1.9
+        },
+        {
+          "target": "reply",
+          "zoom": 1.6,
+          "at": 1
+        }
+      ],
+      "boxes": [
+        {
+          "target": "reply:3",
+          "at": 1
+        }
+      ],
+      "say": [
+        "One prompt does the work:",
+        "it quotes the customer, and checks every note I wrote."
+      ]
+    },
+    {
+      "type": "board",
+      "url": "whiteboard",
+      "title": "Why this split works",
+      "items": [
+        "You only write intent",
+        "AI keeps every word that was said",
+        "Each requirement cites the customer",
+        "Wrong guesses show up {before you build}"
+      ],
+      "highlight": 3,
+      "say": [
+        "Why does this work?",
+        "You only write what you're thinking.",
+        "The AI keeps every word that was said.",
+        "Each requirement points back to the customer.",
+        "And your wrong guesses show up {before you build anything}."
+      ]
+    },
+    {
+      "type": "steps",
+      "url": "youmind.com",
+      "title": "In YouMind, three steps",
+      "steps": [
+        {
+          "text": "Transcript + notes in one Board",
+          "sub": "Upload or paste both"
+        },
+        {
+          "text": "Ask for a summary with quotes",
+          "sub": "“Quote the customer word for word”"
+        },
+        {
+          "text": "Check your guesses",
+          "sub": "Confirmed, wrong or not discussed"
+        }
+      ],
+      "say": [
+        "In YouMind it's three steps.",
+        "Put the transcript and your notes in one {Board}.",
+        "Ask for a summary that {quotes the customer}.",
+        "Then check your guesses."
+      ]
+    },
+    {
+      "type": "cta",
+      "url": "youmind.com",
+      "keyword": "NOTES",
+      "line": "and I'll send you the exact prompt",
+      "say": [
+        "Comment {NOTES} and I'll send you the exact prompt.",
+        "And save this for your next customer call."
+      ]
+    }
+  ]
+}

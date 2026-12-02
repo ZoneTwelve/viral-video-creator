@@ -65,6 +65,10 @@
     "preview:launch-teaser": "pnpm --filter @viral-video-creator/launch-teaser preview",
     "render:launch-teaser": "pnpm --filter @viral-video-creator/launch-teaser render",
     "check:launch-teaser": "pnpm --filter @viral-video-creator/launch-teaser check",
+    "build:notes-diff": "pnpm --filter @viral-video-creator/notes-diff build",
+    "preview:notes-diff": "pnpm --filter @viral-video-creator/notes-diff preview",
+    "render:notes-diff": "pnpm --filter @viral-video-creator/notes-diff render",
+    "check:notes-diff": "pnpm --filter @viral-video-creator/notes-diff check",
     "setup:sam2": "node scripts/setup.mjs --sam2-only",
     "test:setup": "node --test scripts/setup.test.mjs",
     "verify": "node scripts/verify-monorepo.mjs"

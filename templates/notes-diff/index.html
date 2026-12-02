@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Notes diff</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    /* Inter, Noto Sans JP and JetBrains Mono are bundled with HyperFrames; Virgil is the whiteboard hand (Latin only). */
+    @font-face { font-family: 'Virgil'; src: url('assets/fonts/Virgil.woff2') format('woff2'); font-weight: 400; }
+    /* Simplified Chinese: the system PingFang SC (macOS), by weight. Without it, Chinese falls back to Noto Sans JP. */
+    @font-face { font-family: 'Notes SC'; src: local('PingFangSC-Regular'), local('PingFang SC Regular'); font-weight: 100 450; }
+    @font-face { font-family: 'Notes SC'; src: local('PingFangSC-Medium'), local('PingFang SC Medium'); font-weight: 451 550; }
+    @font-face { font-family: 'Notes SC'; src: local('PingFangSC-Semibold'), local('PingFang SC Semibold'); font-weight: 551 900; }
+    :root { --accent: #5B4CF5; --mark: #FFE58A; --bg: #F2F0EB; --ink: #16140F; --ai: #948F85; --muted: #8A857C; --line: #E4E1DA; --paper: #FFFFFF;
+      --right: #1F9D55; --wrong: #D64541; --mixed: #C47F00; --open: #8A857C;
+      --sans: 'Inter', 'Notes SC', 'Noto Sans JP', sans-serif; --hand: 'Virgil', 'Notes SC', 'Noto Sans JP', cursive; --mono: 'JetBrains Mono', monospace; }
+    :lang(ja) { --sans: 'Noto Sans JP', 'Inter', sans-serif; --hand: 'Noto Sans JP', 'Virgil', sans-serif; }
+    :lang(zh) { --sans: 'Notes SC', 'Inter', 'Noto Sans JP', sans-serif; --hand: 'Notes SC', 'Virgil', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+    #notes-diff { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    :lang(ja) #notes-diff { word-break: auto-phrase; line-break: strict; }
+    :lang(zh) #notes-diff { line-break: strict; }
+    /* Layers: 1 scenes · 2 scene videos · 10 browser chrome · 15 host bubble · 20 captions · 40 progress bar */
+    .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .box { position: absolute; }
+    .mark { background: linear-gradient(transparent 55%, var(--mark) 55%); }
+    /* Highlightable rows start as a clear copy of the marker colour, so the tween only fades it in (no muddy midpoint). */
+    .sp-line, .sp-item, .wb-item { background-color: rgba(255, 229, 138, 0); }
+    .typed { display: inline-block; white-space: pre-wrap; }
+
+    /* Browser window: #browser is the static outline; every scene draws its own chrome (with its URL) and page. */
+    #browser { position: absolute; left: 40px; top: 150px; z-index: 10; width: 1000px; height: 1180px; border-radius: 26px; pointer-events: none;
+      box-shadow: 0 0 0 2px #D9D5CC, 0 40px 90px rgba(40, 30, 10, .18); }
+    .chrome { left: 40px; top: 150px; width: 1000px; height: 118px; border-radius: 26px 26px 0 0; background: #ECE9E2; border-bottom: 2px solid #DCD8CF; }
+    .dots { position: absolute; left: 30px; top: 26px; display: flex; gap: 12px; }
+    .dots i { width: 18px; height: 18px; border-radius: 50%; background: #E0605A; } .dots i:nth-child(2) { background: #E6B341; } .dots i:nth-child(3) { background: #5CB85C; }
+    .tabs { position: absolute; left: 150px; top: 14px; display: flex; gap: 10px; }
+    .tab { width: 150px; height: 40px; border-radius: 12px; background: #DCD8CF; } .tab.on { background: #FBFAF7; }
+    .url { position: absolute; left: 30px; top: 66px; width: 940px; height: 40px; padding: 0 20px; border-radius: 20px; background: #FBFAF7; font-family: var(--mono); font-size: 24px; line-height: 40px; color: #6E695F; white-space: nowrap; overflow: hidden; }
+    .page { left: 40px; top: 268px; width: 1000px; height: 1062px; border-radius: 0 0 26px 26px; background: var(--paper); overflow: hidden; }
+    .page.canvas { background: #FFFFFF radial-gradient(#E9E6DF 2px, transparent 2px) 0 0 / 34px 34px; }
+    .mock { position: absolute; right: 24px; top: 20px; padding: 6px 14px; border-radius: 10px; background: #FFF3CF; color: #7A5B00; font-size: 22px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+
+    /* Whiteboard */
+    .wb-tools { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); display: flex; gap: 8px; padding: 10px 16px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 18px rgba(0, 0, 0, .1); }
+    .wb-tools i { width: 38px; height: 38px; border-radius: 10px; background: #EFEDE8; } .wb-tools i:first-child { background: #E3DEFF; }
+    /* Title, items and sub flow top to bottom, so a one-line title doesn't leave a gap above the list. */
+    .wb-flow { position: absolute; left: 70px; top: 140px; width: 860px; height: 880px; display: flex; flex-direction: column; gap: 56px; }
+    .wb-title { display: block; font-family: var(--hand); font-size: 76px; font-weight: 700; line-height: 1.22; color: #1E1E1E; }
+    .wb-title .hl { color: var(--accent); }
+    .wb-items { display: flex; flex-direction: column; gap: 26px; }
+    .wb-item { display: flex; gap: 22px; font-family: var(--hand); font-size: 48px; line-height: 1.25; color: #1E1E1E; border-radius: 14px; padding: 6px 12px; }
+    .wb-item b { flex: none; min-width: 54px; color: var(--accent); }
+    .wb-sub { display: block; font-family: var(--hand); font-size: 42px; line-height: 1.3; color: #5B574F; }
+
+    /* Split notes */
+    .sp-col { top: 34px; height: 994px; padding: 30px 30px 0; border-radius: 22px; border: 2px solid var(--line); background: #FFFFFF; overflow: hidden; }
+    .sp-left { left: 26px; width: 380px; background: #FCFBF8; }
+    .sp-right { left: 424px; width: 550px; }
+    .sp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; font-size: 24px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .sp-head i { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); } .sp-right .sp-head i { background: var(--accent); }
+    .sp-title { display: block; margin-bottom: 18px; font-size: 40px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .sp-line { display: block; margin-bottom: 26px; font-family: var(--hand); font-size: 40px; line-height: 1.3; color: var(--ink); border-radius: 8px; padding: 2px 6px; }
+    .sp-sec { display: block; margin: 20px 0 8px; font-size: 26px; font-weight: 800; letter-spacing: .04em; color: var(--ink); text-transform: uppercase; }
+    .sp-item { display: flex; gap: 12px; margin-bottom: 12px; font-size: 31px; line-height: 1.32; color: var(--ai); border-radius: 8px; padding: 2px 6px; }
+    .sp-item::before { content: '•'; color: var(--muted); }
+    .sp-legend { position: absolute; left: 26px; bottom: 26px; display: flex; gap: 26px; font-size: 22px; color: var(--muted); }
+    .sp-legend span::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; background: var(--ink); }
+    .sp-legend span:last-child::before { background: var(--ai); }
+
+    /* Quote */
+    .q-req { left: 60px; top: 110px; width: 880px; font-size: 58px; font-weight: 800; line-height: 1.2; }
+    .q-card { left: 60px; top: 360px; width: 880px; padding: 44px 48px; border-left: 12px solid var(--accent); border-radius: 0 24px 24px 0; background: #F7F5F0; }
+    .q-text { display: block; font-size: 44px; line-height: 1.42; color: var(--ink); }
+    .q-meta { left: 60px; width: 880px; display: flex; gap: 16px; align-items: center; font-size: 30px; color: var(--muted); }
+    .q-time { padding: 6px 16px; border-radius: 12px; background: var(--ink); color: #FFFFFF; font-family: var(--mono); font-size: 28px; font-weight: 700; }
+    .q-src { left: 60px; width: 880px; display: flex; align-items: center; gap: 14px; padding: 20px 24px; border: 2px dashed var(--line); border-radius: 18px; font-size: 28px; color: var(--muted); }
+    .q-src b { color: var(--ink); }
+
+    /* Verdict */
+    .v-title { left: 50px; top: 70px; width: 900px; font-size: 54px; font-weight: 800; line-height: 1.2; }
+    .v-rows { left: 40px; width: 920px; display: flex; flex-direction: column; gap: 16px; }
+    .v-row { display: grid; grid-template-columns: 300px auto 1fr; align-items: center; gap: 22px; min-height: 104px; padding: 10px 22px; border-radius: 18px; background: #F7F5F0; }
+    .v-guess { font-family: var(--hand); font-size: 34px; line-height: 1.2; color: var(--ink); }
+    .v-badge { justify-self: start; padding: 8px 16px; border: 4px solid currentColor; border-radius: 14px; font-size: 25px; font-weight: 900; line-height: 1.1; text-transform: uppercase; white-space: nowrap; transform: rotate(-4deg); }
+    .v-badge.right { color: var(--right); } .v-badge.wrong { color: var(--wrong); } .v-badge.mixed { color: var(--mixed); } .v-badge.open { color: var(--open); }
+    .v-note { font-size: 27px; line-height: 1.3; color: #4A463E; }
+    .v-tally { left: 50px; width: 900px; font-size: 40px; font-weight: 800; color: var(--wrong); }
+
+    /* Steps */
+    .st-title { left: 60px; top: 90px; width: 880px; font-size: 64px; font-weight: 800; line-height: 1.15; }
+    .st-list { left: 60px; top: 300px; width: 880px; display: flex; flex-direction: column; gap: 30px; }
+    .st-card { display: flex; gap: 28px; align-items: center; padding: 30px 34px; border: 3px solid var(--line); border-radius: 26px; background: #FFFFFF; }
+    .st-num { flex: none; width: 84px; height: 84px; border-radius: 50%; background: #EFEDE8; color: var(--muted); font-size: 44px; font-weight: 900; line-height: 84px; text-align: center; }
+    .st-text { display: flex; flex-direction: column; gap: 8px; font-size: 42px; font-weight: 800; line-height: 1.2; }
+    .st-text small { font-size: 29px; font-weight: 500; color: var(--muted); line-height: 1.3; }
+
+    /* Media */
+    .md { left: 40px; top: 268px; width: 1000px; height: 1062px; background: #000 center / cover no-repeat; }
+
+    /* Shot: a real screenshot fills the window; the camera moves over it (stands in for a screen recording) */
+    .shot { left: 40px; top: 150px; width: 1000px; height: 1180px; border-radius: 26px; overflow: hidden; background: #F4F3F0; }
+    .shot-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: 0 0 / 100% 100% no-repeat; }
+    .shot-mask { position: absolute; border-radius: 12px; }
+    .shot-box { position: absolute; border: 7px solid var(--accent); border-radius: 18px; box-shadow: 0 0 0 9999px rgba(20, 18, 30, 0); }
+    .shot-type { position: absolute; display: flex; align-items: flex-start; padding: 22px 30px; border-radius: 28px; background: #FFFFFF; font-family: var(--sans); font-size: 30px; line-height: 1.45; color: #1A1A1A; overflow: hidden; }
+    .shot-type .typed { white-space: nowrap; }
+    .shot-cursor { position: absolute; width: 54px; height: 54px; margin: -4px 0 0 -6px;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.5 1.2L16 21l-3 1.3-3.4-6.8L4 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .shot-ring { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 6px solid var(--accent); border-radius: 50%; opacity: 0; }
+
+    /* App: a rebuilt YouMind window (1448x1200 UI px) the camera moves over; every text comes from the config. */
+    .ui { position: absolute; left: 0; top: 0; width: 1448px; height: 1200px; transform-origin: 0 0; background: #F7F7F7; font-family: var(--sans); color: #1A1A1A; font-size: 18px; line-height: 1.6; }
+    .ui span { box-sizing: border-box; }
+    .ui-bar { position: absolute; left: 0; top: 0; width: 1448px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; color: #555; }
+    .ui-bar i { width: 11px; height: 11px; border: 2px solid #777; border-radius: 3px; }
+    .ui-side { position: absolute; left: 0; top: 32px; width: 270px; height: 1168px; padding: 14px 14px; }
+    .ui-logo { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.04em; margin: 2px 0 18px 6px; }
+    .ui-board { display: flex; align-items: center; gap: 10px; padding: 6px; font-size: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+    .ui-board i { flex: none; width: 26px; height: 26px; border-radius: 8px; background: #E4E2F5; }
+    .ui-tabs { display: flex; gap: 8px; margin: 12px 0 14px; }
+    .ui-tab { padding: 4px 12px; border-radius: 16px; font-size: 16px; color: #777; } .ui-tab.on { background: #EBEBEB; color: #1A1A1A; font-weight: 600; }
+    .ui-label { display: block; padding: 4px 6px 8px; font-size: 16px; color: #8A8A8A; }
+    .ui-item { display: block; padding: 7px 10px; margin-bottom: 4px; border-radius: 8px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ui-item.on { background: #EBEBEB; }
+    .ui-user { position: absolute; left: 14px; bottom: 16px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+    .ui-user i { width: 22px; height: 22px; border-radius: 50%; background: #2C3440; }
+    .ui-main { position: absolute; left: 272px; top: 38px; width: 1168px; height: 1152px; border-radius: 12px; background: #FFFFFF; overflow: hidden; }
+    .ui-chat { position: absolute; top: 0; height: 1152px; }
+    .ui-time { display: block; text-align: center; margin: 54px 0 10px; font-size: 15px; color: #9A9A9A; }
+    .ui-chips { display: flex; justify-content: flex-end; gap: 10px; }
+    .ui-chip { display: flex; align-items: center; gap: 10px; width: 236px; padding: 9px 12px; border-radius: 12px; background: #F4F4F4; }
+    .ui-chip i { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E3E3E3; }
+    .ui-chip b { display: block; font-weight: 500; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ui-chip small { display: block; font-size: 13px; color: #8A8A8A; line-height: 1.2; }
+    .ui-chip span { min-width: 0; }
+    .ui-prompt { display: block; margin: 12px 0 0 auto; padding: 12px 16px; max-width: 600px; border-radius: 18px; background: #F4F4F4; white-space: pre-wrap; }
+    .ui-status { display: inline-block; margin: 40px 0 14px; font-size: 16px; color: #777; }
+    .ui-reply { display: block; }
+    .ui-reply .rp { display: block; margin-bottom: 12px; } .ui-reply .rh { display: block; margin: 4px 0 6px; font-weight: 700; }
+    .ui-reply .rl { display: block; padding-left: 22px; position: relative; margin-bottom: 4px; } .ui-reply .rl::before { content: '•'; position: absolute; left: 6px; }
+    .ui-reply .rs { display: block; padding-left: 52px; position: relative; margin-bottom: 3px; } .ui-reply .rs::before { content: '•'; position: absolute; left: 36px; }
+    .ui-composer { position: absolute; left: 0; right: 0; bottom: 10px; height: 100px; padding: 14px 18px; border: 1px solid #E5E5E5; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 12px rgba(0, 0, 0, .04); }
+    .ui-composer .ph { color: #A8A8A8; } .ui-composer .typed { position: absolute; left: 18px; top: 14px; max-width: calc(100% - 36px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ui-tools { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: center; gap: 10px; font-size: 16px; color: #555; }
+    .ui-tools i { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #E3E3E3; } .ui-tools .grow { flex: 1; }
+    .ui-send { width: 34px; height: 34px; border-radius: 50%; background: #1A1A1A; }
+    .ui-doc { position: absolute; top: 8px; bottom: 8px; padding: 70px 56px 0 64px; border-radius: 12px; border: 1px solid #ECECEC; background: #FFFFFF; overflow: hidden; }
+    .ui-doc.full { left: 8px; right: 8px; top: 48px; border: 0; background: #26583F; padding: 34px 230px 0; }
+    .ui-page { display: block; height: 1200px; padding: 40px 52px; border-radius: 14px; background: #FFFFFF; }
+    .ui-dtitle { display: block; margin-bottom: 16px; font-size: 31px; font-weight: 700; line-height: 1.25; }
+    .ui-dlead { display: block; margin-bottom: 18px; font-style: italic; color: #333; border-radius: 6px; }
+    .ui-dh { display: block; margin: 22px 0 8px; font-size: 23px; font-weight: 700; }
+    .ui-dp { display: block; margin-bottom: 12px; border-radius: 6px; }
+    .ui-dq { display: block; margin: 0 0 16px 4px; padding: 2px 0 2px 18px; border-left: 3px solid #E3E3E3; color: #8A8A8A; border-radius: 0; }
+    .ui-sel { background: #E6F0FF; }
+    .ui-pop { position: absolute; display: flex; align-items: center; gap: 10px; width: 440px; height: 46px; padding: 0 8px 0 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 24px rgba(0, 0, 0, .14); font-size: 16px; }
+    .ui-pop .ph { color: #A8A8A8; } .ui-pop .typed { position: absolute; left: 14px; top: 8px; white-space: nowrap; } .ui-pop .grow { flex: 1; } .ui-pop i { width: 26px; height: 26px; border-radius: 50%; background: #B8B8B8; }
+    .ui-box { position: absolute; border: 3px solid var(--accent); border-radius: 10px; opacity: 0; }
+    .ui-cur { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -2px 0 0 -3px; z-index: 5;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.5 1.2L16 21l-3 1.3-3.4-6.8L4 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .ui-ring { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px solid var(--accent); border-radius: 50%; opacity: 0; z-index: 5; }
+
+    /* CTA */
+    .c-comment { left: 0; top: 190px; width: 1000px; text-align: center; font-size: 120px; font-weight: 900; letter-spacing: -.02em; }
+    .c-key-row { left: 0; top: 380px; width: 1000px; display: flex; justify-content: center; }
+    .c-key { display: block; padding: 10px 54px; border-radius: 30px; background: var(--accent); color: #FFFFFF; font-size: 130px; font-weight: 900; line-height: 1.2; white-space: nowrap; transform: rotate(-3deg); box-shadow: 0 24px 60px rgba(0, 0, 0, .18); }
+    .c-line { left: 80px; top: 640px; width: 840px; text-align: center; font-size: 48px; font-weight: 700; line-height: 1.3; }
+    .c-box { left: 120px; top: 830px; width: 760px; height: 104px; display: flex; align-items: center; gap: 20px; padding: 0 30px; border: 3px solid var(--line); border-radius: 52px; background: #FFFFFF; font-size: 40px; }
+    .c-box .ph { color: #A9A49A; } .c-box .draft { font-weight: 800; color: var(--ink); }
+    .c-send { margin-left: auto; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); }
+
+    /* Host bubble: stands in for the reference video's picture-in-picture host */
+    #host { position: absolute; right: 54px; top: 1268px; z-index: 15; width: 180px; height: 180px; border-radius: 50%; overflow: hidden;
+      background: radial-gradient(circle at 35% 30%, #6E5CFF 0%, #211C52 70%); box-shadow: 0 0 0 7px #FFFFFF, 0 22px 50px rgba(0, 0, 0, .25); }
+    #host .bars { position: absolute; left: 0; top: 0; width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    #host .bars i { display: block; width: 13px; height: 72px; border-radius: 7px; background: #FFFFFF; transform: scaleY(.25); }
+    #host-name { position: absolute; right: 54px; top: 1460px; z-index: 15; width: 180px; text-align: center; font-size: 22px; font-weight: 700; color: #6E695F; }
+
+    /* Captions: burned-in subtitle look from the reference (white, dark outline, centred under the window) */
+    .cap { position: absolute; left: 60px; top: 1510px; z-index: 20; width: 960px; height: 300px; display: flex; align-items: flex-start; justify-content: center; text-align: center;
+      font-size: 62px; font-weight: 800; line-height: 1.3; color: #FFFFFF; -webkit-text-stroke: 5px #111111; paint-order: stroke fill;
+      text-shadow: 0 4px 0 #111111, 0 6px 18px rgba(0, 0, 0, .35); }
+    .cap .cap-text { max-width: 100%; }
+    .cap .w { display: inline-block; max-width: 100%; } .cap .w.hl { color: #FFD84D; white-space: normal; } .cap .nw { white-space: nowrap; }
+    #bar { position: absolute; left: 0; top: 0; z-index: 40; width: 1080px; height: 8px; background: var(--accent); transform-origin: 0 50%; }
+  </style>
+</head>
+<body>
+  <div id="notes-diff" data-composition-id="notes-diff" data-start="0" data-duration="70.147" data-width="1080" data-height="1920">
+    <div id="s0" class="scene board clip" data-start="0" data-duration="8.29" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">whiteboard</span></span><span class="box page canvas"><span class="wb-tools"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="wb-flow"><span id="s0-title" class="wb-title" data-max="560">The best <span class="hl">human + AI split</span> I've seen in a notes tool</span><span id="s0-sub" class="wb-sub">You write what you think. AI keeps what was said.</span></span></span></div>
+    <div id="s1" class="scene split clip" data-start="8.29" data-duration="18.47" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">preview.youmind.com/boards/01a23152…</span></span><span class="box page"><span class="box sp-col sp-left"><span class="sp-head"><i></i>Before the call</span><span id="s1-l0" class="sp-line">brightpath — ~100 ppl?</span><span id="s1-l1" class="sp-line">pain = search??</span><span id="s1-l2" class="sp-line">price too high?</span><span id="s1-l3" class="sp-line">slack integ</span><span id="s1-l4" class="sp-line">daniel decides alone?</span><span id="s1-l5" class="sp-line">follow up next wk</span></span><span class="box sp-col sp-right"><span class="sp-head"><i></i>Enhanced</span><span class="sp-title">Brightpath — requirements summary</span><span id="s1-h0" class="sp-sec">Requirements</span><span id="s1-r0-0" class="sp-item">Fix onboarding, not search</span><span id="s1-r0-1" class="sp-item">Spanish-language content for the warehouse</span><span id="s1-r0-2" class="sp-item">SSO with Okta is mandatory</span><span id="s1-r0-3" class="sp-item">$12 per seat works, if SSO is included</span><span id="s1-h1" class="sp-sec">Team</span><span id="s1-r1-0" class="sp-item">About 120 people, adding about 30 next quarter</span><span id="s1-h2" class="sp-sec">Next steps</span><span id="s1-r2-0" class="sp-item">Plan a Q2 pilot at the new warehouse</span><span id="s1-r2-1" class="sp-item">Prepare for CFO sign-off over $5k a year</span><span class="sp-legend"><span>you wrote</span><span>AI added</span></span></span><span class="mock">Mock interview · fictional company</span></span></div>
+    <div id="s2" class="scene quote clip" data-start="26.76" data-duration="5.387" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">preview.youmind.com/boards/01a23152…</span></span><span class="box page"><span id="s2-req" class="box q-req" data-max="230">SSO with Okta is mandatory</span><span id="s2-meta" class="box q-meta" style="top:290px"><span>Daniel, Head of Operations</span><span class="q-time">01:39</span></span><span id="s2-card" class="box q-card"><span id="s2-q" class="q-text">“Price is not the blocker. Twelve dollars a seat is fine — but only if SSO comes with it.”</span></span><span id="s2-src" class="box q-src" style="top:930px">From <b>Call transcript — Brightpath (mock)</b></span><span class="mock">Mock interview · fictional company</span></span></div>
+    <div id="s3" class="scene verdict clip" data-start="32.147" data-duration="7.058" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">preview.youmind.com/boards/01a23152…</span></span><span class="box page"><span id="s3-title" class="box v-title" data-max="140">My guesses vs. the call</span><span class="box v-rows" style="top:210px"><span id="s3-v0" class="v-row"><span class="v-guess">~100 ppl?</span><span id="s3-b0" class="v-badge wrong">Wrong</span><span id="s3-n0" class="v-note">About 120 now, 30 more next quarter</span></span><span id="s3-v1" class="v-row"><span class="v-guess">pain = search??</span><span id="s3-b1" class="v-badge wrong">Wrong</span><span id="s3-n1" class="v-note">The pain is onboarding</span></span><span id="s3-v2" class="v-row"><span class="v-guess">price too high?</span><span id="s3-b2" class="v-badge wrong">Wrong</span><span id="s3-n2" class="v-note">Fine, if SSO is included</span></span><span id="s3-v3" class="v-row"><span class="v-guess">slack integ</span><span id="s3-b3" class="v-badge right">Confirmed</span><span id="s3-n3" class="v-note">Stand-ups run in Slack</span></span><span id="s3-v4" class="v-row"><span class="v-guess">daniel decides alone?</span><span id="s3-b4" class="v-badge wrong">Wrong</span><span id="s3-n4" class="v-note">The CFO signs off over $5k a year</span></span><span id="s3-v5" class="v-row"><span class="v-guess">follow up next wk</span><span id="s3-b5" class="v-badge open">Not discussed</span><span id="s3-n5" class="v-note">The summary goes out today</span></span></span><span id="s3-tally" class="box v-tally" style="top:950px">4 of 6 guesses were <span class="mark">wrong</span></span><span class="mock">Mock interview · fictional company</span></span></div>
+    <div id="s4" class="scene app clip" data-start="39.205" data-duration="5.138" data-track-index="1"><span class="box shot"><span id="s4-ui" class="ui"><span class="ui-bar" data-layout-allow-occlusion><i></i>youmind.com</span><span class="ui-side"><span class="ui-logo">YouMind</span><span id="s4-t-board" class="ui-board"><i></i>Brightpath discove…</span><span class="ui-tabs"><span class="ui-tab on">✓ Tasks</span><span class="ui-tab">Files</span></span><span class="ui-label">Your tasks</span><span id="s4-t-side-0" class="ui-item on">Brightpath — requiremen…</span><span class="ui-user"><i></i>You</span></span><span class="ui-main"><span class="ui-chat" style="left:284px;width:600px"><span class="ui-time">14:02</span><span id="s4-t-chips" class="ui-chips"><span id="s4-t-chip-0" class="ui-chip"><i></i><span><b data-layout-allow-occlusion>Call transcript —…</b><small data-layout-allow-occlusion>Document</small></span></span><span id="s4-t-chip-1" class="ui-chip"><i></i><span><b data-layout-allow-occlusion>Before the call</b><small data-layout-allow-occlusion>Document</small></span></span></span><span id="s4-t-prompt" class="ui-prompt">Summarize the requirements from this call. Quote the customer word for word, with the time they said it. Then check each of my notes: confirmed, wrong, or not discussed.</span><span id="s4-t-status" class="ui-status">Done in 36s ›</span><br><span id="s4-t-reply" class="ui-reply"><span id="s4-t-reply-0" class="rp">I've created <b>Brightpath — requirements summary</b> in this Board.</span><span id="s4-t-reply-1" class="rh">Your notes vs. the call:</span><span id="s4-t-reply-2" class="rl"><b>~100 ppl? Wrong.</b> About 120 now, 30 more next quarter.</span><span id="s4-t-reply-3" class="rl"><b>Price too high? Wrong.</b> Twelve dollars a seat is fine, if SSO comes with it.</span></span><span id="s4-t-composer" class="ui-composer"><span id="s4-t-composer-ph" class="ph">Ask anything…</span><span id="s4-t-composer-ty" class="typed" style="clip-path:inset(0 100% 0 0)">Summarize the requirements from this call…</span><span class="ui-tools"><i></i><i></i><span class="grow"></span><span>Auto ⌄</span><i></i><span id="s4-t-send" class="ui-send"></span></span></span></span></span><span id="s4-ub0" class="ui-box"></span><span id="s4-us" class="ui-ring"></span></span></span></div>
+    <div id="s5" class="scene board clip" data-start="44.343" data-duration="10.996" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">whiteboard</span></span><span class="box page canvas"><span class="wb-tools"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="wb-flow"><span id="s5-title" class="wb-title" data-max="300">Why this split works</span><span class="wb-items"><span id="s5-i0" class="wb-item"><b>1.</b><span>You only write intent</span></span><span id="s5-i1" class="wb-item"><b>2.</b><span>AI keeps every word that was said</span></span><span id="s5-i2" class="wb-item"><b>3.</b><span>Each requirement cites the customer</span></span><span id="s5-i3" class="wb-item"><b>4.</b><span>Wrong guesses show up <span class="mark">before you build</span></span></span></span></span></span></div>
+    <div id="s6" class="scene steps clip" data-start="55.339" data-duration="8.416" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">youmind.com</span></span><span class="box page"><span id="s6-title" class="box st-title" data-max="200">In YouMind, three steps</span><span class="box st-list"><span id="s6-c0" class="st-card"><span class="st-num">1</span><span class="st-text">Transcript + notes in one Board<small>Upload or paste both</small></span></span><span id="s6-c1" class="st-card"><span class="st-num">2</span><span class="st-text">Ask for a summary with quotes<small>“Quote the customer word for word”</small></span></span><span id="s6-c2" class="st-card"><span class="st-num">3</span><span class="st-text">Check your guesses<small>Confirmed, wrong or not discussed</small></span></span></span></span></div>
+    <div id="s7" class="scene cta clip" data-start="63.755" data-duration="6.392" data-track-index="1"><span class="box chrome"><span class="dots"><i></i><i></i><i></i></span><span class="tabs"><i class="tab on"></i><i class="tab"></i><i class="tab"></i></span><span class="url">youmind.com</span></span><span class="box page"><span id="s7-comment" class="box c-comment">Comment</span><span class="box c-key-row"><span id="s7-key" class="c-key">“NOTES”</span></span><span id="s7-line" class="box c-line">and I'll send you the exact prompt</span><span id="s7-box" class="box c-box"><span id="s7-ph" class="ph">Add a comment…</span><span id="s7-draft" class="draft typed">NOTES</span><span id="s7-send" class="c-send"></span></span></span></div>
+
+    <div id="browser"></div>
+    <div id="host"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div id="host-name">Narrator</div>
+<div id="cap0" class="cap clip" data-start="0.15" data-duration="4.04" data-track-index="3"><span class="cap-text"><span id="cap0-0" class="w">Here's</span> <span id="cap0-1" class="w">the</span> <span id="cap0-2" class="w">best</span> <span id="cap0-3" class="w">split</span> <span id="cap0-4" class="w">of</span> <span id="cap0-5" class="w">work</span> <span id="cap0-6" class="w">between</span> <span id="cap0-7" class="w">you</span> <span id="cap0-8" class="w">and</span> <span id="cap0-9" class="w">AI</span> <span id="cap0-10" class="w">that</span> <span id="cap0-11" class="w">I've</span> <span id="cap0-12" class="w">seen</span> <span id="cap0-13" class="w">in</span> <span id="cap0-14" class="w">a</span> <span id="cap0-15" class="w">notes</span> <span id="cap0-16" class="w">tool.</span></span></div>
+<div id="cap1" class="cap clip" data-start="4.19" data-duration="4.1" data-track-index="3"><span class="cap-text"><span id="cap1-0" class="w">You</span> <span id="cap1-1" class="w">write</span> <span id="cap1-2" class="w">what</span> <span id="cap1-3" class="w">you're</span> <span class="nw"><span id="cap1-4" class="w hl">thinking</span><span id="cap1-5" class="w">.</span></span> <span id="cap1-6" class="w">The</span> <span id="cap1-7" class="w">AI</span> <span id="cap1-8" class="w">keeps</span> <span id="cap1-9" class="w">what</span> <span id="cap1-10" class="w">was</span> <span class="nw"><span id="cap1-11" class="w hl">actually said</span><span id="cap1-12" class="w">.</span></span></span></div>
+<div id="cap2" class="cap clip" data-start="8.54" data-duration="4.84" data-track-index="3"><span class="cap-text"><span id="cap2-0" class="w">On</span> <span id="cap2-1" class="w">the</span> <span id="cap2-2" class="w">left,</span> <span id="cap2-3" class="w">my</span> <span id="cap2-4" class="w">notes</span> <span id="cap2-5" class="w">before</span> <span id="cap2-6" class="w">a</span> <span id="cap2-7" class="w">customer</span> <span id="cap2-8" class="w">call.</span> <span id="cap2-9" class="w">Messy,</span> <span id="cap2-10" class="w">mostly</span> <span id="cap2-11" class="w">guesses.</span></span></div>
+<div id="cap3" class="cap clip" data-start="13.38" data-duration="3.44" data-track-index="3"><span class="cap-text"><span id="cap3-0" class="w">On</span> <span id="cap3-1" class="w">the</span> <span id="cap3-2" class="w">right,</span> <span id="cap3-3" class="w">what</span> <span id="cap3-4" class="w">YouMind</span> <span id="cap3-5" class="w">wrote</span> <span id="cap3-6" class="w">after</span> <span id="cap3-7" class="w">reading</span> <span id="cap3-8" class="w">the</span> <span id="cap3-9" class="w">transcript.</span></span></div>
+<div id="cap4" class="cap clip" data-start="16.82" data-duration="4.64" data-track-index="3"><span class="cap-text"><span id="cap4-0" class="w">“About</span> <span id="cap4-1" class="w">a</span> <span id="cap4-2" class="w">hundred</span> <span id="cap4-3" class="w">people”</span> <span id="cap4-4" class="w">became</span> <span class="nw"><span id="cap4-5" class="w hl">120 now, 30 more next quarter</span><span id="cap4-6" class="w">.</span></span></span></div>
+<div id="cap5" class="cap clip" data-start="21.46" data-duration="5.3" data-track-index="3"><span class="cap-text"><span id="cap5-0" class="w">“Price</span> <span id="cap5-1" class="w">too</span> <span id="cap5-2" class="w">high?”</span> <span id="cap5-3" class="w">became</span> <span class="nw"><span id="cap5-4" class="w hl">12 dollars a seat is fine</span><span id="cap5-5" class="w">,</span></span> <span id="cap5-6" class="w">if</span> <span id="cap5-7" class="w">SSO</span> <span id="cap5-8" class="w">comes</span> <span id="cap5-9" class="w">with</span> <span id="cap5-10" class="w">it.</span></span></div>
+<div id="cap6" class="cap clip" data-start="27.01" data-duration="3.44" data-track-index="3"><span class="cap-text"><span id="cap6-0" class="w">And</span> <span id="cap6-1" class="w">every</span> <span id="cap6-2" class="w">requirement</span> <span id="cap6-3" class="w">comes</span> <span id="cap6-4" class="w">with</span> <span id="cap6-5" class="w">the</span> <span id="cap6-6" class="w">customer's</span> <span class="nw"><span id="cap6-7" class="w hl">exact words</span><span id="cap6-8" class="w">,</span></span></span></div>
+<div id="cap7" class="cap clip" data-start="30.45" data-duration="1.697" data-track-index="3"><span class="cap-text"><span id="cap7-0" class="w">and</span> <span id="cap7-1" class="w">the</span> <span id="cap7-2" class="w hl">moment</span> <span id="cap7-3" class="w">they</span> <span id="cap7-4" class="w">said</span> <span id="cap7-5" class="w">it.</span></span></div>
+<div id="cap8" class="cap clip" data-start="32.397" data-duration="2.25" data-track-index="3"><span class="cap-text"><span id="cap8-0" class="w">Then</span> <span id="cap8-1" class="w">it</span> <span id="cap8-2" class="w">checked</span> <span id="cap8-3" class="w">my</span> <span id="cap8-4" class="w">guesses</span> <span id="cap8-5" class="w">against</span> <span id="cap8-6" class="w">the</span> <span id="cap8-7" class="w">call.</span></span></div>
+<div id="cap9" class="cap clip" data-start="34.647" data-duration="1.396" data-track-index="3"><span class="cap-text"><span id="cap9-0" class="w hl">Four of six</span> <span id="cap9-1" class="w">were</span> <span id="cap9-2" class="w">wrong.</span></span></div>
+<div id="cap10" class="cap clip" data-start="36.043" data-duration="3.162" data-track-index="3"><span class="cap-text"><span id="cap10-0" class="w">Price</span> <span id="cap10-1" class="w">wasn't</span> <span id="cap10-2" class="w">the</span> <span id="cap10-3" class="w">problem.</span> <span id="cap10-4" class="w hl">SSO</span> <span id="cap10-5" class="w">was.</span></span></div>
+<div id="cap11" class="cap clip" data-start="39.455" data-duration="1.507" data-track-index="3"><span class="cap-text"><span id="cap11-0" class="w">One</span> <span id="cap11-1" class="w">prompt</span> <span id="cap11-2" class="w">does</span> <span id="cap11-3" class="w">the</span> <span id="cap11-4" class="w">work:</span></span></div>
+<div id="cap12" class="cap clip" data-start="40.962" data-duration="3.381" data-track-index="3"><span class="cap-text"><span id="cap12-0" class="w">it</span> <span id="cap12-1" class="w">quotes</span> <span id="cap12-2" class="w">the</span> <span id="cap12-3" class="w">customer,</span> <span id="cap12-4" class="w">and</span> <span id="cap12-5" class="w">checks</span> <span id="cap12-6" class="w">every</span> <span id="cap12-7" class="w">note</span> <span id="cap12-8" class="w">I</span> <span id="cap12-9" class="w">wrote.</span></span></div>
+<div id="cap13" class="cap clip" data-start="44.593" data-duration="1.258" data-track-index="3"><span class="cap-text"><span id="cap13-0" class="w">Why</span> <span id="cap13-1" class="w">does</span> <span id="cap13-2" class="w">this</span> <span id="cap13-3" class="w">work?</span></span></div>
+<div id="cap14" class="cap clip" data-start="45.851" data-duration="1.776" data-track-index="3"><span class="cap-text"><span id="cap14-0" class="w">You</span> <span id="cap14-1" class="w">only</span> <span id="cap14-2" class="w">write</span> <span id="cap14-3" class="w">what</span> <span id="cap14-4" class="w">you're</span> <span id="cap14-5" class="w">thinking.</span></span></div>
+<div id="cap15" class="cap clip" data-start="47.627" data-duration="2.146" data-track-index="3"><span class="cap-text"><span id="cap15-0" class="w">The</span> <span id="cap15-1" class="w">AI</span> <span id="cap15-2" class="w">keeps</span> <span id="cap15-3" class="w">every</span> <span id="cap15-4" class="w">word</span> <span id="cap15-5" class="w">that</span> <span id="cap15-6" class="w">was</span> <span id="cap15-7" class="w">said.</span></span></div>
+<div id="cap16" class="cap clip" data-start="49.773" data-duration="2.493" data-track-index="3"><span class="cap-text"><span id="cap16-0" class="w">Each</span> <span id="cap16-1" class="w">requirement</span> <span id="cap16-2" class="w">points</span> <span id="cap16-3" class="w">back</span> <span id="cap16-4" class="w">to</span> <span id="cap16-5" class="w">the</span> <span id="cap16-6" class="w">customer.</span></span></div>
+<div id="cap17" class="cap clip" data-start="52.266" data-duration="3.073" data-track-index="3"><span class="cap-text"><span id="cap17-0" class="w">And</span> <span id="cap17-1" class="w">your</span> <span id="cap17-2" class="w">wrong</span> <span id="cap17-3" class="w">guesses</span> <span id="cap17-4" class="w">show</span> <span id="cap17-5" class="w">up</span> <span class="nw"><span id="cap17-6" class="w hl">before you build anything</span><span id="cap17-7" class="w">.</span></span></span></div>
+<div id="cap18" class="cap clip" data-start="55.589" data-duration="1.705" data-track-index="3"><span class="cap-text"><span id="cap18-0" class="w">In</span> <span id="cap18-1" class="w">YouMind</span> <span id="cap18-2" class="w">it's</span> <span id="cap18-3" class="w">three</span> <span id="cap18-4" class="w">steps.</span></span></div>
+<div id="cap19" class="cap clip" data-start="57.294" data-duration="2.448" data-track-index="3"><span class="cap-text"><span id="cap19-0" class="w">Put</span> <span id="cap19-1" class="w">the</span> <span id="cap19-2" class="w">transcript</span> <span id="cap19-3" class="w">and</span> <span id="cap19-4" class="w">your</span> <span id="cap19-5" class="w">notes</span> <span id="cap19-6" class="w">in</span> <span id="cap19-7" class="w">one</span> <span class="nw"><span id="cap19-8" class="w hl">Board</span><span id="cap19-9" class="w">.</span></span></span></div>
+<div id="cap20" class="cap clip" data-start="59.742" data-duration="2.432" data-track-index="3"><span class="cap-text"><span id="cap20-0" class="w">Ask</span> <span id="cap20-1" class="w">for</span> <span id="cap20-2" class="w">a</span> <span id="cap20-3" class="w">summary</span> <span id="cap20-4" class="w">that</span> <span class="nw"><span id="cap20-5" class="w hl">quotes the customer</span><span id="cap20-6" class="w">.</span></span></span></div>
+<div id="cap21" class="cap clip" data-start="62.174" data-duration="1.581" data-track-index="3"><span class="cap-text"><span id="cap21-0" class="w">Then</span> <span id="cap21-1" class="w">check</span> <span id="cap21-2" class="w">your</span> <span id="cap21-3" class="w">guesses.</span></span></div>
+<div id="cap22" class="cap clip" data-start="64.005" data-duration="2.713" data-track-index="3"><span class="cap-text"><span id="cap22-0" class="w">Comment</span> <span id="cap22-1" class="w hl">NOTES</span> <span id="cap22-2" class="w">and</span> <span id="cap22-3" class="w">I'll</span> <span id="cap22-4" class="w">send</span> <span id="cap22-5" class="w">you</span> <span id="cap22-6" class="w">the</span> <span id="cap22-7" class="w">exact</span> <span id="cap22-8" class="w">prompt.</span></span></div>
+<div id="cap23" class="cap clip" data-start="66.718" data-duration="3.429" data-track-index="3"><span class="cap-text"><span id="cap23-0" class="w">And</span> <span id="cap23-1" class="w">save</span> <span id="cap23-2" class="w">this</span> <span id="cap23-3" class="w">for</span> <span id="cap23-4" class="w">your</span> <span id="cap23-5" class="w">next</span> <span id="cap23-6" class="w">customer</span> <span id="cap23-7" class="w">call.</span></span></div>
+    <div id="bar"></div>
+    <audio id="soundtrack" class="clip" src="assets/voice/mix-f1fd45e9a50323ad.m4a" data-start="0" data-duration="70.147" data-track-index="5" data-volume="1" preload="auto"></audio>
+  </div>
+  <script>
+    var plan = {"duration":70.147,"anims":[{"t":0.15,"sel":"#host .bars i","kind":"talk","d":3.9},{"t":4.19,"sel":"#host .bars i","kind":"talk","d":3.7},{"t":0.1,"sel":"#s0-title","kind":"write","d":0.7},{"t":4.584,"sel":"#s0-sub","kind":"fade"},{"t":8.54,"sel":"#host .bars i","kind":"talk","d":4.7},{"t":13.38,"sel":"#host .bars i","kind":"talk","d":3.3},{"t":16.82,"sel":"#host .bars i","kind":"talk","d":4.5},{"t":21.46,"sel":"#host .bars i","kind":"talk","d":4.8},{"t":8.64,"sel":"#s1-l0","kind":"write","d":0.45},{"t":9.662,"sel":"#s1-l1","kind":"write","d":0.45},{"t":10.684,"sel":"#s1-l2","kind":"write","d":0.45},{"t":11.707,"sel":"#s1-l3","kind":"write","d":0.45},{"t":12.729,"sel":"#s1-l4","kind":"write","d":0.45},{"t":13.751,"sel":"#s1-l5","kind":"write","d":0.45},{"t":14.048,"sel":"#s1-h0","kind":"fade"},{"t":14.098,"sel":"#s1-r0-0","kind":"fade"},{"t":14.967,"sel":"#s1-r0-1","kind":"fade"},{"t":15.835,"sel":"#s1-r0-2","kind":"fade"},{"t":16.704,"sel":"#s1-r0-3","kind":"fade"},{"t":17.522,"sel":"#s1-h1","kind":"fade"},{"t":17.572,"sel":"#s1-r1-0","kind":"fade"},{"t":18.391,"sel":"#s1-h2","kind":"fade"},{"t":18.441,"sel":"#s1-r2-0","kind":"fade"},{"t":19.309,"sel":"#s1-r2-1","kind":"fade"},{"t":20.004,"sel":"#s1-l0","kind":"mark"},{"t":20.204,"sel":"#s1-r1-0","kind":"mark"},{"t":20.204,"sel":"#s1-r1-0","kind":"ink"},{"t":22.857,"sel":"#s1-l2","kind":"mark"},{"t":23.057,"sel":"#s1-r0-3","kind":"mark"},{"t":23.057,"sel":"#s1-r0-3","kind":"ink"},{"t":25.71,"sel":"#s1-l1","kind":"mark"},{"t":25.91,"sel":"#s1-r0-0","kind":"mark"},{"t":25.91,"sel":"#s1-r0-0","kind":"ink"},{"t":27.01,"sel":"#host .bars i","kind":"talk","d":3.3},{"t":30.45,"sel":"#host .bars i","kind":"talk","d":1.197},{"t":26.86,"sel":"#s2-req","kind":"rise"},{"t":27.21,"sel":"#s2-meta","kind":"pop"},{"t":27.11,"sel":"#s2-card","kind":"rise"},{"t":27.31,"sel":"#s2-q","kind":"write","d":2.572199999999999},{"t":30.497,"sel":"#s2-src","kind":"fade"},{"t":32.397,"sel":"#host .bars i","kind":"talk","d":2.11},{"t":34.647,"sel":"#host .bars i","kind":"talk","d":1.256},{"t":36.043,"sel":"#host .bars i","kind":"talk","d":2.562},{"t":32.247,"sel":"#s3-title","kind":"rise"},{"t":32.397,"sel":"#s3-v0","kind":"rise"},{"t":32.807,"sel":"#s3-v1","kind":"rise"},{"t":33.217,"sel":"#s3-v2","kind":"rise"},{"t":33.627,"sel":"#s3-v3","kind":"rise"},{"t":34.037,"sel":"#s3-v4","kind":"rise"},{"t":34.447,"sel":"#s3-v5","kind":"rise"},{"t":34.74,"sel":"#s3-b0","kind":"stamp"},{"t":34.89,"sel":"#s3-n0","kind":"fade"},{"t":35.363,"sel":"#s3-b1","kind":"stamp"},{"t":35.513,"sel":"#s3-n1","kind":"fade"},{"t":35.986,"sel":"#s3-b2","kind":"stamp"},{"t":36.136,"sel":"#s3-n2","kind":"fade"},{"t":36.609,"sel":"#s3-b3","kind":"stamp"},{"t":36.759,"sel":"#s3-n3","kind":"fade"},{"t":37.232,"sel":"#s3-b4","kind":"stamp"},{"t":37.382,"sel":"#s3-n4","kind":"fade"},{"t":37.855,"sel":"#s3-b5","kind":"stamp"},{"t":38.005,"sel":"#s3-n5","kind":"fade"},{"t":38.255,"sel":"#s3-tally","kind":"pop"},{"t":39.455,"sel":"#host .bars i","kind":"talk","d":1.367},{"t":40.962,"sel":"#host .bars i","kind":"talk","d":2.881},{"t":41.215,"sel":"#s4-t-chips","kind":"rise"},{"t":41.215,"sel":"#s4-t-prompt","kind":"rise"},{"t":41.215,"sel":"#s4-t-status","kind":"rise"},{"t":41.215,"sel":"#s4-t-reply","kind":"rise"},{"t":41.462,"sel":"#s4-ub0","kind":"ubox","ui":"#s4-ui","target":"#s4-t-reply-3"},{"t":39.505,"sel":"#s4-t-composer-ph","kind":"hide"},{"t":39.505,"sel":"#s4-t-composer-ty","kind":"type","d":1.26,"n":42},{"t":41.015,"sel":"#s4-us","kind":"uring","ui":"#s4-ui","target":"#s4-t-send"},{"t":41.115,"sel":"#s4-t-composer-ty","kind":"hide"},{"t":41.115,"sel":"#s4-t-composer-ph","kind":"show"},{"t":39.205,"sel":"#s4-ui","kind":"ucam","ui":"#s4-ui","target":"#s4-t-composer","zoom":1.9},{"t":40.962,"sel":"#s4-ui","kind":"ucam","ui":"#s4-ui","target":"#s4-t-reply","zoom":1.6,"d":0.9},{"t":44.593,"sel":"#host .bars i","kind":"talk","d":1.118},{"t":45.851,"sel":"#host .bars i","kind":"talk","d":1.636},{"t":47.627,"sel":"#host .bars i","kind":"talk","d":2.006},{"t":49.773,"sel":"#host .bars i","kind":"talk","d":2.353},{"t":52.266,"sel":"#host .bars i","kind":"talk","d":2.673},{"t":44.443,"sel":"#s5-title","kind":"write","d":0.7},{"t":45.851,"sel":"#s5-i0","kind":"write","d":0.5},{"t":47.627,"sel":"#s5-i1","kind":"write","d":0.5},{"t":49.773,"sel":"#s5-i2","kind":"write","d":0.5},{"t":52.266,"sel":"#s5-i3","kind":"write","d":0.5},{"t":52.866,"sel":"#s5-i3","kind":"mark"},{"t":55.589,"sel":"#host .bars i","kind":"talk","d":1.565},{"t":57.294,"sel":"#host .bars i","kind":"talk","d":2.308},{"t":59.742,"sel":"#host .bars i","kind":"talk","d":2.292},{"t":62.174,"sel":"#host .bars i","kind":"talk","d":1.181},{"t":55.439,"sel":"#s6-title","kind":"rise"},{"t":55.539,"sel":"#s6-c0","kind":"rise"},{"t":55.619,"sel":"#s6-c1","kind":"rise"},{"t":55.699,"sel":"#s6-c2","kind":"rise"},{"t":57.294,"sel":"#s6-c0","kind":"on"},{"t":59.742,"sel":"#s6-c1","kind":"on"},{"t":62.174,"sel":"#s6-c2","kind":"on"},{"t":64.005,"sel":"#host .bars i","kind":"talk","d":2.573},{"t":66.718,"sel":"#host .bars i","kind":"talk","d":2.229},{"t":63.855,"sel":"#s7-comment","kind":"rise"},{"t":64.205,"sel":"#s7-key","kind":"stamp"},{"t":64.505,"sel":"#s7-line","kind":"fade"},{"t":64.605,"sel":"#s7-box","kind":"rise"},{"t":66.071,"sel":"#s7-ph","kind":"hide"},{"t":66.071,"sel":"#s7-draft","kind":"type","d":0.5,"n":5},{"t":66.871,"sel":"#s7-send","kind":"pop"}],"reveals":[{"id":"cap0-0","t":0.15,"hl":false},{"id":"cap0-1","t":0.462,"hl":false},{"id":"cap0-2","t":0.633,"hl":false},{"id":"cap0-3","t":0.85,"hl":false},{"id":"cap0-4","t":1.115,"hl":false},{"id":"cap0-5","t":1.238,"hl":false},{"id":"cap0-6","t":1.456,"hl":false},{"id":"cap0-7","t":1.815,"hl":false},{"id":"cap0-8","t":1.985,"hl":false},{"id":"cap0-9","t":2.156,"hl":false},{"id":"cap0-10","t":2.279,"hl":false},{"id":"cap0-11","t":2.496,"hl":false},{"id":"cap0-12","t":2.714,"hl":false},{"id":"cap0-13","t":2.932,"hl":false},{"id":"cap0-14","t":3.055,"hl":false},{"id":"cap0-15","t":3.13,"hl":false},{"id":"cap0-16","t":3.395,"hl":false},{"id":"cap1-0","t":4.19,"hl":false},{"id":"cap1-1","t":4.372,"hl":false},{"id":"cap1-2","t":4.656,"hl":false},{"id":"cap1-3","t":4.888,"hl":false},{"id":"cap1-4","t":5.222,"hl":true},{"id":"cap1-5","t":5.658,"hl":false},{"id":"cap1-6","t":5.739,"hl":false},{"id":"cap1-7","t":5.921,"hl":false},{"id":"cap1-8","t":6.052,"hl":false},{"id":"cap1-9","t":6.336,"hl":false},{"id":"cap1-10","t":6.569,"hl":false},{"id":"cap1-11","t":6.751,"hl":true},{"id":"cap1-12","t":7.439,"hl":false},{"id":"cap2-0","t":8.54,"hl":false},{"id":"cap2-1","t":8.711,"hl":false},{"id":"cap2-2","t":8.949,"hl":false},{"id":"cap2-3","t":9.317,"hl":false},{"id":"cap2-4","t":9.489,"hl":false},{"id":"cap2-5","t":9.858,"hl":false},{"id":"cap2-6","t":10.293,"hl":false},{"id":"cap2-7","t":10.398,"hl":false},{"id":"cap2-8","t":10.965,"hl":false},{"id":"cap2-9","t":11.334,"hl":false},{"id":"cap2-10","t":11.769,"hl":false},{"id":"cap2-11","t":12.203,"hl":false},{"id":"cap3-0","t":13.38,"hl":false},{"id":"cap3-1","t":13.511,"hl":false},{"id":"cap3-2","t":13.692,"hl":false},{"id":"cap3-3","t":14.024,"hl":false},{"id":"cap3-4","t":14.256,"hl":false},{"id":"cap3-5","t":14.638,"hl":false},{"id":"cap3-6","t":14.92,"hl":false},{"id":"cap3-7","t":15.202,"hl":false},{"id":"cap3-8","t":15.585,"hl":false},{"id":"cap3-9","t":15.766,"hl":false},{"id":"cap4-0","t":16.82,"hl":false},{"id":"cap4-1","t":17.257,"hl":false},{"id":"cap4-2","t":17.363,"hl":false},{"id":"cap4-3","t":17.866,"hl":false},{"id":"cap4-4","t":18.369,"hl":false},{"id":"cap4-5","t":18.805,"hl":true},{"id":"cap4-6","t":20.764,"hl":false},{"id":"cap5-0","t":21.46,"hl":false},{"id":"cap5-1","t":21.864,"hl":false},{"id":"cap5-2","t":22.084,"hl":false},{"id":"cap5-3","t":22.488,"hl":false},{"id":"cap5-4","t":22.892,"hl":true},{"id":"cap5-5","t":24.458,"hl":false},{"id":"cap5-6","t":24.556,"hl":false},{"id":"cap5-7","t":24.715,"hl":false},{"id":"cap5-8","t":24.936,"hl":false},{"id":"cap5-9","t":25.278,"hl":false},{"id":"cap5-10","t":25.56,"hl":false},{"id":"cap6-0","t":27.01,"hl":false},{"id":"cap6-1","t":27.193,"hl":false},{"id":"cap6-2","t":27.478,"hl":false},{"id":"cap6-3","t":28.068,"hl":false},{"id":"cap6-4","t":28.353,"hl":false},{"id":"cap6-5","t":28.587,"hl":false},{"id":"cap6-6","t":28.77,"hl":false},{"id":"cap6-7","t":29.309,"hl":true},{"id":"cap6-8","t":29.899,"hl":false},{"id":"cap7-0","t":30.45,"hl":false},{"id":"cap7-1","t":30.596,"hl":false},{"id":"cap7-2","t":30.742,"hl":true},{"id":"cap7-3","t":31.009,"hl":false},{"id":"cap7-4","t":31.195,"hl":false},{"id":"cap7-5","t":31.382,"hl":false},{"id":"cap8-0","t":32.397,"hl":false},{"id":"cap8-1","t":32.606,"hl":false},{"id":"cap8-2","t":32.724,"hl":false},{"id":"cap8-3","t":33.069,"hl":false},{"id":"cap8-4","t":33.187,"hl":false},{"id":"cap8-5","t":33.533,"hl":false},{"id":"cap8-6","t":33.878,"hl":false},{"id":"cap8-7","t":34.042,"hl":false},{"id":"cap9-0","t":34.647,"hl":true},{"id":"cap9-1","t":35.222,"hl":false},{"id":"cap9-2","t":35.45,"hl":false},{"id":"cap10-0","t":36.043,"hl":false},{"id":"cap10-1","t":36.439,"hl":false},{"id":"cap10-2","t":36.906,"hl":false},{"id":"cap10-3","t":37.161,"hl":false},{"id":"cap10-4","t":37.769,"hl":true},{"id":"cap10-5","t":38.023,"hl":false},{"id":"cap11-0","t":39.455,"hl":false},{"id":"cap11-1","t":39.64,"hl":false},{"id":"cap11-2","t":39.978,"hl":false},{"id":"cap11-3","t":40.214,"hl":false},{"id":"cap11-4","t":40.398,"hl":false},{"id":"cap12-0","t":40.962,"hl":false},{"id":"cap12-1","t":41.094,"hl":false},{"id":"cap12-2","t":41.43,"hl":false},{"id":"cap12-3","t":41.613,"hl":false},{"id":"cap12-4","t":42.101,"hl":false},{"id":"cap12-5","t":42.284,"hl":false},{"id":"cap12-6","t":42.619,"hl":false},{"id":"cap12-7","t":42.904,"hl":false},{"id":"cap12-8","t":43.138,"hl":false},{"id":"cap12-9","t":43.219,"hl":false},{"id":"cap13-0","t":44.593,"hl":false},{"id":"cap13-1","t":44.79,"hl":false},{"id":"cap13-2","t":45.041,"hl":false},{"id":"cap13-3","t":45.293,"hl":false},{"id":"cap14-0","t":45.851,"hl":false},{"id":"cap14-1","t":46.004,"hl":false},{"id":"cap14-2","t":46.2,"hl":false},{"id":"cap14-3","t":46.438,"hl":false},{"id":"cap14-4","t":46.634,"hl":false},{"id":"cap14-5","t":46.915,"hl":false},{"id":"cap15-0","t":47.627,"hl":false},{"id":"cap15-1","t":47.809,"hl":false},{"id":"cap15-2","t":47.94,"hl":false},{"id":"cap15-3","t":48.222,"hl":false},{"id":"cap15-4","t":48.504,"hl":false},{"id":"cap15-5","t":48.736,"hl":false},{"id":"cap15-6","t":48.968,"hl":false},{"id":"cap15-7","t":49.15,"hl":false},{"id":"cap16-0","t":49.773,"hl":false},{"id":"cap16-1","t":49.998,"hl":false},{"id":"cap16-2","t":50.567,"hl":false},{"id":"cap16-3","t":50.891,"hl":false},{"id":"cap16-4","t":51.116,"hl":false},{"id":"cap16-5","t":51.244,"hl":false},{"id":"cap16-6","t":51.42,"hl":false},{"id":"cap17-0","t":52.266,"hl":false},{"id":"cap17-1","t":52.421,"hl":false},{"id":"cap17-2","t":52.62,"hl":false},{"id":"cap17-3","t":52.861,"hl":false},{"id":"cap17-4","t":53.189,"hl":false},{"id":"cap17-5","t":53.387,"hl":false},{"id":"cap17-6","t":53.499,"hl":true},{"id":"cap17-7","t":54.603,"hl":false},{"id":"cap18-0","t":55.589,"hl":false},{"id":"cap18-1","t":55.725,"hl":false},{"id":"cap18-2","t":56.121,"hl":false},{"id":"cap18-3","t":56.361,"hl":false},{"id":"cap18-4","t":56.653,"hl":false},{"id":"cap19-0","t":57.294,"hl":false},{"id":"cap19-1","t":57.46,"hl":false},{"id":"cap19-2","t":57.626,"hl":false},{"id":"cap19-3","t":58.116,"hl":false},{"id":"cap19-4","t":58.282,"hl":false},{"id":"cap19-5","t":58.494,"hl":false},{"id":"cap19-6","t":58.753,"hl":false},{"id":"cap19-7","t":58.873,"hl":false},{"id":"cap19-8","t":59.039,"hl":true},{"id":"cap19-9","t":59.297,"hl":false},{"id":"cap20-0","t":59.742,"hl":false},{"id":"cap20-1","t":59.918,"hl":false},{"id":"cap20-2","t":60.094,"hl":false},{"id":"cap20-3","t":60.172,"hl":false},{"id":"cap20-4","t":60.544,"hl":false},{"id":"cap20-5","t":60.769,"hl":true},{"id":"cap20-6","t":61.727,"hl":false},{"id":"cap21-0","t":62.174,"hl":false},{"id":"cap21-1","t":62.383,"hl":false},{"id":"cap21-2","t":62.637,"hl":false},{"id":"cap21-3","t":62.846,"hl":false},{"id":"cap22-0","t":64.005,"hl":false},{"id":"cap22-1","t":64.384,"hl":true},{"id":"cap22-2","t":64.664,"hl":false},{"id":"cap22-3","t":64.843,"hl":false},{"id":"cap22-4","t":65.073,"hl":false},{"id":"cap22-5","t":65.303,"hl":false},{"id":"cap22-6","t":65.482,"hl":false},{"id":"cap22-7","t":65.662,"hl":false},{"id":"cap22-8","t":65.941,"hl":false},{"id":"cap23-0","t":66.718,"hl":false},{"id":"cap23-1","t":66.899,"hl":false},{"id":"cap23-2","t":67.131,"hl":false},{"id":"cap23-3","t":67.363,"hl":false},{"id":"cap23-4","t":67.545,"hl":false},{"id":"cap23-5","t":67.776,"hl":false},{"id":"cap23-6","t":68.008,"hl":false},{"id":"cap23-7","t":68.442,"hl":false}],"accent":"#5B4CF5","mark":"#FFE58A","ink":"#16140F"};
+    // Fit user-supplied text before constructing the synchronous GSAP timeline.
+    function fitHeight(element, maxHeight, min) {
+      var size = parseFloat(getComputedStyle(element).fontSize);
+      while (size > min && element.scrollHeight > maxHeight) { size -= 2; element.style.fontSize = size + 'px'; }
+    }
+    function fitWidth(element, maxWidth) {
+      var size = parseFloat(getComputedStyle(element).fontSize);
+      while (size > 16 && element.scrollWidth > maxWidth) { size -= 2; element.style.fontSize = size + 'px'; }
+    }
+    document.querySelectorAll('.cap').forEach(function(el) { fitHeight(el, 300, 36); });
+    document.querySelectorAll('.wb-title, .q-req, .v-title, .st-title').forEach(function(el) { fitHeight(el, Number(el.dataset.max || 400), 34); });
+    document.querySelectorAll('.q-card').forEach(function(el) { fitHeight(el, 640, 28); });
+    document.querySelectorAll('.sp-col').forEach(function(el) { var items = el.querySelectorAll('.sp-item, .sp-line'); var size = 0; while (el.scrollHeight > el.clientHeight && size < 12) { items.forEach(function(i) { i.style.fontSize = (parseFloat(getComputedStyle(i).fontSize) - 2) + 'px'; }); size++; } });
+    document.querySelectorAll('.c-comment').forEach(function(el) { fitWidth(el, el.clientWidth); });
+    document.querySelectorAll('.c-key').forEach(function(el) { fitWidth(el, 920); });
+
+    // App scenes point the camera, boxes and cursor at elements: measure every target in UI px before any tween
+    // applies a transform (a display:none ancestor is shown just for the measurement).
+    function rectIn(uiSel, targetSel) {
+      var ui = document.querySelector(uiSel), el = document.querySelector(targetSel), forced = [];
+      for (var p = el; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).display === 'none') { forced.push([p, p.style.display]); p.style.display = 'block'; }
+      var r = el.getBoundingClientRect(), o = ui.getBoundingClientRect();
+      forced.forEach(function(f) { f[0].style.display = f[1]; });
+      return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+    }
+    // Fit a UI rect into the 1000x1180 window: never past maxZoom, centred on the rect, and never off the UI's edges.
+    function fitTo(r, maxZoom) {
+      var VW = 1000, VH = 1180, W = 1448, H = 1200, sc = Math.min(VW / r.w, VH / r.h, maxZoom || 2.2) * 0.92;
+      function clamp(v, size, view) { return size * sc <= view ? (view - size * sc) / 2 : Math.min(0, Math.max(view - size * sc, v)); }
+      return { x: clamp(VW / 2 - (r.x + r.w / 2) * sc, W, VW), y: clamp(VH / 2 - (r.y + r.h / 2) * sc, H, VH), s: sc };
+    }
+    plan.anims.forEach(function(a) { if (a.target) a.r = rectIn(a.ui, a.target); });
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    var kinds = {
+      rise: function(s, t) { tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, t); },
+      fade: function(s, t) { tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t); },
+      hide: function(s, t) { tl.set(s, { opacity: 0 }, t); },
+      show: function(s, t) { tl.to(s, { opacity: 1, duration: 0.2 }, t); },
+      pop: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, t); },
+      stamp: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.24, ease: 'power3.in' }, t); },
+      draw: function(s, t) { tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power2.out' }, t); },
+      type: function(s, t, a) { tl.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: a.d, ease: 'steps(' + a.n + ')' }, t); },
+      write: function(s, t, a) { tl.fromTo(s, { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: a.d, ease: 'power1.inOut' }, t); },
+      mark: function(s, t) { tl.to(s, { backgroundColor: plan.mark, duration: 0.25 }, t); },
+      ink: function(s, t) { tl.to(s, { color: plan.ink, duration: 0.3 }, t); },
+      on: function(s, t) { tl.to(s, { borderColor: plan.accent, duration: 0.2 }, t); tl.to(s + ' .st-num', { backgroundColor: plan.accent, color: '#FFFFFF', duration: 0.2 }, t); },
+      // Shot camera: a.x/a.y/a.s is the image transform (translate then scale from the top-left corner).
+      cam: function(s, t, a) {
+        if (a.d) tl.to(s, { x: a.x, y: a.y, scale: a.s, duration: a.d, ease: 'power2.inOut' }, t);
+        else tl.set(s, { x: a.x, y: a.y, scale: a.s }, t);
+      },
+      box: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, t); },
+      ucam: function(s, t, a) {
+        var f = fitTo(a.r, a.zoom);
+        if (a.d) tl.to(s, { x: f.x, y: f.y, scale: f.s, duration: a.d, ease: 'power2.inOut' }, t);
+        else tl.set(s, { x: f.x, y: f.y, scale: f.s }, t);
+      },
+      ubox: function(s, t, a) {
+        var el = document.querySelector(s);
+        el.style.left = (a.r.x - 6) + 'px'; el.style.top = (a.r.y - 5) + 'px'; el.style.width = (a.r.w + 12) + 'px'; el.style.height = (a.r.h + 10) + 'px';
+        tl.fromTo(s, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, t);
+      },
+      ucur: function(s, t, a) {
+        var x = a.r.x + a.r.w * (a.fx === undefined ? 0.5 : a.fx), y = a.r.y + a.r.h * (a.fy === undefined ? 0.5 : a.fy);
+        if (a.d) tl.to(s, { x: x, y: y, duration: a.d, ease: 'power2.inOut' }, t); else tl.set(s, { x: x, y: y }, t);
+      },
+      uring: function(s, t, a) {
+        var el = document.querySelector(s);
+        el.style.left = (a.r.x + a.r.w * (a.fx === undefined ? 0.5 : a.fx)) + 'px'; el.style.top = (a.r.y + a.r.h * (a.fy === undefined ? 0.5 : a.fy)) + 'px';
+        tl.fromTo(s, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.45, ease: 'power2.out' }, t);
+      },
+      move: function(s, t, a) { tl.to(s, { x: a.x, y: a.y, duration: a.d, ease: 'power2.inOut' }, t); },
+      click: function(s, t) { tl.fromTo(s, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.45, ease: 'power2.out' }, t); },
+      talk: function(s, t, a) {
+        document.querySelectorAll(s).forEach(function(bar, i) {
+          var n = Math.max(1, Math.floor(a.d / 0.16));
+          for (var k = 0; k < n; k++) tl.to(bar, { scaleY: 0.35 + ((i * 7 + k * 13) % 10) / 13, duration: 0.08, ease: 'sine.inOut' }, t + k * 0.16 + i * 0.02).to(bar, { scaleY: 0.3, duration: 0.08 }, t + k * 0.16 + 0.08 + i * 0.02);
+        });
+      }
+    };
+    tl.fromTo('#bar', { scaleX: 0 }, { scaleX: 1, duration: plan.duration, ease: 'none' }, 0);
+    plan.anims.forEach(function(a) { kinds[a.kind](a.sel, a.t, a); });
+    plan.reveals.forEach(function(w) {
+      tl.fromTo('#' + w.id, { opacity: 0, y: 10, scale: w.hl ? 0.7 : 0.94 }, { opacity: 1, y: 0, scale: 1, duration: w.hl ? 0.2 : 0.12, ease: w.hl ? 'back.out(2.4)' : 'power2.out' }, w.t);
+    });
+    tl.set('#notes-diff', { opacity: 1 }, plan.duration);
+    window.__timelines['notes-diff'] = tl;
+  </script>
+</body>
+</html>

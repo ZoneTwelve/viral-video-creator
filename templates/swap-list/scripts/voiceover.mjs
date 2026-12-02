@@ -1,4 +1,4 @@
-// Voice-over engine shared by the voice-driven templates (swap-list, feature-drop, prompt-anthem; keep the copies identical).
+// Voice-over engine shared by the voice-driven templates (swap-list, feature-drop, prompt-anthem, notes-diff; keep the copies identical).
 // Every spoken line becomes a cached text-to-speech clip (macOS say, or Qwen3-TTS through tools/tts) or the user's own
 // recording. Lines are laid end to end, captions reveal word by word in step with them, and voice, sound effects and
 // optional music are mixed into one track.
@@ -173,14 +173,34 @@ export function mixdown(narration, duration, { sfx = true, music = {} } = {}) {
 }
 
 // Caption text → tokens. {Highlights} stay whole; CJK characters reveal one at a time; other text reveals word by word.
+// CJK tokens carry a phrase number `g` (a word plus the kana, particle, punctuation or counter after it) so lines wrap
+// between phrases, never inside one.
 const cjk = '\\u2e80-\\u2fff\\u3000-\\u303f\\u3040-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff\\uff00-\\uffef';
 const pieces = new RegExp(`[${cjk}]|[^\\s${cjk}]+|\\s+`, 'g'), isCjk = new RegExp(`[${cjk}]`);
+const words = new Intl.Segmenter('ja', { granularity: 'word' }), kana = /^[\u3040-\u309f]+$/, number = /^[0-9０-９][0-9０-９.,]*$/, mark = /^\p{P}+$/u, opening = /^[\p{Ps}\p{Pi}]+$/u;
+const particle = /^[的了吗呢吧啊着过地得么]$/;
+const plain = (text, out) => { for (const [piece] of text.matchAll(pieces)) out.push(/^\s+$/.test(piece) ? { space: true } : { text: piece }); };
 export function tokens(text) {
   const out = [];
+  let g = 0;
   for (const part of text.split(/(\{[^{}]*\})/)) {
     if (!part) continue;
     if (part.startsWith('{') && part.endsWith('}')) { out.push({ text: part.slice(1, -1), hl: true }); continue; }
-    for (const [piece] of part.matchAll(pieces)) out.push(/^\s+$/.test(piece) ? { space: true } : { text: piece });
+    if (!isCjk.test(part)) { plain(part, out); continue; }
+    // Latin runs inside CJK text keep the word-by-word path; CJK segments join into phrases.
+    let size = 0, started = false, closed = true, hold = false, afterNumber = false, latin = '';
+    for (const { segment } of words.segment(part)) {
+      // Punctuation here belongs to the CJK text, including the curly quotes Chinese uses (“”).
+      const num = number.test(segment), n = [...segment].length, punct = mark.test(segment), opens = opening.test(segment);
+      if (!num && !punct && !isCjk.test(segment)) { latin += segment; continue; }
+      if (latin) { plain(latin, out); latin = ''; closed = true; hold = false; afterNumber = false; }
+      // An opening bracket starts the next phrase; other punctuation ends the one before it.
+      const attach = hold || (started && punct && !opens) || (!closed && (afterNumber || particle.test(segment) || (kana.test(segment) && size < 8)));
+      if (!attach) { g++; size = 0; started = true; }
+      for (const [piece] of segment.matchAll(pieces)) out.push({ text: piece, g });
+      size += n; hold = opens; closed = punct && !opens; afterNumber = num;
+    }
+    if (latin) plain(latin, out);
   }
   return out;
 }
@@ -194,19 +214,20 @@ export function revealTimes(list, start, seconds) {
 // Caption HTML for one spoken line, plus the reveal events for the timeline.
 export function caption(id, line, className) {
   const list = tokens(line.text), times = revealTimes(list, line.start, line.seconds), reveals = [];
-  let html = '', n = 0, open = false;
-  const punctuation = /^\p{P}+$/u;
+  let html = '', n = 0, open = false, group;
+  const punctuation = /^\p{P}+$/u, close = () => { if (open) html += '</span>'; open = false; group = undefined; };
   list.forEach((t, i) => {
-    if (t.space) { html += ' '; return; }
+    if (t.space) { close(); html += ' '; return; }
     // Punctuation right after a highlight stays on its line ("{prototype}," never wraps before the comma).
     const glue = t.hl && list[i + 1] && !list[i + 1].space && punctuation.test(list[i + 1].text);
-    if (glue) { html += '<span class="nw">'; open = true; }
+    if (glue) { close(); html += '<span class="nw">'; open = 'glue'; }
+    else if (open !== 'glue' && t.g !== group) { close(); if (t.g !== undefined) { html += '<span class="nw">'; open = 'phrase'; group = t.g; } }
     const wid = id + '-' + n++;
     html += '<span id="' + wid + '" class="w' + (t.hl ? ' hl' : '') + '">' + esc(t.text) + '</span>';
-    if (open && !glue) { html += '</span>'; open = false; }
+    if (open === 'glue' && !glue) close();
     reveals.push({ id: wid, t: Number(times[i].toFixed(3)), hl: Boolean(t.hl) });
   });
-  if (open) html += '</span>';
+  close();
   return { html: '<span class="cap-text">' + html + '</span>', reveals, className };
 }
 // "Every one is {free}" → HTML with the braced words wrapped in a marker span.
