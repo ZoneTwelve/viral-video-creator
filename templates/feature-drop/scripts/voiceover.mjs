@@ -43,6 +43,7 @@ export function normalizeVoice(voice) {
   if (!Number.isInteger(voice.rate) || voice.rate < 90 || voice.rate > 320) throw new Error('voice.rate must be 90–320 words per minute.');
   if (!Number.isFinite(voice.gap) || voice.gap < 0 || voice.gap > 2) throw new Error('voice.gap must be 0–2 seconds.');
   if (!Number.isFinite(voice.volume) || voice.volume < 0 || voice.volume > 3) throw new Error('voice.volume must be 0–3.');
+  if (voice.tempo !== undefined && (!Number.isFinite(voice.tempo) || voice.tempo < 0.8 || voice.tempo > 1.3)) throw new Error('voice.tempo must be 0.8–1.3.');
 }
 
 // A line is "text with {highlights}" or { text, speak, audio, mood }:
@@ -108,7 +109,8 @@ export class Narration {
   constructor(root, voice) { this.root = root; this.voice = voice; this.t = 0; this.spoken = []; this.effects = []; this.pending = []; }
   wait(seconds) { this.t += seconds; return this.t; }
   say(line, extra = {}) {
-    const { file, seconds, pending } = speech(this.root, line, this.voice);
+    // voice.tempo speeds every line up (or down) in the mix, so cached clips are reused and timing follows the new length.
+    const { file, seconds: raw, pending } = speech(this.root, line, this.voice), seconds = raw / (this.voice.tempo || 1);
     if (pending) this.pending.push({ text: pending, file });
     const entry = { ...line, ...extra, file, start: this.t, seconds, end: this.t + seconds };
     this.spoken.push(entry);
@@ -125,7 +127,9 @@ const effects = {
   type: "aevalsrc='0.2*sin(2*PI*2500*t)*exp(-mod(t,0.065)*130)':s=48000:d=0.45",
   thud: "aevalsrc='0.95*sin(2*PI*(170-90*t/0.24)*t)*exp(-t*15)':s=48000:d=0.26",
   ding: "aevalsrc='0.32*(sin(2*PI*1320*t)+0.5*sin(2*PI*1980*t))*exp(-t*6)':s=48000:d=0.6",
-  tick: "aevalsrc='0.22*sin(2*PI*1900*t)*exp(-t*90)':s=48000:d=0.05"
+  tick: "aevalsrc='0.22*sin(2*PI*1900*t)*exp(-t*90)':s=48000:d=0.05",
+  // A crisp mouse click: a bright transient plus a very short noise snap.
+  click: "aevalsrc='0.5*sin(2*PI*3800*t)*exp(-t*380)+0.32*(2*random(0)-1)*exp(-t*900)':s=48000:d=0.04"
 };
 function effect(root, name) {
   const relative = 'assets/voice/sfx-' + name + '-' + hash(effects[name]).slice(0, 8) + '.wav', target = path.join(root, relative);
@@ -141,11 +145,11 @@ function effect(root, name) {
 export function mixdown(narration, duration, { sfx = true, music = {} } = {}) {
   if (narration.pending.length) throw new Error('Voice lines are waiting for tools/tts: synthesize() them and build again.');
   const root = narration.root;
-  const parts = narration.spoken.map(s => ({ file: s.file, at: s.start, volume: narration.voice.volume }));
+  const parts = narration.spoken.map(s => ({ file: s.file, at: s.start, volume: narration.voice.volume, tempo: narration.voice.tempo || 1 }));
   if (sfx) for (const e of narration.effects) parts.push({ file: effect(root, e.name), at: e.at, volume: 0.55 * e.volume });
   if (!parts.length) return null;
   const stamp = file => fs.statSync(asset(root, file)).mtimeMs;
-  const relative = 'assets/voice/mix-' + hash([parts.map(p => [p.file, stamp(p.file), p.at.toFixed(3), p.volume]), duration.toFixed(3), music.file ? [music.file, stamp(music.file), music.volume] : null]) + '.m4a';
+  const relative = 'assets/voice/mix-' + hash([parts.map(p => [p.file, stamp(p.file), p.at.toFixed(3), p.volume, ...(p.tempo && p.tempo !== 1 ? [p.tempo] : [])]), duration.toFixed(3), music.file ? [music.file, stamp(music.file), music.volume] : null]) + '.m4a';
   const target = path.join(root, relative);
   if (fs.existsSync(target)) return relative;
   // Every input and the padding are bounded (-t, apad=whole_dur): with an endless stream in the graph, ffmpeg 8
@@ -154,7 +158,7 @@ export function mixdown(narration, duration, { sfx = true, music = {} } = {}) {
   parts.forEach((p, i) => {
     args.push('-i', asset(root, p.file));
     const ms = Math.max(0, Math.round(p.at * 1000));
-    chains.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${p.volume.toFixed(3)},adelay=${ms}|${ms}[a${i}]`);
+    chains.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,${p.tempo && p.tempo !== 1 ? 'atempo=' + p.tempo + ',' : ''}volume=${p.volume.toFixed(3)},adelay=${ms}|${ms}[a${i}]`);
     labels.push(`[a${i}]`);
   });
   if (music.file) {

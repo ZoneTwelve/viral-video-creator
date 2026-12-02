@@ -1,0 +1,266 @@
+{
+  "lang": "en",
+  "url": "https://youmind.com/new-task?tab=home",
+  "voice": {
+    "speaker": "Samantha",
+    "rate": 190,
+    "gap": 0.14,
+    "volume": 1
+  },
+  "music": {
+    "file": "",
+    "volume": 0.1
+  },
+  "sfx": true,
+  "ui": {
+    "brand": "YouMind",
+    "board": "Ideas",
+    "credits": "",
+    "headline": "What can I do for you?",
+    "placeholder": "Describe a task or ask anything",
+    "modes": [
+      "Inspirations",
+      "Home"
+    ],
+    "model": "Auto",
+    "categories": [
+      "For you",
+      "Research",
+      "Write",
+      "Image",
+      "Slides",
+      "Video",
+      "Webpage"
+    ],
+    "browse": "Browse all",
+    "nav": [
+      "New task",
+      "Boards",
+      "Sprite",
+      "Skills",
+      "Scheduled",
+      "Search"
+    ],
+    "favoritesLabel": "Favorites",
+    "favorites": [
+      "Work",
+      "Personal"
+    ],
+    "recentsLabel": "Recents",
+    "recents": [
+      "Product research",
+      "Weekly review",
+      "Launch plan",
+      "Reading list",
+      "Podcast notes",
+      "Competitor scan",
+      "Learn Korean: daily phrases",
+      "Trip to Kyoto",
+      "Course outline"
+    ],
+    "invite": "Invite friends",
+    "inviteSub": "Earn credits and gift cards",
+    "account": "You",
+    "plan": "Max",
+    "cards": [
+      {
+        "title": "Naive Doodle Avatar",
+        "kind": "Image",
+        "art": "doodle",
+        "label": "Naive Doodle Avatar"
+      },
+      {
+        "title": "Serif & Void Minimal",
+        "kind": "Slides",
+        "art": "serif",
+        "label": "Brand Deck Template ✱"
+      },
+      {
+        "title": "Whimsical storybook",
+        "kind": "Slides",
+        "art": "story",
+        "label": "Alice in Wonderland"
+      },
+      {
+        "title": "YouTube Video to Article",
+        "kind": "Write",
+        "art": "video",
+        "label": "YouTube Video to Article"
+      },
+      {
+        "title": "Ideas in Motion",
+        "kind": "Video",
+        "art": "motion",
+        "label": "IDEAS IN MOTION"
+      },
+      {
+        "title": "Fiscal Year Report",
+        "kind": "Slides",
+        "art": "report",
+        "label": "Fiscal Year 2026"
+      },
+      {
+        "title": "Bazi Astrology",
+        "kind": "Webpage",
+        "art": "chart",
+        "label": "BAZI ASTROLOGY"
+      },
+      {
+        "title": "Daily Vlog",
+        "kind": "Video",
+        "art": "vlog",
+        "label": "Daily Vlog"
+      }
+    ]
+  },
+  "menu": {
+    "title": "Model",
+    "auto": "Auto mode",
+    "autoNote": "Matches your task with the right model, balancing quality, speed, and credit usage.",
+    "section": "Recommended",
+    "more": "More models",
+    "models": [
+      {
+        "name": "GPT-6.2 Astra",
+        "by": "openai",
+        "tag": "All-rounder",
+        "credits": "30x credits"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "by": "openai",
+        "tag": "Complex tasks",
+        "credits": "8x credits"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "by": "openai",
+        "tag": "Fast & capable",
+        "credits": "4x credits"
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "by": "anthropic",
+        "tag": "Most advanced",
+        "credits": "40x credits"
+      },
+      {
+        "name": "Claude Opus 5.5",
+        "by": "anthropic",
+        "tag": "Best overall",
+        "credits": "16x credits"
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "by": "anthropic",
+        "tag": "Daily tasks",
+        "credits": "8x credits"
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "by": "google",
+        "tag": "Most expressive",
+        "credits": "16x credits"
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "by": "google",
+        "tag": "Fast & powerful",
+        "credits": "16x credits"
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "by": "google",
+        "tag": "Light but solid",
+        "credits": "6x credits"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "by": "deepseek",
+        "tag": "Smart & affordable",
+        "credits": "1x credits"
+      }
+    ],
+    "moreModels": [
+      {
+        "name": "Claude Fable 5.1",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Fable 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 4.6",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 4.6",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Haiku 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "GPT-6 Astra",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.1 Sol",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6 Sol",
+        "by": "openai",
+        "badge": "High"
+      },
+      {
+        "name": "GPT-6 Luna",
+        "by": "openai"
+      }
+    ]
+  },
+  "hook": {
+    "text": "The best AI model for {every job}",
+    "say": [
+      "The best AI model for every job.",
+      "All inside YouMind."
+    ]
+  },
+  "beats": [
+    {
+      "ask": "Everyday tasks?",
+      "model": "Claude Sonnet 5.5"
+    },
+    {
+      "ask": "On a tight budget?",
+      "model": "DeepSeek V4.1 Flash"
+    },
+    {
+      "ask": "Want an older favorite?",
+      "more": true,
+      "sub": "Claude Opus 4.6 · Claude Haiku 5.5 · GPT-6 Luna"
+    },
+    {
+      "ask": "Can't decide?",
+      "auto": true
+    }
+  ],
+  "outro": {
+    "text": "One platform. {Every model.}",
+    "cta": "Save this for later",
+    "say": [
+      "One platform. Every model.",
+      "Save this so you know which one to pick."
+    ]
+  }
+}

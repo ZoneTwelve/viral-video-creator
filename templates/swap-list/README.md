@@ -48,6 +48,7 @@ pnpm check:swap-list      # lint + 瀏覽器版面檢查
   可加 `language`（`english`、`chinese`…，預設 `auto`）和 `seed`（預設 1）。所有沒快取的句子一次產生，模型只載入一次。
 - 沒有裝模型時改 `"engine": "say"`，用 macOS 語音 `voice.speaker`（英文 `Samantha`、`Daniel`，繁中 `Meijia`）和 `voice.rate`。
 - 表情 `mood`：`neutral`、`happy`、`wow`、`think`。
+- `voice.tempo`（0.8–1.3，預設 1）在混音時整體加快或放慢旁白，不必重新產生語音；時間軸跟著新的長度走。
 - 語音、音效與混音都快取在 `assets/voice/`（不納入 Git）；改了文字才會重新產生。
 
 範例內容是六組真實的開源替代（Loom → Cap、Figma → Penpot、Notion → AppFlowy、Calendly → Cal.com、Intercom → Chatwoot、Zoom → Jitsi Meet），圖示用字母方塊，沒有使用任何品牌標誌。

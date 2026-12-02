@@ -18,6 +18,8 @@
 | [feature-launch](templates/feature-launch/README.md) | 橫式功能發佈片：散落各平台的問題 → 開啟連接器 → 五段「一句話提問 → 結果頁」示範 → 九宮格 → 開關結尾，只有音樂 |
 | [edit-swarm](templates/edit-swarm/README.md) | 4:5 剪輯工作台：十八個游標同時拖素材、打字幕、抓 9:16 裁切框、點遍整個介面，片段硬切加鏡頭推拉，最後衝進輸出畫面轉到 YouMind 結尾卡 |
 | [notes-diff](templates/notes-diff/README.md) | 直式螢幕錄影風講解：白板開場、會前筆記與 AI 整理並排、客戶原話卡、猜測對答案，旁白泡泡加燒入字幕，支援英日文 |
+| [every-job](templates/every-job/README.md) | 直式快問快答：「每件事用哪個 AI」，HTML 重建的 YouMind 首頁與模型選單，游標點到哪個模型就黃字報出名稱、說明與點數，最後是 More models 與 Auto mode |
+| [pov-tabs](templates/pov-tabs/README.md) | 直式 POV 短片：上方一句 POV 文字，HTML 重建的瀏覽器裡 AI 工具分頁越開越多，最後收成一個 YouMind 分頁並打開模型選單，黑底標語收尾 |
 
 ```text
 viral-video-creator/
