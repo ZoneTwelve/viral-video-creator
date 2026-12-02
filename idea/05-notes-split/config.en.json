@@ -1,0 +1,490 @@
+{
+  "lang": "en",
+  "url": "youmind.com",
+  "host": "Narrator",
+  "mock": "",
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-female-explainer.wav",
+    "refText": "Here's what I noticed. You write down what you're thinking, the AI keeps track of what everyone actually said, and after the call, the two come together.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  },
+  "music": {
+    "file": "assets/inputs/music/idea-05.m4a",
+    "volume": 0.18
+  },
+  "sfx": true,
+  "scenes": [
+    {
+      "type": "board",
+      "url": "whiteboard",
+      "title": "Wish a tool could {sort out} your customer interviews?",
+      "items": [
+        "Your notes: what {you} were thinking",
+        "Their exact words: gone"
+      ],
+      "say": [
+        "Ever wished a tool could sort out your customer interviews for you?",
+        "Your notes say what {you} were thinking.",
+        "What the customer {actually said} is gone."
+      ]
+    },
+    {
+      "type": "steps",
+      "url": "youmind.com",
+      "title": "In YouMind: interview → notes → their words",
+      "steps": [
+        {
+          "text": "Interview",
+          "sub": "Bring your questions"
+        },
+        {
+          "text": "Notes into a Board",
+          "sub": "In any language"
+        },
+        {
+          "text": "Get back what they actually said",
+          "sub": "Their words, checked against your questions"
+        }
+      ],
+      "say": [
+        "Here's how I do it in YouMind.",
+        "Interview the customer,",
+        "drop the notes into a {Board},",
+        "and get back {what they actually said}, checked against every question you had."
+      ]
+    },
+    {
+      "type": "split",
+      "url": "youmind.com",
+      "left": {
+        "title": "Our questions going in",
+        "lines": [
+          "power users = devs?",
+          "edge = whole workflow?",
+          "need an aha moment?",
+          "price a blocker?",
+          "will they share skills?"
+        ]
+      },
+      "right": {
+        "title": "What one power user taught us",
+        "sections": [
+          {
+            "heading": "Findings",
+            "items": [
+              "Her edge with AI is taste, not technical skill",
+              "Everything she ships is finished in YouMind",
+              "Images with correct Chinese text keep her here",
+              "She pays, but drafts in a cheaper tool"
+            ]
+          },
+          {
+            "heading": "Next",
+            "items": [
+              "Protect the finishing step",
+              "Close the video gap"
+            ]
+          }
+        ]
+      },
+      "pairs": [
+        {
+          "left": 1,
+          "right": [
+            0,
+            1
+          ]
+        },
+        {
+          "left": 3,
+          "right": [
+            0,
+            3
+          ]
+        },
+        {
+          "left": 0,
+          "right": [
+            0,
+            0
+          ]
+        }
+      ],
+      "say": [
+        "On the left, the questions my team brought into a real user interview.",
+        "On the right, what YouMind wrote from the interview notes.",
+        "“Our edge is the whole workflow?” became {everything she ships is finished here}.",
+        "“Price a blocker?” became {she pays, but drafts somewhere cheaper}."
+      ]
+    },
+    {
+      "type": "app",
+      "view": "split",
+      "board": "Power-user interview — anonymized",
+      "tab": "tasks",
+      "sidebar": [
+        "What one power user taught us"
+      ],
+      "time": "16:28",
+      "chat": {
+        "files": [
+          "Interview notes — AIGC creator (anonymized)",
+          "Our questions going in"
+        ],
+        "prompt": "This Board has the notes from a real user interview (in Chinese, anonymized) and the questions our team brought into it. Create an English document titled \"What one power user taught us\" with:\n1. Findings: one line each, followed by her own words as a quote, translated into English.\n2. Our questions vs. the interview: for each question, say Confirmed, Wrong or Mixed, with the quote that settles it.\n3. What we should do next.\nUse only what is in the interview notes. Keep each translated quote faithful to the original wording.",
+        "status": "Done in 74s"
+      },
+      "doc": {
+        "title": "Our questions going in",
+        "lead": "*Questions our team brought into this interview, reconstructed from the team's interview thread.*",
+        "blocks": [
+          {
+            "p": "power users = devs / designers / \"creators\"?"
+          },
+          {
+            "p": "our edge = covering the whole workflow?"
+          },
+          {
+            "p": "need an aha moment to win them?"
+          },
+          {
+            "p": "price a blocker?"
+          },
+          {
+            "p": "skill marketplace: will they share?"
+          }
+        ]
+      },
+      "camera": [
+        {
+          "target": "title",
+          "zoom": 1.9
+        },
+        {
+          "target": "doc:2",
+          "zoom": 1.9,
+          "at": 0
+        },
+        {
+          "target": "chips",
+          "zoom": 2.0,
+          "at": 1
+        }
+      ],
+      "boxes": [
+        {
+          "target": "doc:1",
+          "at": 0
+        },
+        {
+          "target": "chips",
+          "at": 1
+        }
+      ],
+      "cursor": [
+        {
+          "target": "doc:4",
+          "fx": 0.9
+        },
+        {
+          "target": "chip:0",
+          "at": 1,
+          "click": true
+        }
+      ],
+      "say": [
+        "Here's the real thing in YouMind: our questions,",
+        "and the anonymized interview notes, in one {Board}."
+      ]
+    },
+    {
+      "type": "app",
+      "view": "split",
+      "board": "Power-user interview — anonymized",
+      "tab": "files",
+      "sidebar": [
+        "What one power user taught us",
+        "Our questions going in",
+        "Interview notes — AIGC creator (anonymized)"
+      ],
+      "time": "16:28",
+      "chat": {
+        "files": [
+          "Interview notes — AIGC creator (anonymized)",
+          "Our questions going in"
+        ],
+        "prompt": "This Board has the notes from a real user interview (in Chinese, anonymized) and the questions our team brought into it. Create an English document titled \"What one power user taught us\" with:\n1. Findings: one line each, followed by her own words as a quote, translated into English.\n2. Our questions vs. the interview: for each question, say Confirmed, Wrong or Mixed, with the quote that settles it.\n3. What we should do next.\nUse only what is in the interview notes. Keep each translated quote faithful to the original wording.",
+        "status": "Done in 74s"
+      },
+      "doc": {
+        "title": "Interview notes — AIGC creator (anonymized)",
+        "lead": "*YouMind 团队 2026 年 3 月的一场真实用户深度访谈纪要。为保护受访者隐私，姓名、职务、毕业院校、课程与个人系统名称已隐去。*",
+        "blocks": [
+          {
+            "h": "嘴上说贵，身体诚实"
+          },
+          {
+            "p": "她用 Claude Code 写初稿，因为更便宜；但所有内容的最终产出都回到 YouMind 完成。"
+          },
+          {
+            "q": "“写文章真的是好用，有生图真的是好用，虽然它贵，可是我依然愿意为它买单。”"
+          },
+          {
+            "q": "“我不能去别的地方生图，我只能在 YouMind 生，因为别的地方还是有点乱码。”"
+          }
+        ]
+      },
+      "camera": [
+        {
+          "target": "doc:0",
+          "zoom": 2.0
+        },
+        {
+          "target": "doc:3",
+          "zoom": 2.0,
+          "at": 1
+        }
+      ],
+      "boxes": [
+        {
+          "target": "doc:3",
+          "at": 1
+        }
+      ],
+      "say": [
+        "The notes are in Chinese,",
+        "with her own words kept {as she said them}."
+      ]
+    },
+    {
+      "type": "app",
+      "view": "chat",
+      "board": "Power-user interview — anonymized",
+      "tab": "tasks",
+      "sidebar": [
+        "What one power user taught us"
+      ],
+      "time": "16:28",
+      "chat": {
+        "files": [
+          "Interview notes — AIGC creator (anonymized)",
+          "Our questions going in"
+        ],
+        "prompt": "This Board has the notes from a real user interview (in Chinese, anonymized) and the questions our team brought into it. Create an English document titled \"What one power user taught us\" with:\n1. Findings: one line each, followed by her own words as a quote, translated into English.\n2. Our questions vs. the interview: for each question, say Confirmed, Wrong or Mixed, with the quote that settles it.\n3. What we should do next.\nUse only what is in the interview notes. Keep each translated quote faithful to the original wording.",
+        "status": "Done in 74s",
+        "reply": [
+          {
+            "p": "I've created **\"What one power user taught us\"** with the three sections you asked for. It's built only from the interview notes."
+          },
+          {
+            "h": "Verdicts on your five questions:"
+          },
+          {
+            "li": "**Power users are devs / designers / \"creators\": Mixed.** She's a creator, but not a dev or designer."
+          },
+          {
+            "li": "**Our edge is covering the whole workflow: Wrong.** She drafts in Claude Code because it's cheaper and makes final videos in outside tools."
+          },
+          {
+            "li": "**We need an aha moment to win them: Wrong.** In her words it was \"love that grew over time, not love at first sight\""
+          },
+          {
+            "li": "**Price is a blocker: Mixed.** She still pays, but price pushes work away."
+          }
+        ]
+      },
+      "typing": {
+        "target": "composer",
+        "text": "This Board has the notes from a real user interview…",
+        "send": true
+      },
+      "reveal": [
+        {
+          "target": "chips",
+          "at": 1
+        },
+        {
+          "target": "prompt",
+          "at": 1
+        },
+        {
+          "target": "status",
+          "at": 2
+        },
+        {
+          "target": "reply",
+          "at": 2
+        }
+      ],
+      "camera": [
+        {
+          "target": "composer",
+          "zoom": 1.9
+        },
+        {
+          "target": "prompt",
+          "zoom": 1.7,
+          "at": 1
+        },
+        {
+          "target": "reply",
+          "zoom": 1.6,
+          "at": 2
+        }
+      ],
+      "boxes": [
+        {
+          "target": "prompt",
+          "at": 1
+        },
+        {
+          "target": "status",
+          "at": 2
+        },
+        {
+          "target": "reply:3",
+          "at": 3
+        },
+        {
+          "target": "reply:4",
+          "at": 3
+        }
+      ],
+      "say": [
+        "Then one prompt:",
+        "translate her words {faithfully}, and check every question we had.",
+        "{Seventy-four seconds} later,",
+        "two of our five assumptions were {flat wrong}."
+      ]
+    },
+    {
+      "type": "app",
+      "view": "doc",
+      "board": "Power-user interview — anonymized",
+      "tab": "files",
+      "sidebar": [
+        "What one power user taught us",
+        "Our questions going in",
+        "Interview notes — AIGC creator (anonymized)"
+      ],
+      "doc": {
+        "title": "What one power user taught us",
+        "lead": "*Source: \"Interview notes — AIGC creator (anonymized)\", a YouMind team interview from March 2026. Quotes are translated from Chinese and stay close to her original wording, with the Chinese original under each one.*",
+        "blocks": [
+          {
+            "h": "1. Findings"
+          },
+          {
+            "p": "**Images with correct Chinese text keep her on YouMind for her course cards.**"
+          },
+          {
+            "q": "\"I can't generate images anywhere else, I can only generate them in YouMind, because other places still have some garbled characters.\""
+          },
+          {
+            "q": "原文：“我不能去别的地方生图，我只能在 YouMind 生，因为别的地方还是有点乱码。”"
+          },
+          {
+            "p": "**YouMind is where her work gets finished.**"
+          },
+          {
+            "q": "\"Everything I finally produce is in YouMind; when it finally takes shape, it's mine.\""
+          }
+        ]
+      },
+      "camera": [
+        {
+          "target": "title",
+          "zoom": 1.8
+        },
+        {
+          "target": "doc:2",
+          "zoom": 1.6,
+          "at": 1
+        }
+      ],
+      "boxes": [
+        {
+          "target": "doc:2",
+          "at": 1
+        },
+        {
+          "target": "doc:3",
+          "at": 2
+        }
+      ],
+      "say": [
+        "It wrote the findings into the Board,",
+        "each with her {translated words},",
+        "and the Chinese original right under it."
+      ]
+    },
+    {
+      "type": "verdict",
+      "url": "youmind.com",
+      "title": "Our questions vs. the interview",
+      "rows": [
+        {
+          "guess": "power users = devs?",
+          "verdict": "mixed",
+          "note": "A creator, but trained in vocal music"
+        },
+        {
+          "guess": "edge = whole workflow?",
+          "verdict": "wrong",
+          "note": "The finishing step keeps her"
+        },
+        {
+          "guess": "need an aha moment?",
+          "verdict": "wrong",
+          "note": "“Love that grew over time”"
+        },
+        {
+          "guess": "price a blocker?",
+          "verdict": "mixed",
+          "note": "She pays, but drafts elsewhere"
+        },
+        {
+          "guess": "will they share skills?",
+          "verdict": "mixed",
+          "note": "“The really good Skills aren't made public”"
+        }
+      ],
+      "tally": "2 wrong, 3 mixed, {0 confirmed}",
+      "say": [
+        "Here's how our questions held up.",
+        "{Not one} was simply confirmed."
+      ]
+    },
+    {
+      "type": "board",
+      "url": "whiteboard",
+      "title": "Why this split works",
+      "items": [
+        "You write the questions",
+        "AI keeps her exact words",
+        "Wrong assumptions show up {before you build}"
+      ],
+      "highlight": 2,
+      "say": [
+        "Why this works:",
+        "you write the questions,",
+        "the AI keeps her exact words,",
+        "and wrong assumptions show up {before you build anything}."
+      ]
+    },
+    {
+      "type": "cta",
+      "url": "youmind.com",
+      "keyword": "NOTES",
+      "line": "and I'll send you the exact prompt",
+      "say": [
+        "Comment {NOTES} and I'll send you the exact prompt.",
+        "And save this for your next user interview."
+      ]
+    }
+  ]
+}

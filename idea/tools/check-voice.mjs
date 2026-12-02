@@ -1,10 +1,12 @@
 // Checks every voice line of a built idea: Whisper reads each cached clip back, and the line fails when the text
 // drifts from the script, the pace is far from the video's median, or the clip ran into the TTS length cap.
-// Text is compared letter by letter with spaces removed, so "web pages" / "webpages" is not a miss. Pace is
-// syllables per second of speech, pauses left out (commas in a list are not a slow read); a broken TTS line is
-// usually off by 2x, so the band is wide enough for deliberate slow or quick reads.
+// Text is compared letter by letter with spaces and punctuation removed (NFKC, so full- and half-width match), and
+// "web pages" / "webpages" is not a miss. Pace is syllables (English) or characters (other languages) per second of
+// speech, pauses left out (commas in a list are not a slow read); a broken TTS line is usually off by 2x, so the
+// band is wide enough for deliberate slow or quick reads.
 //
 // usage: node idea/tools/check-voice.mjs --template feature-drop --config idea/01-quiz-from-your-board/config.json
+//        node idea/tools/check-voice.mjs --template notes-diff --config idea/05-notes-split/config.ja.json --language ja
 // Build first (node templates/<template>/scripts/build.mjs --config <config>) so every line is cached.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,9 +20,15 @@ const MAX_CER = 0.1, PACE = [0.6, 1.5], TTS_CAP = 30, PAUSE = { db: -35, seconds
 const numbers = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
 function words(text) {
-  return text.replace(/[’‘]/g, "'").replace(/[{}"“”.,!?:;…—–()]/g, ' ').replace(/-/g, ' ')
+  // Whisper writes amounts as figures: "a hundred" → "100", "12 dollars" → "$12".
+  const tens = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  text = text.replace(new RegExp('\\b(' + tens.join('|') + ')-(one|two|three|four|five|six|seven|eight|nine)\\b', 'gi'),
+    (_, t, u) => String((tens.indexOf(t.toLowerCase()) + 2) * 10 + numbers.indexOf(u.toLowerCase())));
+  text = text.replace(/\ba hundred\b/gi, '100').replace(/\$(\d[\d,.]*)/g, '$1').replace(/\b(\d[\d,.]*) dollars?\b/gi, '$1');
+  return text.normalize('NFKC').replace(/[’‘]/g, "'").replace(/[{}"“”.,!?:;…—–()「」『』（）。、・！？〜~]/g, ' ').replace(/-/g, ' ')
     .split(/\s+/).filter(Boolean).map(w => numbers.includes(w.toLowerCase()) ? String(numbers.indexOf(w.toLowerCase())) : w);
 }
+const characters = text => [...words(text).join('')].filter(ch => /[\p{L}\p{N}]/u.test(ch)).length;
 // Rough English syllable count: vowel groups, minus a silent final e; "PDFs" is spoken as three letters.
 const digits = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const syllables = text => words(text).reduce((n, w) => {
@@ -64,6 +72,7 @@ const root = path.join(repositoryRoot, 'templates', values.template);
 const { normalizeConfig } = await import(pathToFileURL(path.join(root, 'scripts/build.mjs')));
 const { speech, spoken } = await import(pathToFileURL(path.join(root, 'scripts/voiceover.mjs')));
 const config = normalizeConfig(JSON.parse(fs.readFileSync(values.config, 'utf8')));
+const [units, unit] = values.language === 'en' ? [syllables, 'syl'] : [characters, 'chars'];
 const whisper = executable('whisper-cli'), model = resolveWhisperModel();
 if (!whisper || !fs.existsSync(model)) throw new Error('whisper-cli and its model are needed (pnpm download:whisper).');
 
@@ -77,7 +86,7 @@ try {
     spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-ar', '16000', '-ac', '1', wav]);
     const heard = spawnSync(whisper, ['-m', model, '-l', values.language, '-nt', '-np', '-f', wav], { encoding: 'utf8' }).stdout.trim();
     const talking = Math.max(0.3, clip.seconds - pauses(file));
-    rows.push({ where, text, heard, seconds: clip.seconds, sps: syllables(text) / talking, cer: cer(text, heard) });
+    rows.push({ where, text, heard, seconds: clip.seconds, sps: units(text) / talking, cer: cer(text, heard) });
   }
 } finally { fs.rmSync(work, { recursive: true, force: true }); }
 
@@ -86,12 +95,12 @@ let failed = 0;
 for (const r of rows) {
   const issues = [];
   if (r.cer > MAX_CER) issues.push('text differs (CER ' + r.cer.toFixed(2) + ')');
-  if (r.sps < median * PACE[0] || r.sps > median * PACE[1]) issues.push('pace ' + r.sps.toFixed(1) + ' syl/s vs median ' + median.toFixed(1));
+  if (r.sps < median * PACE[0] || r.sps > median * PACE[1]) issues.push('pace ' + r.sps.toFixed(1) + ' ' + unit + '/s vs median ' + median.toFixed(1));
   if (r.seconds >= TTS_CAP - 1) issues.push('hit the TTS length cap');
   if (issues.length) failed++;
-  console.log((issues.length ? 'FAIL ' : 'ok   ') + r.where.padEnd(12) + r.seconds.toFixed(2).padStart(6) + 's ' + r.sps.toFixed(1).padStart(4) + ' syl/s  CER '
+  console.log((issues.length ? 'FAIL ' : 'ok   ') + r.where.padEnd(12) + r.seconds.toFixed(2).padStart(6) + 's ' + r.sps.toFixed(1).padStart(4) + ' ' + unit + '/s  CER '
     + r.cer.toFixed(2) + '  ' + r.text + (issues.length ? '\n       heard: ' + r.heard + '\n       ' + issues.join('; ') : ''));
 }
-console.log('\n' + rows.length + ' lines, ' + failed + ' failed; median pace ' + median.toFixed(2) + ' syllables/s, total speech '
+console.log('\n' + rows.length + ' lines, ' + failed + ' failed; median pace ' + median.toFixed(2) + ' ' + unit + '/s, total speech '
   + rows.reduce((s, r) => s + r.seconds, 0).toFixed(1) + ' s.');
 process.exitCode = failed ? 1 : 0;

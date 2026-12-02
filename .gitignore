@@ -8,6 +8,7 @@ __pycache__/
 .cache/
 .hyperframes/
 renders/
+intermediate/
 *.tmp
 *.partial.webm
 **/assets/inputs/
