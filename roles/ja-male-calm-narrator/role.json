@@ -1,0 +1,23 @@
+{
+  "name": "ja-male-calm-narrator",
+  "description": "落ち着いた30代後半の日本人男性。ドキュメンタリーやニュース解説のナレーション。誠実で聞き取りやすい。",
+  "persona": "落ち着いた30代後半の日本人男性。ドキュメンタリーやニュース解説のナレーション。誠実で聞き取りやすい。",
+  "language": "japanese",
+  "instruct": "A calm Japanese man in his late thirties narrating a documentary in standard Tokyo Japanese. Sincere, clear and measured, medium-slow pace.",
+  "seed": 83,
+  "reference": {
+    "file": "reference.wav",
+    "text": "彼女はツールから学んだわけではありません。二十年分の感性を持ち込み、ツールのほうが追いついてきたのです。",
+    "seconds": 9.44,
+    "pace": "about 7.06 characters/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/ja-male-calm-narrator.wav",
+    "refText": "彼女はツールから学んだわけではありません。二十年分の感性を持ち込み、ツールのほうが追いついてきたのです。",
+    "language": "japanese",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "ja-female-energetic-host",
+  "description": "SNSのショート動画で最新ツールを紹介する20代の日本人女性。明るくテンポよく、親しみやすい。",
+  "persona": "SNSのショート動画で最新ツールを紹介する20代の日本人女性。明るくテンポよく、親しみやすい。",
+  "language": "japanese",
+  "instruct": "A bright, energetic Japanese woman in her twenties hosting a fast social-media tech video in standard Japanese. Cheerful, quick pace, friendly, clear.",
+  "seed": 91,
+  "reference": {
+    "file": "reference.wav",
+    "text": "今週知っておきたいことを三つ紹介します。一つ目は本当に驚きました、最後のは無料です。",
+    "seconds": 7.6,
+    "pace": "about 5.91 characters/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/ja-female-energetic-host.wav",
+    "refText": "今週知っておきたいことを三つ紹介します。一つ目は本当に驚きました、最後のは無料です。",
+    "language": "japanese",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "en-us-female-energetic-host",
+  "description": "A young American woman hosting fast social-media tech roundups.",
+  "persona": "A young American woman hosting fast social-media tech roundups. Bright and punchy, smiles while she talks, keeps every line moving; never shouty.",
+  "language": "english",
+  "instruct": "An energetic young American woman hosting a fast social-media tech video. Bright, upbeat and punchy, quick pace, clear diction, smiling tone, not shouty.",
+  "seed": 53,
+  "reference": {
+    "file": "reference.wav",
+    "text": "Okay, three things you need to know this week. First one blew my mind, and the last one is free.",
+    "seconds": 4.96,
+    "pace": "about 4.5 words/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-female-energetic-host.wav",
+    "refText": "Okay, three things you need to know this week. First one blew my mind, and the last one is free.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

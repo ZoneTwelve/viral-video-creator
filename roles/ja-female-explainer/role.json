@@ -1,0 +1,23 @@
+{
+  "name": "ja-female-explainer",
+  "description": "落ち着いた知的な20代後半の女性。テック製品の気づきを友人に話すように語る。",
+  "persona": "Same person as en-us-female-explainer, speaking standard Tokyo Japanese: thoughtful and warm, never salesy.",
+  "language": "japanese",
+  "instruct": "A calm, articulate Japanese woman in her late twenties speaking standard Tokyo Japanese, explaining a tech product insight to a friend. Warm, natural, medium pace, clear diction, not salesy.",
+  "seed": 42,
+  "reference": {
+    "file": "reference.wav",
+    "text": "気づいたことがあります。あなたは自分の考えだけをメモして、みんなが実際に話した内容はAIが記録する。そして会議のあと、その二つがひとつになるんです。",
+    "seconds": 13.0,
+    "pace": "about 5.3 characters/s"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/ja-female-explainer.wav",
+    "refText": "気づいたことがあります。あなたは自分の考えだけをメモして、みんなが実際に話した内容はAIが記録する。そして会議のあと、その二つがひとつになるんです。",
+    "language": "japanese",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

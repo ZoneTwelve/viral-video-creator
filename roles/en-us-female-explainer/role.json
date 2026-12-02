@@ -1,0 +1,23 @@
+{
+  "name": "en-us-female-explainer",
+  "description": "Calm, articulate young American woman explaining a tech product insight to a friend.",
+  "persona": "A product-minded tech explainer in her late twenties. She shares one insight the way you'd tell a friend over coffee: thoughtful, warm, never salesy. Matches the host of the Granola reference video.",
+  "language": "english",
+  "instruct": "A calm, articulate young American woman explaining a tech product insight to a friend. Warm, thoughtful and conversational, medium pace, clear diction, never salesy.",
+  "seed": 33,
+  "reference": {
+    "file": "reference.wav",
+    "text": "Here's what I noticed. You write down what you're thinking, the AI keeps track of what everyone actually said, and after the call, the two come together.",
+    "seconds": 8.8,
+    "pace": "about 184 words/min"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-female-explainer.wav",
+    "refText": "Here's what I noticed. You write down what you're thinking, the AI keeps track of what everyone actually said, and after the call, the two come together.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

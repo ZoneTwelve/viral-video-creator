@@ -1,0 +1,23 @@
+{
+  "name": "zh-cn-female-explainer",
+  "description": "一位三十岁左右的大陆女性，在小红书上讲解 AI 产品，冷静、有见解、语气自然。",
+  "persona": "一位三十岁左右的大陆女性，在小红书上讲解 AI 产品，冷静、有见解、语气自然。",
+  "language": "chinese",
+  "instruct": "三十岁左右的女性，标准普通话，像在小红书上讲解 AI 产品，冷静有见解，语气自然，语速适中，咬字清楚。",
+  "seed": 113,
+  "reference": {
+    "file": "reference.wav",
+    "text": "我最近在 AI 应用层看到最有意思的一个用户：她不是程序员，却是我们用得最深的人。",
+    "seconds": 7.12,
+    "pace": "about 5.88 characters/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/zh-cn-female-explainer.wav",
+    "refText": "我最近在 AI 应用层看到最有意思的一个用户：她不是程序员，却是我们用得最深的人。",
+    "language": "chinese",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

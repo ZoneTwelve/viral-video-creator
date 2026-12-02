@@ -1,0 +1,23 @@
+{
+  "name": "zh-tw-male-narrator",
+  "description": "Confident young Taiwanese male narrator for fast how-to shorts.",
+  "persona": "台灣 20 多歲的男生，做節奏快的教學短影音，自信親切、語速稍快、不誇張。",
+  "language": "chinese",
+  "instruct": "年輕男性，台灣口音的國語，語氣自信親切、語速稍快，像科技短影音的旁白，咬字清楚，不誇張",
+  "seed": 9,
+  "reference": {
+    "file": "reference.wav",
+    "text": "大家好，今天教你三個賣家一定要收藏的技巧，做電商，不用再一個人硬撐。",
+    "seconds": 7.12,
+    "pace": "about 4.6 characters/s"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/zh-tw-male-narrator.wav",
+    "refText": "大家好，今天教你三個賣家一定要收藏的技巧，做電商，不用再一個人硬撐。",
+    "language": "chinese",
+    "seed": 1,
+    "gap": 0.12,
+    "volume": 1
+  }
+}

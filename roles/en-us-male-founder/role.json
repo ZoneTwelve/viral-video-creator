@@ -1,0 +1,23 @@
+{
+  "name": "en-us-male-founder",
+  "description": "A founder in his thirties talking straight to camera about what his team got wrong.",
+  "persona": "A founder in his thirties talking straight to camera about what his team got wrong. Casual, honest, a little self-deprecating; conversational pace.",
+  "language": "english",
+  "instruct": "A casual American man in his thirties, a startup founder talking honestly to camera. Relaxed and conversational, medium pace, warm and a little self-deprecating.",
+  "seed": 72,
+  "reference": {
+    "file": "reference.wav",
+    "text": "Honestly, we had our best users completely wrong. Here's what one interview taught us.",
+    "seconds": 5.84,
+    "pace": "about 2.94 words/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-male-founder.wav",
+    "refText": "Honestly, we had our best users completely wrong. Here's what one interview taught us.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

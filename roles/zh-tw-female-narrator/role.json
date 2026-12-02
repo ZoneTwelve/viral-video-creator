@@ -1,0 +1,23 @@
+{
+  "name": "zh-tw-female-narrator",
+  "description": "台灣 20 多歲的女生，用聊天的口吻分享科技產品的觀察，溫暖、清楚、不推銷。",
+  "persona": "台灣 20 多歲的女生，用聊天的口吻分享科技產品的觀察，溫暖、清楚、不推銷。",
+  "language": "chinese",
+  "instruct": "年輕女性，台灣口音的國語，語氣溫暖親切、像在跟朋友分享產品觀察，語速適中，咬字清楚，不推銷。",
+  "seed": 101,
+  "reference": {
+    "file": "reference.wav",
+    "text": "跟你分享一個我最近的發現：你只要寫下自己在想什麼，大家實際說了什麼，就交給 AI 記下來。",
+    "seconds": 11.76,
+    "pace": "about 4.7 characters/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/zh-tw-female-narrator.wav",
+    "refText": "跟你分享一個我最近的發現：你只要寫下自己在想什麼，大家實際說了什麼，就交給 AI 記下來。",
+    "language": "chinese",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

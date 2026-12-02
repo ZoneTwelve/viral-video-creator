@@ -1,0 +1,23 @@
+{
+  "name": "en-gb-male-documentary",
+  "description": "A British man in his fifties narrating a thoughtful documentary about how people work.",
+  "persona": "A British man in his fifties narrating a thoughtful documentary about how people work. Unhurried, warm, with gravity; lets sentences land.",
+  "language": "english",
+  "instruct": "A calm British man in his fifties narrating a documentary. Deep, warm and unhurried, measured pace with natural pauses, thoughtful and serious.",
+  "seed": 61,
+  "reference": {
+    "file": "reference.wav",
+    "text": "She didn't learn the tool first. She brought twenty years of taste, and the tool learned to keep up.",
+    "seconds": 6.4,
+    "pace": "about 4.02 words/s of speech"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-gb-male-documentary.wav",
+    "refText": "She didn't learn the tool first. She brought twenty years of taste, and the tool learned to keep up.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}
