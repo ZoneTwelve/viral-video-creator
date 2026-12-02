@@ -52,7 +52,8 @@ function pauses(file) {
   return [...log.matchAll(/silence_duration: ([\d.]+)/g)].reduce((s, m) => s + Number(m[1]), 0);
 }
 
-// Every spoken line of a feature-drop / prompt-anthem config (scenes[].say) or a swap-list config.
+// Every spoken line of a feature-drop / prompt-anthem config (scenes[].say) or a swap-list config; a template that
+// exports its own voiceLines() (every-job) is asked instead.
 function voiceLines(c) {
   if (c.scenes) return c.scenes.flatMap((s, i) => s.say.map(line => ({ where: 's' + i + ' ' + s.type, line })));
   return [
@@ -69,7 +70,7 @@ function voiceLines(c) {
 const { values } = parseArgs({ options: { template: { type: 'string' }, config: { type: 'string' }, language: { type: 'string', default: 'en' } } });
 if (!values.template || !values.config) throw new Error('usage: node idea/tools/check-voice.mjs --template <name> --config <config.json>');
 const root = path.join(repositoryRoot, 'templates', values.template);
-const { normalizeConfig } = await import(pathToFileURL(path.join(root, 'scripts/build.mjs')));
+const { normalizeConfig, voiceLines: templateLines } = await import(pathToFileURL(path.join(root, 'scripts/build.mjs')));
 const { speech, spoken } = await import(pathToFileURL(path.join(root, 'scripts/voiceover.mjs')));
 const config = normalizeConfig(JSON.parse(fs.readFileSync(values.config, 'utf8')));
 const [units, unit] = values.language === 'en' ? [syllables, 'syl'] : [characters, 'chars'];
@@ -79,7 +80,7 @@ if (!whisper || !fs.existsSync(model)) throw new Error('whisper-cli and its mode
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'check-voice-'));
 const rows = [];
 try {
-  for (const { where, line } of voiceLines(config)) {
+  for (const { where, line } of (templateLines || voiceLines)(config)) {
     const text = spoken(line), clip = speech(root, line, config.voice);
     if (clip.pending) throw new Error('Not built yet (no cached clip for "' + text + '"). Run the build first.');
     const wav = path.join(work, rows.length + '.wav'), file = path.join(root, clip.file);
