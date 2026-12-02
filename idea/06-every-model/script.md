@@ -55,6 +55,17 @@ recents are neutral sample names, and the account and credit balance are masked;
 this format. Music: Mixkit "Pop Track 03" (Mixkit Stock Music Free License, no credit needed). Clicks are the shared
 synthesised `click` sound.
 
+## Phonk version (hype)
+
+[config.en.hype.json](config.en.hype.json): the same script with `style: "hype"` (each answer punches the camera in,
+flashes and shakes the frame, captions slam in), the voice at 1.15x, and `music.phonk`: an original drift-phonk bed
+synthesised for this timeline by `scripts/phonk.mjs` (145 BPM, C# minor; no samples, nothing to license). Its drop is
+the beat the menu opens on and its last hit is the beat the logo lands on; every answer is on the beat in between.
+
+Royalty-free phonk was looked for first: Pixabay blocks scripted downloads, ccMixter's commercial-use (CC BY) phonk is
+lo-fi/Memphis rather than hype, most "phonk" on the Internet Archive is non-commercial, no-derivatives or a mislabelled
+commercial release, and YouMind's audio generation on preview had no music model (Seed Audio 1.5 returned 404).
+
 ## Before publishing
 
 - Model names, labels and credit costs change; re-check them against the product before posting and edit
