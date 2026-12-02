@@ -21,6 +21,7 @@
     "align:subtitles": "node scripts/align-subtitles.mjs",
     "tts": "node scripts/tts.mjs",
     "youmind": "youmind",
+    "character": "node scripts/character.mjs",
     "start": "pnpm dev:editorial-explainer",
     "generate:editorial-explainer": "node templates/editorial-explainer/scripts/generate.mjs",
     "clean:editorial-explainer": "node templates/editorial-explainer/scripts/clean.mjs",

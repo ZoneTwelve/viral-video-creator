@@ -1,0 +1,99 @@
+{
+  "name": "ja-tech-streamer-luka",
+  "displayName": "星野 ルカ (Luka Hoshino)",
+  "synthetic": "A fictional person made for YouMind videos. Not based on any real individual; do not prompt with a real person's name or photo.",
+  "persona": "東京のワンルームから配信しているテック系ストリーマー、24歳。コスプレ風の衣装でウェブカメラに向かって、AIツールの話を早口でまくしたてる。タメ口で毒舌、でも最後はちゃんと役に立つことを言う。政治や人の悪口は言わない。怒る相手はいつも「面倒な作業」。",
+  "market": "JP",
+  "language": "ja",
+  "identity": {
+    "age": "24, reads as mid twenties",
+    "ethnicity": "Japanese",
+    "face": "round-oval face, soft cheeks, small pointed chin",
+    "eyes": "dark brown round eyes, single-edged eyelids, slightly upturned outer corners",
+    "brows": "straight, short, dark brown, mostly hidden by the fringe",
+    "nose": "small low-bridged nose with a rounded tip",
+    "lips": "small full lips, coral tint",
+    "skin": "fair neutral skin with real texture: visible pores, a little shine on the forehead, no retouching",
+    "hair": "mint-teal wig, straight blunt bob ending at the jaw, straight full fringe to the eyebrows, one white streak in the fringe on her left side",
+    "marks": "one small yellow star sticker on her left cheekbone, under the outer corner of the eye",
+    "build": "petite, about 155 cm, sits upright and leans toward the camera when she makes a point"
+  },
+  "looks": {
+    "stream-room": {
+      "wardrobe": "black sailor-collar blouse with two white stripes on the collar and an orange neckerchief tied in a loose knot, no logo, no print",
+      "accessories": "orange over-ear headphones with small cat-ear shapes on the headband, worn over the wig; no earrings, no necklace",
+      "makeup": "light stream makeup: thin black eyeliner, soft coral blush, no false lashes",
+      "location": "a small room in Tokyo set up for streaming: a flat deep-purple fabric backdrop filling the frame behind her, and the top of a black-and-white gaming chair visible behind her shoulders",
+      "light": "one soft key light from the front-left and a faint magenta rim light from the right, slight webcam noise"
+    }
+  },
+  "defaultLook": "stream-room",
+  "camera": "A fixed desktop webcam at eye level, locked off, no movement, 4:3 landscape. About 28 mm equivalent, slight webcam softness. Chest-up, centred, her head in the upper half of the frame with a little space above the headphones, eyes on the lens.",
+  "performance": "Low-key and dry, like chatting to regulars on a late-night stream. Understated acting: a calm, relaxed face, small natural mouth movements, a slight deadpan with the occasional half-smile or one raised eyebrow. Mostly still, with small natural head movements and an occasional glance down-left at a second monitor, real blinks and breaths. Never shouting, never a wide-open mouth, no exaggerated or theatrical expressions, no mugging for the camera. Her hands stay below the frame. Casual plain-form Japanese (だよ/なのよ), no keigo.",
+  "never": [
+    "no on-screen text, captions, subtitles, watermarks or logos",
+    "no change to wig colour, wig length, the white streak or the star sticker",
+    "no change of blouse, neckerchief or headphones inside one video",
+    "no horns, no nose strip or bandage, no pink hair",
+    "no beauty filter, plastic skin, anime or illustration look (except the mascot sheet)",
+    "no second person, no one else speaking",
+    "no microphone, phone or hands in frame",
+    "no camera movement and no cuts inside one clip"
+  ],
+  "voice": {
+    "persona": "東京のテック系ストリーマー、20代半ばの女性。配信で視聴者に向かって早口でツッコむ。タメ口で、語尾は「〜なのよ」「〜だよ」。怒っているようで楽しんでいる。アナウンサーのようには話さない。",
+    "language": "japanese",
+    "instruct": "A Japanese woman in her mid twenties talking on a relaxed late-night live stream. Bright, slightly husky voice, dry and lightly amused, casual Tokyo Japanese at a natural conversational pace. Complains without raising her voice, small pauses and a quick audible breath between sentences. Not an announcer, not a narrator, not reading a script, not shouting.",
+    "seed": 7,
+    "reference": {
+      "file": "voice/reference.wav",
+      "text": "いや、だからさ、毎回ツールを開き直すのが面倒なのよ。で、気づいたらタブが二十個。ほんと、誰か止めてほしい。",
+      "seconds": 9.4,
+      "pace": "about 5.3 characters/s",
+      "candidate": "2 of 3 from one --seed 7 batch"
+    },
+    "tts": {
+      "language": "japanese",
+      "seed": 1
+    },
+    "finish": "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,atempo=1.2,highpass=f=100,loudnorm=I=-16:TP=-1.5:LRA=11"
+  },
+  "sheet": [
+    {
+      "id": "turnaround",
+      "file": "sheet/turnaround.png",
+      "aspect": "16:9",
+      "uses": [],
+      "brief": "Photorealistic character reference sheet of one woman, five views side by side at the same scale on a plain light-grey studio background, even soft light: front, three-quarter left, left profile, three-quarter right, back. Head to mid-thigh, arms relaxed, neutral expression, mouth closed. The same person, wig, headphones and outfit in every view."
+    },
+    {
+      "id": "expressions",
+      "file": "sheet/expressions.png",
+      "aspect": "16:9",
+      "uses": [
+        "turnaround"
+      ],
+      "brief": "Photorealistic expression sheet of the woman in the attached reference: a 3×2 grid of head-and-shoulders close-ups on a plain light-grey background, front-facing, even soft light. Expressions in order: neutral; smug closed-mouth smirk; mid-rant, mouth open, eyebrows raised; exasperated, eyes rolled up; staring flatly, unimpressed; laughing. Identical face, wig, headphones and outfit in all six."
+    },
+    {
+      "id": "portrait",
+      "file": "sheet/portrait.png",
+      "aspect": "4:3",
+      "uses": [
+        "turnaround",
+        "expressions"
+      ],
+      "brief": "Photorealistic webcam frame of the woman in the attached references, in her location. This is the key image and the first frame for her videos: framed and lit exactly as the camera notes say, unimpressed flat stare into the lens, mouth closed. It must look like an unedited frame from a live stream, with nothing overlaid."
+    },
+    {
+      "id": "mascot",
+      "file": "sheet/mascot.png",
+      "aspect": "16:9",
+      "uses": [
+        "turnaround"
+      ],
+      "model": "the best image model available for flat illustration",
+      "brief": "A flat-colour anime mascot of the woman in the attached reference, drawn three times side by side at the same scale, each figure centred in its own third of the image, on one plain light-grey background (#D9D9D9) with no shadows, no text and no borders. Thick clean dark outlines, flat fills, no gradients. Waist-up. Pose 1: shrugging with both palms up, deadpan face. Pose 2: one fist raised at chest height, angry, mouth open, shouting. Pose 3: both hands on her hips, leaning forward, glaring. Same mint-teal bob with the white streak, yellow star on the cheek, orange cat-ear headphones, black sailor blouse and orange neckerchief in all three."
+    }
+  ]
+}
