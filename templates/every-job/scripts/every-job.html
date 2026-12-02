@@ -22,7 +22,13 @@
 
     /* The camera frames window px into a 1080×1180 view below a thin top band; captions sit underneath. */
     #view { position: absolute; left: 0; top: 90px; width: 1080px; height: 1180px; overflow: hidden; }
+    #bump { position: absolute; left: 0; top: 0; width: 1080px; height: 1180px; transform-origin: 50% 50%; }
     #cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    /* The hype flash whitens the picture, under the captions, so an answer lands sharp. */
+    #flash { position: absolute; left: 0; top: 0; z-index: 15; width: 1080px; height: 1920px; background: #FFFFFF; opacity: 0; pointer-events: none; }
+    /* End card: the YouMind logo (the product's own file) where the window was. */
+    .endlogo { position: absolute; left: 0; top: 90px; width: 1080px; height: 1180px; display: grid; place-items: center; opacity: 0; color: #FFFFFF; }
+    .endlogo .ic { width: 620px; height: 105px; }
 
     /* Browser window, at the size of the product screenshots (window px). */
     .win { position: absolute; left: 0; top: 0; width: 1857px; height: 1166px; border-radius: 26px; background: var(--frame); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); }
@@ -33,8 +39,7 @@
     .app { position: absolute; left: 12px; top: 63px; width: 1832px; height: 1075px; overflow: hidden; border-radius: 4px 4px 14px 14px; background: #F4F4F5; color: #1E1E20; }
 
     .side { position: absolute; left: 0; top: 0; width: 344px; height: 1075px; }
-    .logo { position: absolute; left: 17px; top: 24px; display: flex; align-items: center; gap: 9px; } .logo .ic { width: 28px; height: 28px; color: #1B1B1D; }
-    .logo-t { font-size: 23px; font-weight: 700; letter-spacing: -.01em; }
+    .logo { position: absolute; left: 17px; top: 27px; } .logo .ic { width: 124px; height: 21px; color: #1B1B1D; }
     .nav { position: absolute; left: 11px; width: 323px; height: 45px; display: flex; align-items: center; gap: 14px; padding-left: 12px; border-radius: 10px; }
     .nav.on { background: #E8E8EA; } .nav .ic { color: #2A2A2D; }
     .nav-t { font-size: 19px; white-space: nowrap; overflow: hidden; } .nav.rec, .nav.fav { height: 43px; } .nav.rec .nav-t { font-size: 18.5px; }
@@ -132,7 +137,7 @@
 </head>
 <body>
   <div id="every-job" data-composition-id="every-job" data-start="0" data-duration="{{DURATION}}" data-width="1080" data-height="1920">
-    <div id="stage" class="clip" data-start="0" data-duration="{{DURATION}}" data-track-index="1"><span id="view"><span id="cam">{{STAGE}}</span></span></div>
+    <div id="stage" class="clip" data-start="0" data-duration="{{DURATION}}" data-track-index="1"><span id="view"><span id="bump"><span id="cam">{{STAGE}}</span></span></span><span id="endlogo" class="endlogo"><i class="ic i-logo"></i></span><span id="flash"></span></div>
 {{CAPTIONS}}
     {{AUDIO}}
   </div>
@@ -189,11 +194,18 @@
       show: function(s, t) { tl.to(s, { opacity: 1, duration: 0.2 }, t); },
       close: function(s, t) { tl.to(s, { opacity: 0, duration: 0.15 }, t); },
       open: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.97, y: -6 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'power2.out', immediateRender: false }, t); },
+      dim: function(s, t) { tl.to(s, { opacity: 0, duration: 0.4, ease: 'power1.in' }, t); },
+      logo: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out', immediateRender: false }, t); },
       knob: function(s, t) { tl.to(s, { x: 16, duration: 0.18, ease: 'power2.out' }, t); },
       track: function(s, t) { tl.to(s, { backgroundColor: '#111111', duration: 0.18 }, t); },
       pop: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.2)' }, t); },
       rise: function(s, t) { tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, t); },
-      fade: function(s, t) { tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25 }, t); }
+      fade: function(s, t) { tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25 }, t); },
+      // Hype hits: a camera punch-in, a short shake and a white flash.
+      punch: function(s, t) { tl.fromTo(s, { scale: 1.08 }, { scale: 1, duration: 0.32, ease: 'power3.out', immediateRender: false }, t); },
+      shake: function(s, t) { tl.to(s, { keyframes: [{ x: -12, duration: 0.035 }, { x: 10, duration: 0.035 }, { x: -6, duration: 0.035 }, { x: 0, duration: 0.05 }] }, t); },
+      flash: function(s, t) { tl.fromTo(s, { opacity: 0.45 }, { opacity: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, t); },
+      slam: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'power4.out' }, t); }
     };
     plan.anims.forEach(function(a) { kinds[a.kind](a.sel, a.t, a); });
     tl.set('#every-job', { opacity: 1 }, plan.duration);

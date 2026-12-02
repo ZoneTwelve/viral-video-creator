@@ -6,7 +6,7 @@
 
 1. 每個 AI 工具開一個分頁，游標在分頁間跳來跳去，分頁越開越多；
 2. 分頁收成一個 YouMind 分頁，畫面換成 YouMind 首頁，點「Auto ▾」打開模型選單，逐一滑過推薦模型，最後打開「More models」；
-3. 黑底結尾卡：品牌標誌加一句話。
+3. 黑底結尾卡：YouMind 標誌（產品程式庫裡的原檔，`assets/brand/`）加一句話。
 
 YouMind 的畫面（首頁、模型選單、More models 子選單）和 [every-job](../every-job/README.md) 是同一套重建，文字全部來自設定，不用截圖。
 
@@ -24,7 +24,7 @@ node --test templates/pov-tabs/scripts/build.test.mjs
 | `pov` | 上方的 POV 句子，`{}` 內變成強調色 |
 | `scenes[0]`（`tabs`） | `say` 2–4 句；`tabs` 每個分頁的 `title`、`url`、`prompt`（那頁的對話）、`color`（分頁圖示底色，白字要看得清楚，對比至少 4.5:1）；`more` 只開分頁不點開的額外分頁標題；`placeholder` 輸入框提示字 |
 | `scenes[1]`（`models`） | `say` 1–3 句；`url`、`tab`（收成一個分頁時的標題）、`ui`（YouMind 首頁文字）、`menu`（`models` 推薦模型的 `name`、`by`、`tag`、`credits`，`moreModels`，`autoNote`），欄位和 every-job 相同 |
-| `scenes[2]`（`end`） | `brand`、`text`（`{}` 內變成強調色），`say` 可留空 |
+| `scenes[2]`（`end`） | `text`（`{}` 內變成強調色），`say` 可留空 |
 | 最上層 | `lang`、`voice`、`music`、`sfx`、`colors`（`accent`、`highlight`、`bg`、`frame`） |
 
 ## 旁白怎麼對到畫面

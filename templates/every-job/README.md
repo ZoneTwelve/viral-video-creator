@@ -7,9 +7,9 @@
 - 每一拍：先出白字問題，游標移到選單裡的那一列，念到模型名稱時該列亮起、清脆的點擊聲、黃字答案加供應商圖示，下方小標籤是選單上原本的說明與點數；
 - 「More models」：展開子選單，答案是「+N」；
 - 「Auto mode」：打開開關，選單換成 Auto 的說明（必須是最後一拍）；
-- 結尾：鏡頭拉回整個視窗，收尾標語與「Save this」標籤。
+- 結尾：鏡頭拉回整個視窗，最後一句時視窗淡出、換成 YouMind 標誌，下方是收尾標語與「Save this」標籤。
 
-畫面上的介面全部來自設定檔，不用截圖；鏡頭、游標和捲動都指向元素，頁面載入時才量位置，改了文字也會自動對準。風格拆解見 [BREAKDOWN.md](BREAKDOWN.md)。
+畫面上的介面全部來自設定檔，不用截圖；YouMind 標誌是產品程式庫裡的原檔（`assets/brand/youmind-logo.svg`、`youmind-mark.svg`），當遮罩用，可換顏色；鏡頭、游標和捲動都指向元素，頁面載入時才量位置，改了文字也會自動對準。風格拆解見 [BREAKDOWN.md](BREAKDOWN.md)。
 
 ## 需要的素材
 
@@ -38,11 +38,14 @@ pnpm check:every-job      # lint + 瀏覽器版面檢查
 | --- | --- |
 | `lang` | `en`、`ja`、`zh-CN`…（日文用 Noto Sans JP，簡體中文用蘋方 PingFang SC） |
 | `url` | 網址列文字 |
-| `ui` | `brand`、`board`、`credits`、`headline`、`placeholder`、`modes[2]`、`model`（輸入框上的按鈕字）、`categories`、`browse`、`nav[6]`、`favorites`、`recents`、`invite`、`inviteSub`、`account`、`plan`、`cards[{title, kind, art, label}]`（`art`：doodle、serif、story、video、motion、report、chart、vlog） |
+| `ui` | `board`、`credits`、`headline`、`placeholder`、`modes[2]`、`model`（輸入框上的按鈕字）、`categories`、`browse`、`nav[6]`、`favorites`、`recents`、`invite`、`inviteSub`、`account`、`plan`、`cards[{title, kind, art, label}]`（`art`：doodle、serif、story、video、motion、report、chart、vlog） |
 | `menu` | `title`、`auto`、`autoNote`、`section`、`more`、`models[{name, by, tag, credits}]`、`moreModels[{name, by, badge}]`；`by` 是 anthropic、openai、google、deepseek |
 | `hook` / `outro` | `text`（畫面）、`say`（旁白 1–3 句）；`outro.cta` 是結尾的黃色標籤 |
 | `beats[]` | `ask`、`model` / `more` / `auto` 三選一；可加 `answer`（預設是模型名稱）、`sub`（預設是選單上的說明與點數）、`askSpeak`、`answerSpeak` |
-| `voice`、`music`、`sfx`、`colors` | 同其他模板 |
+| `style` | `clean`（預設）或 `hype`：每個答案鏡頭往前一頂、畫面閃白並震一下，問題和答案用「砸」進來的動畫 |
+| `music` | `file`、`volume` 同其他模板；加 `bpm`（和第一拍的秒數 `offset`）時，打開選單和每個答案都會等到下一拍才出現 |
+| `music.phonk` | `{ bpm, key, seed }`：不用音樂檔，依這支片的時間軸現場合成一首原創 drift phonk（808 牛鈴、破音 808、半拍 trap 鼓）：開場悶住的前奏加上升音效，打開選單的那一拍 drop，logo 出現的那一拍最後一擊；第一拍在 0 秒，所以畫面和音樂在同一個拍點上。產生器是 repo 根目錄的 `scripts/phonk.mjs`，沒有取樣、不用授權 |
+| `voice`、`sfx`、`colors` | 同其他模板 |
 
 模型名稱念法：`GPT-6.2` 會念成「GPT 6.2」、`V4.1` 念成「V 4.1」，避免把連字號念成減號；要改念法用 `answerSpeak`。
 

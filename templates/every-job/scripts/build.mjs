@@ -1,10 +1,12 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { audioTypes, videoTypes, esc, fixed, normalizeVoice, lines, Narration, synthesize, mixdown, marked } from './voiceover.mjs';
+import { phonk, writeWav } from '../../../scripts/phonk.mjs';
 
 export const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const require = createRequire(path.join(root, 'package.json'));
@@ -17,8 +19,9 @@ const defaults = {
   voice: { speaker: 'Samantha', rate: 190, gap: 0.14, volume: 1 },
   music: { file: '', volume: 0.1 },
   sfx: true,
+  style: 'clean',
   ui: {
-    brand: 'YouMind', board: 'Ideas', credits: '', headline: 'What can I do for you?', placeholder: 'Describe a task or ask anything',
+    board: 'Ideas', credits: '', headline: 'What can I do for you?', placeholder: 'Describe a task or ask anything',
     modes: ['Inspirations', 'Home'], model: 'Auto', categories: ['For you', 'Research', 'Write', 'Image', 'Slides', 'Video', 'Webpage'], browse: 'Browse all',
     nav: ['New task', 'Boards', 'Sprite', 'Skills', 'Scheduled', 'Search'], favoritesLabel: 'Favorites', favorites: ['Work', 'Personal'],
     recentsLabel: 'Recents', recents: [], invite: 'Invite friends', inviteSub: 'Earn credits and gift cards', account: 'You', plan: 'Max', cards: []
@@ -47,10 +50,20 @@ export function normalizeConfig(input) {
   if (c.music.file && !audioTypes.concat(videoTypes).includes(path.extname(c.music.file).toLowerCase())) throw new Error('music.file must be an audio file.');
   if (!Number.isFinite(c.music.volume) || c.music.volume < 0 || c.music.volume > 1) throw new Error('music.volume must be 0–1.');
   if (typeof c.sfx !== 'boolean') throw new Error('sfx must be true or false.');
+  if (!['clean', 'hype'].includes(c.style)) throw new Error('style must be clean or hype.');
+  if (c.music.bpm !== undefined && (!Number.isFinite(c.music.bpm) || c.music.bpm < 60 || c.music.bpm > 200)) throw new Error('music.bpm must be 60–200.');
+  if (c.music.offset !== undefined && (!Number.isFinite(c.music.offset) || c.music.offset < 0 || c.music.offset > 10)) throw new Error('music.offset must be 0–10 seconds (the first beat in the track).');
+  if (c.music.phonk !== undefined) {
+    const p = c.music.phonk;
+    if (c.music.file) throw new Error('music.phonk generates the track, so leave music.file empty.');
+    if (!p || !Number.isFinite(p.bpm) || p.bpm < 90 || p.bpm > 180) throw new Error('music.phonk.bpm must be 90–180.');
+    if (p.key !== undefined && !/^[A-G]#?$/.test(p.key)) throw new Error('music.phonk.key must be a note such as C# or F.');
+    if (p.seed !== undefined && !Number.isInteger(p.seed)) throw new Error('music.phonk.seed must be an integer.');
+  }
   for (const color of Object.values(c.colors)) if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error('Colours must be #RRGGBB: ' + color);
 
   const u = c.ui;
-  for (const key of ['brand', 'board', 'headline', 'placeholder', 'model', 'browse', 'favoritesLabel', 'recentsLabel', 'invite', 'inviteSub', 'account']) text(u[key], 60, 'ui.' + key);
+  for (const key of ['board', 'headline', 'placeholder', 'model', 'browse', 'favoritesLabel', 'recentsLabel', 'invite', 'inviteSub', 'account']) text(u[key], 60, 'ui.' + key);
   text(u.credits, 12, 'ui.credits', true); text(u.plan, 10, 'ui.plan', true);
   list(u.modes, 2, 2, 'ui.modes').forEach((v, k) => text(v, 20, 'ui.modes[' + k + ']'));
   list(u.categories, 1, 8, 'ui.categories').forEach((v, k) => text(v, 16, 'ui.categories[' + k + ']'));
@@ -103,7 +116,6 @@ const icons = {
   openai: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'>" + petals + '</svg>',
   google: solid("<path d='M12 1.5C12.6 7 17 11.4 22.5 12 17 12.6 12.6 17 12 22.5 11.4 17 7 12.6 1.5 12 7 11.4 11.4 7 12 1.5Z'/>"),
   deepseek: solid("<path d='M2.5 12.5c0-3.9 3.9-6.8 9-6.8 3.3 0 5.8 1.3 7.3 3.1.7-1 1.8-1.7 2.9-1.8-.2 1.5-.8 2.8-1.8 3.7.3 4.2-3.7 8.3-9.3 8.3-4.8 0-8.1-2.4-8.1-6.5Z'/><circle cx='8' cy='11' r='1.1' fill='white'/>"),
-  brand: line("<path d='M3.5 18v-7a3.2 3.2 0 0 1 6.4 0v7M9.9 11a3.2 3.2 0 0 1 6.4 0v7M20 6.5V18' stroke-width='2.6'/>"),
   plus: line("<path d='M12 5v14M5 12h14'/>"), boards: line("<rect x='4' y='4' width='16' height='16' rx='3'/><path d='M4 12h5l1 2h4l1-2h5'/>"),
   sprite: line("<path d='M5 19V8l3-3 2 3h4l2-3 3 3v11Z'/><path d='M9.5 13h.01M14.5 13h.01'/>"), skills: line("<path d='M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2Z'/><path d='M10 9h5M10 13h5'/>"),
   clock: line("<circle cx='12' cy='12' r='8'/><path d='M12 8v4l3 2'/>"), search: line("<circle cx='11' cy='11' r='6.5'/><path d='M16 16l4 4'/>"),
@@ -123,6 +135,8 @@ const icons = {
   globe: line("<circle cx='12' cy='12' r='8.5'/><path d='M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17'/>"), panel: line("<rect x='3.5' y='4.5' width='17' height='15' rx='2'/><path d='M14 4.5v15'/>"),
   wand: line("<path d='M5 19 15 9M14 4v3M19 9h-3M17.5 5.5l-2 2'/>")
 };
+// YouMind's own logo files, used as masks so they take any colour.
+for (const name of ['logo', 'mark']) icons[name] = fs.readFileSync(path.join(root, 'assets/brand/youmind-' + name + '.svg'), 'utf8');
 const iconCss = () => Object.entries(icons).map(([name, svg]) => '.i-' + name + "{-webkit-mask:url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") center/contain no-repeat;mask:url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") center/contain no-repeat}").join('\n    ');
 
 // How a model name is said: "GPT-6.2" as "GPT 6.2" and "V4.1" as "V 4.1", so the voice doesn't read a minus sign or a word.
@@ -150,7 +164,7 @@ function stage(c) {
   h += '<span class="topbar">' + ic('lock', 'tb-lock') + t('url', c.url) + '<span class="tb-icons">' + ['link', 'image', 'camera', 'panel', 'globe', 'sparkle', 'cube', 'devices', 'panel'].map(n => ic(n)).join('') + '</span></span>';
   h += '<span class="app">';
   // Sidebar
-  h += '<span class="side">' + '<span class="logo">' + ic('brand') + t('logo-t', u.brand) + '</span>';
+  h += '<span class="side">' + '<span class="logo">' + ic('logo') + '</span>';
   h += u.nav.map((v, k) => '<span class="nav' + (k ? '' : ' on') + '" style="top:' + (70 + k * 45.5) + 'px">' + ic(navIcons[k]) + t('nav-t', v) + '</span>').join('');
   h += t('side-label', u.favoritesLabel, '', 'top:376px');
   h += u.favorites.map((v, k) => '<span class="nav fav" style="top:' + (405 + k * 43) + 'px">' + ic(k ? 'gear' : 'folder', k ? 'violet' : 'red') + t('nav-t', v) + '</span>').join('');
@@ -192,6 +206,13 @@ export function build(input = readConfig(), { write = true } = {}) {
   const anim = (at, sel, kind, extra = {}) => anims.push({ t: Number(Math.max(0, at).toFixed(3)), sel, kind, ...extra });
   const cap = (start, end, html, cls) => caps.push({ start, end, html, cls });
   const menuRect = ['#autobtn', '#menuA'];
+  // With music.bpm, every click (menu open, each answer) waits for the next beat of the track.
+  // music.phonk generates an original track on this timeline, with its first beat at 0 s.
+  const generated = config.music.phonk;
+  const beat = generated ? 60 / generated.bpm : config.music.file && config.music.bpm ? 60 / config.music.bpm : 0, offset = generated ? 0 : config.music.offset || 0;
+  const onBeat = () => { if (beat) narration.t = offset + Math.ceil((narration.t - offset) / beat - 1e-6) * beat; };
+  // Hype: each answer punches the camera in, flashes and shakes the frame.
+  const hit = at => { if (config.style === 'hype') { anim(at, '#bump', 'punch'); anim(at, '#view', 'shake'); anim(at, '#flash', 'flash'); } };
 
   // Hook: the whole window, then a push in on the composer while the cursor heads for the model button.
   narration.wait(0.3);
@@ -200,8 +221,8 @@ export function build(input = readConfig(), { write = true } = {}) {
   anim(0, '#cursor', 'cur', { target: '#composer', fx: 0.35, fy: 0.62 });
   anim(Math.max(0.6, hook.at(-1).start - 0.2), '#cam', 'cam', { targets: ['#composer'], zoom: 1.5, d: 1 });
   anim(hook.at(-1).end - 0.75, '#cursor', 'cur', { target: '#autobtn', fx: 0.45, d: 0.55 });
-  narration.wait(0.1);
-  const opened = narration.t;
+  narration.wait(0.1); onBeat();
+  const opened = narration.t; hit(opened);
   anim(opened, '#ring', 'ring', { target: '#autobtn', fx: 0.45 }); narration.sound('click', opened, 0.9);
   anim(opened, '#autobtn-bg', 'show'); anim(opened + 0.05, '#menuA', 'open');
   anim(opened + 0.1, '#cam', 'cam', { targets: menuRect, zoom: 2.2, d: 0.6 });
@@ -213,7 +234,10 @@ export function build(input = readConfig(), { write = true } = {}) {
   config.beats.forEach((b, i) => {
     const k = b.model !== undefined ? m.models.findIndex(v => v.name === b.model) : -1;
     const model = k >= 0 ? m.models[k] : null;
-    const answer = answerOf(b, m), ask = narration.say(askLine(b)), said = narration.say(answerLine(b, m));
+    const answer = answerOf(b, m), ask = narration.say(askLine(b));
+    onBeat();
+    const said = narration.say(answerLine(b, m));
+    hit(said.start);
     narration.wait(0.06);
     const id = 'c' + i, travel = Math.min(0.6, Math.max(0.25, said.start - ask.start - 0.15));
     cap(ask.start, said.start, '<span class="ask">' + esc(b.ask) + '</span>', 'askcap');
@@ -249,22 +273,33 @@ export function build(input = readConfig(), { write = true } = {}) {
     cap(said.start, null, tile + '<span class="ans">' + esc(answer) + '</span><span class="chip">' + esc(sub) + '</span>', 'anscap');
   });
 
-  // Outro: pull back to the whole window.
+  // Outro: pull back to the whole window, then the window gives way to the YouMind logo.
   narration.wait(0.1);
-  const outro = config.outro.say.map(l => narration.say(l));
+  // The last outro line (and the logo with it) lands on a beat.
+  const outro = config.outro.say.map((l, k, all) => { if (k && k === all.length - 1) onBeat(); return narration.say(l); });
   anim(outro[0].start - 0.1, '#cam', 'cam', { targets: ['#win'], zoom: 1, d: 0.9 });
   narration.sound('whoosh', outro[0].start - 0.1, 0.5);
+  const logoAt = outro.length > 1 ? outro.at(-1).start : outro[0].end - 0.2;
+  anim(logoAt - 0.3, '#view', 'dim'); anim(logoAt, '#endlogo', 'logo'); if (config.style === 'hype') anim(logoAt, '#flash', 'flash');
   const duration = Number((outro.at(-1).end + 0.9).toFixed(3));
   cap(outro[0].start - 0.1, duration, '<span class="hook">' + marked(config.outro.text, 'hl') + '</span>' + (config.outro.cta ? '<span class="chip cta">' + esc(config.outro.cta) + '</span>' : ''), 'outcap');
   caps.forEach((c, i) => { if (c.end === null) c.end = caps[i + 1] ? caps[i + 1].start : duration; });
 
   if (narration.pending.length) { synthesize(root, config.voice, narration.pending); return build(input, { write }); }
-  const mix = mixdown(narration, duration, { sfx: config.sfx, music: config.music });
+  let music = config.music;
+  if (generated) {
+    const params = { bpm: generated.bpm, key: generated.key || 'C#', seed: generated.seed ?? 1, drop: Number(opened.toFixed(3)), stop: Number(logoAt.toFixed(3)), length: duration };
+    const relative = 'assets/voice/phonk-' + createHash('sha1').update(JSON.stringify(params)).digest('hex').slice(0, 16) + '.wav';
+    if (!fs.existsSync(path.join(root, relative))) writeWav(path.join(root, relative), phonk(params));
+    music = { file: relative, volume: config.music.volume };
+  }
+  const mix = mixdown(narration, duration, { sfx: config.sfx, music });
   const captions = caps.map((c, i) => '    <div id="cap' + i + '" class="cap ' + c.cls + ' clip" data-start="' + fixed(c.start) + '" data-duration="' + fixed(c.end - c.start) + '" data-track-index="3">' + c.html + '</div>');
   caps.forEach((c, i) => {
     const s = '#cap' + i;
-    if (c.cls === 'anscap') { anim(c.start, s + ' .tile', 'pop'); anim(c.start, s + ' .ans', 'rise'); anim(c.start + 0.12, s + ' .chip', 'fade'); }
-    else if (c.cls === 'askcap') anim(c.start, s + ' .ask', 'rise');
+    const enter = config.style === 'hype' ? 'slam' : 'rise';
+    if (c.cls === 'anscap') { anim(c.start, s + ' .tile', 'pop'); anim(c.start, s + ' .ans', enter); anim(c.start + 0.12, s + ' .chip', 'fade'); }
+    else if (c.cls === 'askcap') anim(c.start, s + ' .ask', enter);
     else { anim(c.start, s + ' .hook', 'rise'); if (c.cls === 'outcap' && config.outro.cta) anim(c.start + 0.6, s + ' .chip', 'fade'); }
   });
   anims.sort((a, b) => a.t - b.t);

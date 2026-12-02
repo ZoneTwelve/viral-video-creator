@@ -88,7 +88,7 @@ export function normalizeConfig(input) {
   list(m.moreModels, 1, 14, 'menu.moreModels').forEach((v, k) => model(v, 'menu.moreModels[' + k + ']', false));
 
   list(end.say, 0, 2, 'scenes[2].say');
-  text(end.text, 60, 'scenes[2].text'); text(end.brand, 20, 'scenes[2].brand');
+  text(end.text, 60, 'scenes[2].text');
   c.scenes = [tabs, models, end];
   return c;
 }
@@ -104,7 +104,6 @@ const icons = {
   openai: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'>" + petals + '</svg>',
   google: solid("<path d='M12 1.5C12.6 7 17 11.4 22.5 12 17 12.6 12.6 17 12 22.5 11.4 17 7 12.6 1.5 12 7 11.4 11.4 7 12 1.5Z'/>"),
   deepseek: solid("<path d='M2.5 12.5c0-3.9 3.9-6.8 9-6.8 3.3 0 5.8 1.3 7.3 3.1.7-1 1.8-1.7 2.9-1.8-.2 1.5-.8 2.8-1.8 3.7.3 4.2-3.7 8.3-9.3 8.3-4.8 0-8.1-2.4-8.1-6.5Z'/><circle cx='8' cy='11' r='1.1' fill='white'/>"),
-  brand: line("<path d='M3.5 18v-7a3.2 3.2 0 0 1 6.4 0v7M9.9 11a3.2 3.2 0 0 1 6.4 0v7M20 6.5V18' stroke-width='2.6'/>"),
   plus: line("<path d='M12 5v14M5 12h14'/>"), boards: line("<rect x='4' y='4' width='16' height='16' rx='3'/><path d='M4 12h5l1 2h4l1-2h5'/>"),
   sprite: line("<path d='M5 19V8l3-3 2 3h4l2-3 3 3v11Z'/><path d='M9.5 13h.01M14.5 13h.01'/>"), skills: line("<path d='M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2Z'/><path d='M10 9h5M10 13h5'/>"),
   clock: line("<circle cx='12' cy='12' r='8'/><path d='M12 8v4l3 2'/>"), search: line("<circle cx='11' cy='11' r='6.5'/><path d='M16 16l4 4'/>"),
@@ -124,6 +123,8 @@ const icons = {
   globe: line("<circle cx='12' cy='12' r='8.5'/><path d='M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17'/>"), panel: line("<rect x='3.5' y='4.5' width='17' height='15' rx='2'/><path d='M14 4.5v15'/>"),
   wand: line("<path d='M5 19 15 9M14 4v3M19 9h-3M17.5 5.5l-2 2'/>")
 };
+// YouMind's own logo files, used as masks so they take any colour.
+for (const name of ['logo', 'mark']) icons[name] = fs.readFileSync(path.join(root, 'assets/brand/youmind-' + name + '.svg'), 'utf8');
 const iconCss = () => Object.entries(icons).map(([name, svg]) => '.i-' + name + "{-webkit-mask:url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") center/contain no-repeat;mask:url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") center/contain no-repeat}").join('\n    ');
 
 // Every UI string is a span marked as intentional layering: the menu and the cursor cover the page on purpose.
@@ -137,7 +138,7 @@ function stage(c) {
   h += '<span class="topbar">' + ic('lock', 'tb-lock') + t('url', c.url) + '<span class="tb-icons">' + ['link', 'image', 'camera', 'panel', 'globe', 'sparkle', 'cube', 'devices', 'panel'].map(n => ic(n)).join('') + '</span></span>';
   h += '<span class="app">';
   // Sidebar
-  h += '<span class="side">' + '<span class="logo">' + ic('brand') + t('logo-t', u.brand) + '</span>';
+  h += '<span class="side">' + '<span class="logo">' + ic('logo') + '</span>';
   h += u.nav.map((v, k) => '<span class="nav' + (k ? '' : ' on') + '" style="top:' + (70 + k * 45.5) + 'px">' + ic(navIcons[k]) + t('nav-t', v) + '</span>').join('');
   h += t('side-label', u.favoritesLabel, '', 'top:376px');
   h += u.favorites.map((v, k) => '<span class="nav fav" style="top:' + (405 + k * 43) + 'px">' + ic(k ? 'gear' : 'folder', k ? 'violet' : 'red') + t('nav-t', v) + '</span>').join('');
@@ -181,7 +182,7 @@ function browser(s) {
   let h = '<span id="tabwin" class="bw"><span class="bw-dots"><i></i><i></i><i></i></span>';
   h += all.map((title, k) => '<span id="tb' + k + '" class="tab"><span id="tb' + k + '-bg" class="tab-bg"></span><i class="fav" style="background:' + color(k) + '">' + esc([...title][0]) + '</i>'
     + '<span class="tab-t" data-layout-allow-occlusion data-layout-allow-overflow>' + esc(title) + '</span></span>').join('');
-  h += '<span id="tbym" class="tab ym"><span class="tab-bg" style="opacity:1"></span>' + ic('brand', 'ym-ic') + '<span class="tab-t" data-layout-allow-occlusion>' + esc(s.ymTab) + '</span></span>';
+  h += '<span id="tbym" class="tab ym"><span class="tab-bg" style="opacity:1"></span>' + ic('mark', 'ym-ic') + '<span class="tab-t" data-layout-allow-occlusion>' + esc(s.ymTab) + '</span></span>';
   h += '<span id="tnew" class="tnew">+</span>';
   h += '<span class="bar"><span class="navs">' + ic('arrow', 'back') + ic('arrow') + ic('sparkle') + '</span><span class="omni">' + ic('lock', 'omni-lock')
     + s.tabs.map((tab, k) => '<span id="url' + k + '" class="omni-t" data-layout-allow-occlusion>' + esc(tab.url) + '</span>').join('') + '</span></span>';
@@ -308,7 +309,7 @@ export function build(input = readConfig(), { write = true } = {}) {
   const clips = [
     '    <div id="stage" class="clip" data-start="0" data-duration="' + fixed(cut) + '" data-track-index="1">' + stageHtml + '</div>',
     '    <div id="pov" class="clip" data-start="0" data-duration="' + fixed(cut) + '" data-track-index="2"><span id="pov-t" class="pov-t"><span>' + marked(config.pov, 'hl') + '</span></span></div>',
-    '    <div id="end" class="clip" data-start="' + fixed(cut) + '" data-duration="' + fixed(duration - cut) + '" data-track-index="1"><span id="end-mark" class="end-mark">' + ic('brand', 'end-ic') + '<span class="end-brand">' + esc(s3.brand) + '</span></span>'
+    '    <div id="end" class="clip" data-start="' + fixed(cut) + '" data-duration="' + fixed(duration - cut) + '" data-track-index="1"><span id="end-mark" class="end-mark">' + ic('logo', 'end-logo') + '</span>'
       + '<span id="end-t" class="end-t">' + marked(s3.text, 'hl') + '</span></div>',
     ...caps.map(c => '    <div id="' + c.id + '" class="cap clip" data-start="' + fixed(c.start) + '" data-duration="' + fixed(c.end - c.start) + '" data-track-index="3">' + c.html + '</div>')
   ];

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import { root, readConfig, normalizeConfig, build, sayName } from './build.mjs';
 import { esc } from './voiceover.mjs';
 
@@ -41,6 +42,44 @@ test('the menu opens before the first beat, and Auto mode swaps the list for its
   assert.ok(open.t < first.t);
   const knob = plan.anims.find(a => a.kind === 'knob'), swap = plan.anims.find(a => a.kind === 'show' && a.sel === '#menuB');
   assert.ok(knob && swap && swap.t > knob.t);
+});
+
+test('it ends on YouMind’s own logo file, after the window fades out', () => {
+  const { html, plan } = build(readConfig(), { write: false });
+  const logo = fs.readFileSync(path.join(root, 'assets/brand/youmind-logo.svg'), 'utf8');
+  assert.ok(html.includes(encodeURIComponent(logo)), 'the logo is the product file, not a drawing');
+  const dim = plan.anims.find(a => a.kind === 'dim' && a.sel === '#view'), shown = plan.anims.find(a => a.kind === 'logo' && a.sel === '#endlogo');
+  assert.ok(dim && shown && shown.t > dim.t && shown.t < plan.duration - 1);
+});
+
+test('with music.bpm every answer lands on a beat, and hype hits each one', () => {
+  const file = 'assets/inputs/test-beat.m4a';
+  fs.mkdirSync(path.join(root, 'assets/inputs'), { recursive: true });
+  spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', '30', path.join(root, file)]);
+  try {
+    const config = { ...sample(), style: 'hype', music: { file, volume: 0.2, bpm: 140, offset: 0.37 } };
+    const { html, plan } = build(config, { write: false }), beat = 60 / 140;
+    const answers = clips(html).filter(c => c.kind === 'anscap');
+    for (const a of answers) {
+      const k = (a.start - 0.37) / beat;
+      assert.ok(Math.abs(k - Math.round(k)) < 0.01, 'an answer at ' + a.start + 's sits on the beat grid');
+      assert.ok(plan.anims.some(x => x.kind === 'punch' && Math.abs(x.t - a.start) < 0.002), 'the camera punches in on the answer');
+      assert.ok(plan.anims.some(x => x.kind === 'flash' && Math.abs(x.t - a.start) < 0.002));
+    }
+    assert.ok(!build(sample(), { write: false }).plan.anims.some(x => x.kind === 'punch'), 'the clean style has no hits');
+    assert.throws(() => normalizeConfig({ ...sample(), style: 'loud' }), /style must be/);
+  } finally { fs.rmSync(path.join(root, file), { force: true }); }
+});
+
+test('music.phonk generates its own track on the video’s beat grid: the drop as the menu opens, the stop on the logo', () => {
+  const config = { ...sample(), style: 'hype', music: { volume: 0.3, phonk: { bpm: 145, seed: 3 } } };
+  const { html, plan, metadata } = build(config, { write: false }), beat = 60 / 145, onGrid = t => Math.abs(t / beat - Math.round(t / beat)) < 0.01;
+  const open = plan.anims.find(a => a.kind === 'ring' && a.target === '#autobtn'), logo = plan.anims.find(a => a.kind === 'logo');
+  assert.ok(onGrid(open.t) && onGrid(logo.t), 'the drop and the final hit sit on beats');
+  clips(html).filter(c => c.kind === 'anscap').forEach(c => assert.ok(onGrid(c.start), 'answer at ' + c.start + 's is on a beat'));
+  assert.ok(fs.readdirSync(path.join(root, 'assets/voice')).some(f => /^phonk-[0-9a-f]{16}\.wav$/.test(f)));
+  assert.ok(fs.existsSync(path.join(root, metadata.soundtrack)));
+  assert.throws(() => normalizeConfig({ ...sample(), music: { file: 'a.mp3', volume: 0.2, phonk: { bpm: 145 } } }), /leave music\.file empty/);
 });
 
 test('the stage holds spans only, so HyperFrames keeps one timeline row for it', () => {
