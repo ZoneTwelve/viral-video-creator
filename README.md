@@ -20,6 +20,7 @@
 | [notes-diff](templates/notes-diff/README.md) | 直式螢幕錄影風講解：白板開場、會前筆記與 AI 整理並排、客戶原話卡、猜測對答案，旁白泡泡加燒入字幕，支援英日文 |
 | [every-job](templates/every-job/README.md) | 直式快問快答：「每件事用哪個 AI」，HTML 重建的 YouMind 首頁與模型選單，游標點到哪個模型就黃字報出名稱、說明與點數，最後是 More models 與 Auto mode |
 | [pov-tabs](templates/pov-tabs/README.md) | 直式 POV 短片：上方一句 POV 文字，HTML 重建的瀏覽器裡 AI 工具分頁越開越多，最後收成一個 YouMind 分頁並打開模型選單，黑底標語收尾 |
+| [stream-clip](templates/stream-clip/README.md) | 直播切抜風：上方每句話一張圖的面板、中間字幕帶（黃字重點、紅字指控）、下方 Seedance 生成的虛構直播主，另有播放證據與唸文件兩種版面，霓虹 FOLLOW ME 收尾 |
 
 ```text
 viral-video-creator/
