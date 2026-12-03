@@ -95,6 +95,11 @@
     "preview:structure-behind": "pnpm --filter @viral-video-creator/structure-behind preview",
     "render:structure-behind": "pnpm --filter @viral-video-creator/structure-behind render",
     "check:structure-behind": "pnpm --filter @viral-video-creator/structure-behind check",
+    "build:switch-ad": "pnpm --filter @viral-video-creator/switch-ad build",
+    "slots:switch-ad": "pnpm --filter @viral-video-creator/switch-ad slots",
+    "preview:switch-ad": "pnpm --filter @viral-video-creator/switch-ad preview",
+    "render:switch-ad": "pnpm --filter @viral-video-creator/switch-ad render",
+    "check:switch-ad": "pnpm --filter @viral-video-creator/switch-ad check",
     "setup:sam2": "node scripts/setup.mjs --sam2-only",
     "test:setup": "node --test scripts/setup.test.mjs",
     "verify": "node scripts/verify-monorepo.mjs"

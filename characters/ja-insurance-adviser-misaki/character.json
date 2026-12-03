@@ -1,0 +1,87 @@
+{
+  "name": "ja-insurance-adviser-misaki",
+  "displayName": "佐藤 美咲 (Misaki Sato)",
+  "synthetic": "A fictional person made for YouMind ads. Not based on any real individual; do not prompt with a real person's name or photo.",
+  "persona": "東京の生命保険会社で働くライフプランナー、32歳。面談の合間にスマホで自撮りして、仕事のコツを話す。明るく自然で少し早口、丁寧語、押し売りはしない。",
+  "market": "JP",
+  "language": "ja",
+  "identity": {
+    "age": "32, reads as early thirties",
+    "ethnicity": "Japanese",
+    "face": "soft oval face, gentle jawline, medium-high cheekbones",
+    "eyes": "dark brown almond eyes, natural double eyelids, slightly downturned outer corners",
+    "brows": "straight, soft, dark brown, natural thickness",
+    "nose": "small straight nose with a rounded tip",
+    "lips": "medium lips, slightly fuller lower lip, muted rose tint",
+    "skin": "light warm-beige skin with real texture: visible pores, faint smile lines, no retouching",
+    "hair": "dark brown, almost black, straight, collarbone length, centre part, tucked behind the right ear, no fringe",
+    "marks": "one small mole under the left eye, on the cheekbone",
+    "build": "slim, about 160 cm, relaxed upright posture"
+  },
+  "looks": {
+    "office-day": {
+      "wardrobe": "light grey collarless tailored jacket over an ivory crew-neck knit, no pattern, no logo",
+      "accessories": "small pearl stud earrings, thin silver watch on the left wrist, plain navy lanyard tucked into the jacket",
+      "makeup": "light office makeup, natural brows, no heavy contour, no false lashes",
+      "location": "a pavement in the Marunouchi office district of Tokyo on a weekday: glass office towers, street trees, a few passers-by out of focus far behind her",
+      "light": "soft overcast daylight, no direct sun, no ring light"
+    }
+  },
+  "defaultLook": "office-day",
+  "camera": "Phone front camera held at arm's length in her right hand, slightly above eye level, vertical 9:16. Wide selfie lens look, about 24 mm equivalent, slight handheld sway. Head and shoulders, face in the upper-middle of the frame, eyes on the lens.",
+  "performance": "Talks to the lens like a voice memo to a colleague. Quick, warm, small natural hand gestures with her free left hand, real blinks and breaths. Polite です/ます speech.",
+  "never": [
+    "no on-screen text, captions, subtitles, watermarks or logos",
+    "no change to hair length, hair colour, parting or the mole",
+    "no change of jacket, knit or earrings inside one video",
+    "no beauty filter, plastic skin, anime or illustration look",
+    "no second person in focus, no one else speaking",
+    "no microphone, tripod or studio lights in frame",
+    "no camera cuts inside one clip"
+  ],
+  "voice": {
+    "persona": "東京の生命保険のライフプランナー、30代前半の女性。面談の合間に歩きながらスマホにひとりごとのように話す。くだけた丁寧語で、言いよどみや息継ぎがあり、テンポは一定ではない。アナウンサーのようには話さない。",
+    "language": "japanese",
+    "instruct": "A real Japanese woman in her early thirties recording a casual voice memo on her phone while walking outside in Tokyo. Relaxed and smiling as she speaks, conversational standard Japanese with small natural hesitations and audible breaths. Uneven rhythm: some phrases quick, some slower, pitch moving freely, sentence endings trailing off softly. Not an announcer, not a narrator, not reading a script.",
+    "seed": 211,
+    "reference": {
+      "file": "voice/reference.wav",
+      "text": "えっと、保険の仕事はもう八年目なんですけど、やっぱり、お客さまと話してる時間がいちばん好きなんですよね。だから資料づくりは、正直、さっさと終わらせたいんです。",
+      "seconds": 13.2,
+      "pace": "about 5.7 characters/s, six pauses"
+    },
+    "tts": {
+      "language": "japanese",
+      "seed": 1
+    },
+    "finish": "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,atempo=1.1,highpass=f=110,lowpass=f=9000,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=250:t=q:w=1:g=-2,acompressor=threshold=-21dB:ratio=3:attack=8:release=120,aecho=0.85:0.25:17:0.1,loudnorm=I=-16:TP=-1.5:LRA=11"
+  },
+  "sheet": [
+    {
+      "id": "turnaround",
+      "file": "sheet/turnaround.png",
+      "aspect": "16:9",
+      "uses": [],
+      "brief": "Photorealistic character reference sheet of one woman, five views side by side at the same scale on a plain light-grey studio background, even soft light: front, three-quarter left, left profile, three-quarter right, back. Head to mid-thigh, arms relaxed, neutral expression, mouth closed. The same person, hair and outfit in every view."
+    },
+    {
+      "id": "expressions",
+      "file": "sheet/expressions.png",
+      "aspect": "16:9",
+      "uses": [
+        "turnaround"
+      ],
+      "brief": "Photorealistic expression sheet of the woman in the attached reference: a 3×2 grid of head-and-shoulders close-ups on a plain light-grey background, front-facing, even soft light. Expressions in order: neutral; warm closed-mouth smile; mid-sentence, mouth open, eyebrows raised; pleasantly surprised; tired and a little fed up; relieved laugh. Identical face, hair and outfit in all six."
+    },
+    {
+      "id": "portrait",
+      "file": "sheet/portrait.png",
+      "aspect": "9:16",
+      "uses": [
+        "turnaround",
+        "expressions"
+      ],
+      "brief": "Photorealistic phone selfie of the woman in the attached references, in her location. This is the key image and the first frame for her videos: framed and lit exactly as the camera notes say, warm closed-mouth smile, looking into the lens. It must look like an unedited front-camera photo."
+    }
+  ]
+}

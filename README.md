@@ -24,6 +24,7 @@
 | [stream-clip](templates/stream-clip/README.md) | 直播切抜風：上方每句話一張圖的面板、中間字幕帶（黃字重點、紅字指控）、下方 Seedance 生成的虛構直播主，另有播放證據與唸文件兩種版面，霓虹 FOLLOW ME 收尾 |
 | [line-lesson](templates/line-lesson/README.md) | 無人臉知識講解：黑底白色發光線條，先出題讓觀眾猜、揭曉答案、點出觀念名稱，再用曲線、彈跳球跑道、步驟清單講道理，結尾是品牌與聯絡方式，只要文字 |
 | [structure-behind](templates/structure-behind/README.md) | 直式知識圖解：「XX 背後的結構」，上方視窗逐張播放階段卡片，下方剪輯時間軸的方塊隨播放頭亮起，主題與階段可換，結尾是品牌與聯絡方式，只要文字 |
+| [switch-ad](templates/switch-ad/README.md) | 「我唔再用 X 喇」對比口播廣告：自拍人物講痛點，上下分割示範 YouMind，結尾卡；人物是留空的插槽，片段生成後放進去即可 |
 
 ```text
 viral-video-creator/

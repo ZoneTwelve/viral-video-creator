@@ -7,6 +7,7 @@ its own voice.
 | Character | Who |
 | --- | --- |
 | [ja-tech-streamer-luka](ja-tech-streamer-luka/character.json) | 星野 ルカ, 24, a costumed tech streamer in Tokyo who rants at her webcam about AI tools. Japanese. Used by `templates/stream-clip`. Her sheet adds a flat anime `mascot` in three poses. |
+| [ja-insurance-adviser-misaki](ja-insurance-adviser-misaki/character.json) | 佐藤 美咲, 32, a life-insurance adviser in Tokyo who talks to her phone between client meetings. Japanese. Used by `templates/switch-ad/examples/ja-insurance-adviser.json`. |
 
 **Before making or using a character, follow [AGENT.md](AGENT.md).** It is the hard rulebook: the three ways a user can
 give a character, the six gates that lock her (role, style, tone, sheet, voice and test take, sign-off) and the rules
