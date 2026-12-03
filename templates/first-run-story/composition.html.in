@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{hook.prefix}}{{hook.lead}}{{hook.emphasis}}{{hook.secondLine}}</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/vendor/gsap.min.js"></script>
+</head>
+<body>
+  <main id="first-run-story" data-composition-id="first-run-story" data-width="1080"
+        data-height="1920" data-start="0" data-duration="19.2"
+        style="--handoff-photo: url(&quot;{{assets.handoff}}&quot;); --return-photo: url(&quot;{{assets.returnKey}}&quot;)">
+    <section id="handoff" class="scene hero clip" data-start="0" data-duration="3.4" data-track-index="0">
+      <div class="film handoff-film" data-layout-allow-overflow></div>
+      <div class="scene-content">
+        <p class="prefix">{{hook.prefix}}</p>
+        <h1 class="headline">{{hook.lead}}<em>{{hook.emphasis}}</em><br>{{hook.secondLine}}</h1>
+      </div>
+    </section>
+
+    <section id="first-press" class="scene macro clip" data-start="3.4" data-duration="1.5" data-track-index="0">
+      <div class="film return-film" data-layout-allow-overflow></div>
+      <div class="scene-content">
+        <p class="beat">{{firstAttempt.action}}</p>
+      </div>
+    </section>
+
+    <section id="first-run" class="scene run clip" data-start="4.9" data-duration="3.25" data-track-index="0">
+      <div class="film desk-film" data-layout-allow-overflow></div>
+      <div class="scene-content">
+        <article class="terminal">
+          <p class="command"><span class="prompt">$</span> {{command}}</p>
+          <div class="response">
+            <p class="result failure">{{firstAttempt.result}}</p>
+            <p class="detail">{{firstAttempt.detail}}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="readme-edit" class="scene edit clip" data-start="8.15" data-duration="4.7" data-track-index="0">
+      <div class="film desk-film"></div>
+      <div class="scene-content">
+        <p class="beat">{{fix.caption}}</p>
+        <article class="readme" data-hold>
+          <p class="filename">{{fix.document}}</p>
+          <h2>{{fix.heading}}</h2>
+          <div class="new-step">
+            <div class="highlight"></div>
+            <div class="insert">
+              <span class="plus" aria-hidden="true">+</span>
+              <div>
+                <p>{{fix.step}}</p>
+                <code>{{fix.command}}</code>
+              </div>
+            </div>
+          </div>
+          <div class="existing-step">
+            <p>{{fix.nextStep}}</p>
+            <code>{{command}}</code>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="second-press" class="scene macro clip" data-start="12.85" data-duration="0.9" data-track-index="0">
+      <div class="film return-film" data-layout-allow-overflow></div>
+      <div class="scene-content">
+        <p class="beat">{{retry.action}}</p>
+      </div>
+    </section>
+
+    <section id="second-run" class="scene run clip" data-start="13.75" data-duration="1.6" data-track-index="0">
+      <div class="film desk-film" data-layout-allow-overflow></div>
+      <div class="scene-content">
+        <article class="terminal">
+          <p class="command"><span class="prompt">$</span> {{command}}</p>
+          <div class="response">
+            <p class="result success">{{retry.result}}</p>
+            <p class="detail">{{retry.detail}}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ending" class="scene hero clip" data-start="15.35" data-duration="3.85" data-track-index="0">
+      <div class="film handoff-film" data-layout-allow-overflow></div>
+      <div class="scene-content">
+        <p class="prefix">{{hook.prefix}}</p>
+        <h2 class="headline">{{hook.lead}}<em>{{hook.emphasis}}</em><br>{{hook.secondLine}}</h2>
+        <div class="signoff">
+          <p class="reply">{{closing.cta}}</p>
+          <p class="byline">{{closing.byline}}</p>
+        </div>
+      </div>
+    </section>
+
+    {{soundtrack}}
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+    timeline.fromTo("#handoff .handoff-film",
+      { x: -30, y: -77, scale: 1.115 },
+      { x: 0, y: -91, scale: 1.14, duration: 0.75 }, 0);
+    timeline.to("#handoff .handoff-film",
+      { scale: 1.17, duration: 2.65, ease: "none" }, 0.75);
+    timeline.from("#handoff .headline", { y: 26, duration: 0.46 }, 0);
+
+    timeline.fromTo("#first-press .return-film",
+      { scale: 1.04 }, { scale: 1.092, duration: 1.26, ease: "none" }, 3.4);
+    timeline.to("#first-press .return-film",
+      { scale: 1.128, y: 9, duration: 0.24 }, 4.66);
+
+    timeline.from("#first-run .response", { opacity: 0, y: 17, duration: 0.19 }, 5.03);
+    timeline.fromTo("#first-run .desk-film",
+      { scale: 1.02 }, { scale: 1.075, duration: 3.25, ease: "none" }, 4.9);
+
+    timeline.from("#readme-edit .readme", { y: 24, duration: 0.35 }, 8.15);
+    timeline.from(".existing-step", { y: -195, duration: 0.36 }, 9.02);
+    timeline.from(".highlight", { scaleX: 0, transformOrigin: "left center", duration: 0.36 }, 9.15);
+    timeline.from(".insert", { opacity: 0, y: 7, duration: 0.28 }, 9.30);
+
+    timeline.fromTo("#second-press .return-film",
+      { scale: 1.065 }, { scale: 1.092, duration: 0.64, ease: "none" }, 12.85);
+    timeline.to("#second-press .return-film",
+      { scale: 1.128, y: 9, duration: 0.26 }, 13.49);
+
+    timeline.from("#second-run .response", { opacity: 0, y: 17, duration: 0.19 }, 13.86);
+    timeline.fromTo("#second-run .desk-film",
+      { scale: 1.02 }, { scale: 1.06, duration: 1.6, ease: "none" }, 13.75);
+
+    timeline.fromTo("#ending .handoff-film",
+      { x: 0, y: -84, scale: 1.165 },
+      { x: 0, y: -91, scale: 1.14, duration: 3.85, ease: "none" }, 15.35);
+    timeline.from("#ending .signoff", { opacity: 0, y: 12, duration: 0.32 }, 15.91);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["first-run-story"] = timeline;
+  </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("assets/fonts/JetBrainsMono.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: block;
+}
+
+:root {
+  --ink: #172125;
+  --paper: #f4f0e6;
+  --green: #c0d696;
+  --quiet: #b5c3bb;
+  --error: #f1af93;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#keyboard-test, .scene {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+.scene { position: absolute; inset: 0; background: var(--ink); }
+
+.film {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.handoff-film {
+  background-image: linear-gradient(to bottom, #17212521 0%, #17212500 68%), var(--handoff-photo);
+  transform-origin: 50% 61%;
+}
+
+.return-film {
+  background-image: linear-gradient(to bottom, #1721254d 0%, #17212500 59%), var(--return-photo);
+  transform-origin: 51% 64%;
+}
+
+.desk-film {
+  background-image: linear-gradient(#172125d6, #17212570), var(--handoff-photo);
+  background-position: center top;
+  transform-origin: center top;
+}
+
+.scene-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 312px 188px 0 124px;
+}
+
+.prefix {
+  margin-bottom: 25px;
+  font-size: 62px;
+  font-weight: 660;
+  line-height: 1.17;
+  letter-spacing: 0.035em;
+}
+
+.headline {
+  max-width: 100%;
+  font-size: 122px;
+  font-weight: 870;
+  line-height: 1.14;
+  letter-spacing: -0.085em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 32px #17212556;
+}
+
+.headline em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.beat {
+  max-width: 100%;
+  font-size: 67px;
+  font-weight: 770;
+  line-height: 1.32;
+  letter-spacing: -0.064em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 22px #17212575;
+}
+
+.macro .scene-content { padding-top: 337px; }
+.run .scene-content { padding-top: 480px; }
+
+.terminal {
+  width: 100%;
+  min-height: 475px;
+  padding: 54px 50px 59px;
+  border: 1px solid #b5c3bb5c;
+  border-radius: 4px;
+  background: #172125f7;
+  box-shadow: 0 29px 73px #1018198c;
+}
+
+.command {
+  padding-bottom: 41px;
+  border-bottom: 1px solid #b5c3bb51;
+  font-family: var(--mono);
+  font-size: 52px;
+  font-weight: 570;
+  line-height: 1.2;
+}
+
+.prompt { color: var(--quiet); }
+
+.response {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding-top: 42px;
+}
+
+.result {
+  font-size: 102px;
+  font-weight: 860;
+  line-height: 1.13;
+  letter-spacing: -0.074em;
+}
+
+.failure { color: var(--error); }
+.success { color: var(--green); }
+.detail { color: var(--quiet); font-size: 40px; font-weight: 550; line-height: 1.22; }
+.edit .scene-content { gap: 42px; }
+
+.readme {
+  width: 100%;
+  min-height: 614px;
+  padding: 42px 51px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 23px 74px #1018199c;
+}
+
+.filename {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #17212549;
+  font-family: var(--mono);
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.readme h2 {
+  margin-top: 27px;
+  font-size: 71px;
+  font-weight: 850;
+  line-height: 1.21;
+  letter-spacing: -0.064em;
+}
+
+.new-step {
+  position: relative;
+  height: 163px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+
+.highlight {
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+}
+
+.insert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  padding: 26px 21px;
+}
+
+.plus, code { font-family: var(--mono); }
+.plus { font-size: 35px; line-height: 1.44; }
+.readme p { font-weight: 650; }
+.insert p, .existing-step p { font-size: 39px; line-height: 1.26; }
+.readme code { display: block; margin-top: 12px; font-size: 31px; font-weight: 550; }
+.existing-step { margin-top: 22px; padding: 0 62px; }
+
+.signoff {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 76px;
+  text-shadow: 0 1px 24px #1721258c;
+}
+
+.reply {
+  color: var(--paper);
+  font-size: 39px;
+  font-weight: 690;
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+
+.byline {
+  color: var(--green);
+  font-size: 29px;
+  font-weight: 640;
+  line-height: 1.32;
+  letter-spacing: 0.055em;
+}

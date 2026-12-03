@@ -1,0 +1,19 @@
+{
+  "name": "@viral-video-creator/first-run-story",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && hyperframes check .",
+    "preview": "node scripts/build.mjs && hyperframes preview . --port 3032",
+    "render": "node scripts/build.mjs && hyperframes render . --output renders/first-run-story.mp4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.9.98"
+  }
+}

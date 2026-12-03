@@ -13,6 +13,7 @@
 | [quickcut-tutorial](templates/quickcut-tutorial/README.md) | 自拍講解為主軸，每 1.5–4 秒切到螢幕錄影、AI 成果或大字標題 |
 | [swap-list](templates/swap-list/README.md) | 無人臉倒數：付費 App 逐一換成 GitHub 免費版，只要文字，旁白自動產生 |
 | [feature-drop](templates/feature-drop/README.md) | 無人臉功能爆料：BREAKING 開場、編號功能面板、三步設定、留言關鍵字 |
+| [first-run-story](templates/first-run-story/README.md) | 19 秒直式短片，兩聲回車串起試跑報錯、補一步、再試成功，片頭和片尾回到同一句話 |
 | [launch-teaser](templates/launch-teaser/README.md) | 無聲 App 預告片：Introducing 開場、深紅聚光燈、手機動態島與小工具動畫，只要文字 |
 | [prompt-anthem](templates/prompt-anthem/README.md) | 橫式品牌形象片：「You. Just you.」、自動打字的 prompt、點陣中長出成果、螢幕錄影浮動視窗 |
 | [feature-launch](templates/feature-launch/README.md) | 橫式功能發佈片：散落各平台的問題 → 開啟連接器 → 五段「一句話提問 → 結果頁」示範 → 九宮格 → 開關結尾，只有音樂 |

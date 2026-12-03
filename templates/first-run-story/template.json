@@ -1,0 +1,37 @@
+{
+  "language": "zh-CN",
+  "hook": {
+    "prefix": "开源前，",
+    "lead": "把",
+    "emphasis": "键盘",
+    "secondLine": "交给陌生人。"
+  },
+  "command": "./start",
+  "firstAttempt": {
+    "action": "只给他 README。",
+    "result": "启动失败",
+    "detail": "缺少配置文件"
+  },
+  "fix": {
+    "caption": "把漏写的一步补上。",
+    "document": "README.md",
+    "heading": "快速开始",
+    "step": "复制示例配置",
+    "command": "cp .env.example .env",
+    "nextStep": "运行项目"
+  },
+  "retry": {
+    "action": "再试一次。",
+    "result": "启动成功",
+    "detail": "他自己跑通了。"
+  },
+  "closing": {
+    "cta": "留言「开源」，我私信资料包链接。",
+    "byline": "生姜 Iris"
+  },
+  "assets": {
+    "handoff": "assets/sample/handoff.jpg",
+    "returnKey": "assets/sample/return-key.jpg",
+    "audio": "assets/sample/soundtrack.m4a"
+  }
+}
