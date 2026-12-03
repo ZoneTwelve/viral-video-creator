@@ -238,11 +238,42 @@
   "beats": [
     {
       "ask": "Everyday tasks?",
-      "model": "Claude Sonnet 5.5"
+      "model": "Claude Sonnet 5.5",
+      "scene": {
+        "kind": "doc",
+        "app": "Docs",
+        "before": [
+          "budget??",
+          "call w/ Sam: pilot first",
+          "6 weeks?",
+          "risks"
+        ],
+        "title": "Pilot proposal",
+        "sections": [
+          "Problem",
+          "Plan",
+          "Budget",
+          "Timeline"
+        ]
+      }
     },
     {
       "ask": "On a tight budget?",
-      "model": "DeepSeek V4.1 Flash"
+      "model": "DeepSeek V4.1 Flash",
+      "scene": {
+        "kind": "brief",
+        "app": "Brief",
+        "before": [
+          "Remote work in 2026",
+          "Why async teams ship faster",
+          "The 4-day week, one year in"
+        ],
+        "title": "Key takeaways",
+        "after": [
+          "Fewer meetings, more focus time",
+          "Async updates replace status calls"
+        ]
+      }
     },
     {
       "ask": "Want an older favorite?",

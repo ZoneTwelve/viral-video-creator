@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { audioTypes, videoTypes, esc, fixed, normalizeVoice, lines, Narration, synthesize, mixdown, marked } from './voiceover.mjs';
+import { audioTypes, videoTypes, esc, fixed, normalizeVoice, lines, Narration, synthesize, mixdown, marked, speech } from './voiceover.mjs';
 import { phonk, writeWav } from '../../../scripts/phonk.mjs';
 
 export const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -27,8 +28,36 @@ const defaults = {
     recentsLabel: 'Recents', recents: [], invite: 'Invite friends', inviteSub: 'Earn credits and gift cards', account: 'You', plan: 'Max', cards: []
   },
   menu: { title: 'Model', auto: 'Auto mode', autoNote: '', section: 'Recommended', more: 'More models', models: [], moreModels: [] },
+  sceneLabels: { before: 'Before', after: 'After' },
+  breaths: false,
+  speakAsks: true,
+  speakAnswers: true,
+  sinister: false,
   colors: { accent: '#5B4CF5', answer: '#FFD84D', bg: '#0B0B0C', frame: '#46526B' }
 };
+
+// What a task scene shows: the raw task ("before") and the model's result ("after"). A number is a character limit;
+// [n, max] is a list of 1–n lines of up to max characters.
+export const sceneKinds = {
+  email: { from: 40, subject: 60, incoming: 140, before: 90, after: [4, 80] },
+  slides: { before: [4, 50], title: 40, stat: 10, note: 60 },
+  doc: { before: [5, 40], title: 50, sections: [5, 30] },
+  article: { before: [3, 70], title: 70, quote: 90 },
+  motion: { before: 140, title: 24 },
+  bug: { before: [4, 60], after: [4, 50], result: 40 },
+  script: { before: [4, 50], title: 40, after: [4, 50] },
+  page: { before: 30, brand: 20, title: 50, cta: 20 },
+  brief: { before: [5, 50], title: 40, after: [4, 60] }
+};
+function scene(s, where) {
+  const spec = sceneKinds[s?.kind];
+  if (!spec) throw new Error(where + '.kind must be one of ' + Object.keys(sceneKinds).join(', ') + '.');
+  text(s.app, 20, where + '.app');
+  for (const [key, max] of Object.entries(spec)) {
+    if (Array.isArray(max)) list(s[key], 1, max[0], where + '.' + key).forEach((v, k) => text(v, max[1], where + '.' + key + '[' + k + ']'));
+    else text(s[key], max, where + '.' + key);
+  }
+}
 
 function text(value, max, label, optional = false) {
   if (optional && (value === undefined || value === '')) return;
@@ -43,13 +72,19 @@ export function readConfig(file = path.join(root, 'template.json')) { return nor
 export function normalizeConfig(input) {
   if (!input || typeof input !== 'object') throw new Error('template.json must be an object.');
   const c = { ...defaults, ...input, voice: { ...defaults.voice, ...input.voice }, music: { ...defaults.music, ...input.music },
-    ui: { ...defaults.ui, ...input.ui }, menu: { ...defaults.menu, ...input.menu }, colors: { ...defaults.colors, ...input.colors } };
+    ui: { ...defaults.ui, ...input.ui }, menu: { ...defaults.menu, ...input.menu }, sceneLabels: { ...defaults.sceneLabels, ...input.sceneLabels },
+    colors: { ...defaults.colors, ...input.colors } };
   if (!/^[a-z]{2}(-[A-Z]{2})?$/.test(c.lang)) throw new Error('lang must be a language tag such as en, ja or zh-CN.');
   text(c.url, 80, 'url');
   normalizeVoice(c.voice);
   if (c.music.file && !audioTypes.concat(videoTypes).includes(path.extname(c.music.file).toLowerCase())) throw new Error('music.file must be an audio file.');
   if (!Number.isFinite(c.music.volume) || c.music.volume < 0 || c.music.volume > 1) throw new Error('music.volume must be 0–1.');
   if (typeof c.sfx !== 'boolean') throw new Error('sfx must be true or false.');
+  if (typeof c.breaths !== 'boolean') throw new Error('breaths must be true or false.');
+  if (typeof c.speakAsks !== 'boolean') throw new Error('speakAsks must be true or false.');
+  if (typeof c.speakAnswers !== 'boolean') throw new Error('speakAnswers must be true or false.');
+  if (typeof c.sinister !== 'boolean') throw new Error('sinister must be true or false.');
+  text(c.sceneLabels.before, 20, 'sceneLabels.before'); text(c.sceneLabels.after, 20, 'sceneLabels.after');
   if (!['clean', 'hype'].includes(c.style)) throw new Error('style must be clean or hype.');
   if (c.music.bpm !== undefined && (!Number.isFinite(c.music.bpm) || c.music.bpm < 60 || c.music.bpm > 200)) throw new Error('music.bpm must be 60–200.');
   if (c.music.offset !== undefined && (!Number.isFinite(c.music.offset) || c.music.offset < 0 || c.music.offset > 10)) throw new Error('music.offset must be 0–10 seconds (the first beat in the track).');
@@ -73,6 +108,7 @@ export function normalizeConfig(input) {
   list(u.cards, 0, 8, 'ui.cards').forEach((card, k) => {
     text(card?.title, 40, 'ui.cards[' + k + '].title'); text(card.kind, 16, 'ui.cards[' + k + '].kind'); text(card.label, 40, 'ui.cards[' + k + '].label');
     if (!arts.includes(card.art)) throw new Error('ui.cards[' + k + '].art must be one of ' + arts.join(', ') + '.');
+    if (card.icon !== undefined && !['image', 'slides', 'write'].includes(card.icon)) throw new Error('ui.cards[' + k + '].icon must be image, slides or write.');
   });
 
   const m = c.menu;
@@ -81,15 +117,16 @@ export function normalizeConfig(input) {
   const model = (v, where, full) => {
     text(v?.name, 30, where + '.name');
     if (!providers.includes(v.by)) throw new Error(where + '.by must be one of ' + providers.join(', ') + '.');
-    if (full) { text(v.tag, 30, where + '.tag'); text(v.credits, 20, where + '.credits'); } else text(v.badge, 10, where + '.badge', true);
+    if (full) { text(v.tag, 30, where + '.tag'); text(v.credits, 20, where + '.credits', true); } else text(v.badge, 10, where + '.badge', true);
   };
   list(m.models, 2, 12, 'menu.models').forEach((v, k) => model(v, 'menu.models[' + k + ']', true));
   list(m.moreModels, 0, 14, 'menu.moreModels').forEach((v, k) => model(v, 'menu.moreModels[' + k + ']', false));
 
   c.hook = { ...input.hook, say: lines(input.hook?.say, 'hook.say') };
   text(c.hook.text, 80, 'hook.text'); list(c.hook.say, 1, 3, 'hook.say');
+  if (c.hook.open !== undefined && typeof c.hook.open !== 'boolean') throw new Error('hook.open must be true or false.');
   c.outro = { ...input.outro, say: lines(input.outro?.say, 'outro.say') };
-  text(c.outro.text, 80, 'outro.text'); text(c.outro.cta, 40, 'outro.cta', true); list(c.outro.say, 1, 3, 'outro.say');
+  text(c.outro.text, 80, 'outro.text'); text(c.outro.cta, 40, 'outro.cta', true); list(c.outro.say, 0, 3, 'outro.say');
 
   const names = m.models.map(v => v.name);
   c.beats = list(input.beats, 2, 16, 'beats').map((b, i) => {
@@ -100,6 +137,7 @@ export function normalizeConfig(input) {
     if (b.model !== undefined && !names.includes(b.model)) throw new Error(where + '.model must be one of menu.models: ' + names.join(', ') + '.');
     if (b.more !== undefined && (b.more !== true || !m.moreModels.length)) throw new Error(where + '.more needs menu.moreModels.');
     if (b.auto !== undefined && b.auto !== true) throw new Error(where + '.auto must be true.');
+    if (b.scene !== undefined) { if (b.model === undefined) throw new Error(where + '.scene needs a model beat.'); scene(b.scene, where + '.scene'); }
     return { ...b };
   });
   if (c.beats.findIndex(b => b.auto) !== -1 && c.beats.findIndex(b => b.auto) !== c.beats.length - 1) throw new Error('The auto beat turns the list off, so it must be the last beat.');
@@ -133,7 +171,9 @@ const icons = {
   link: line("<path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/>"),
   camera: line("<rect x='3' y='7' width='18' height='13' rx='2'/><circle cx='12' cy='13.5' r='3.5'/><path d='M9 7l1.5-2.5h3L15 7'/>"),
   globe: line("<circle cx='12' cy='12' r='8.5'/><path d='M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17'/>"), panel: line("<rect x='3.5' y='4.5' width='17' height='15' rx='2'/><path d='M14 4.5v15'/>"),
-  wand: line("<path d='M5 19 15 9M14 4v3M19 9h-3M17.5 5.5l-2 2'/>")
+  wand: line("<path d='M5 19 15 9M14 4v3M19 9h-3M17.5 5.5l-2 2'/>"),
+  mail: line("<rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3.5 6.5 12 13l8.5-6.5'/>"), code: line("<path d='M9 7l-5 5 5 5M15 7l5 5-5 5'/>"),
+  play: line("<rect x='3' y='5' width='18' height='14' rx='2'/><path d='M10 9.5v5l4.5-2.5Z'/>"), check: line("<path d='M5 12.5l4.5 4.5L19 7.5'/>")
 };
 // YouMind's own logo files, used as masks so they take any colour.
 for (const name of ['logo', 'mark']) icons[name] = fs.readFileSync(path.join(root, 'assets/brand/youmind-' + name + '.svg'), 'utf8');
@@ -149,7 +189,7 @@ const answerLine = (b, m) => ({ text: answerOf(b, m), speak: b.answerSpeak || sa
 // Every spoken line in order, for build() and idea/tools/check-voice.mjs.
 export function voiceLines(c) {
   return [...c.hook.say.map(line => ({ where: 'hook', line })),
-    ...c.beats.flatMap((b, i) => [{ where: 'beat ' + (i + 1), line: askLine(b) }, { where: 'beat ' + (i + 1), line: answerLine(b, c.menu) }]),
+    ...c.beats.flatMap((b, i) => [...(c.speakAsks ? [{ where: 'beat ' + (i + 1), line: askLine(b) }] : []), ...(c.speakAnswers ? [{ where: 'beat ' + (i + 1), line: answerLine(b, c.menu) }] : [])]),
     ...c.outro.say.map(line => ({ where: 'outro', line }))];
 }
 
@@ -181,14 +221,15 @@ function stage(c) {
   h += '<span id="composer" class="composer">' + t('ph', u.placeholder) + '<i class="cbtn">' + ic('plus') + '</i><i class="cbtn c2">' + ic('cube') + '</i>'
     + '<span id="autobtn" class="autobtn"><span id="autobtn-bg" class="autobtn-bg"></span>' + t('auto-t', u.model) + ic('down') + '</span>' + ic('mic', 'mic') + '<i class="send">' + ic('up') + '</i></span>';
   h += '<span class="cats">' + u.categories.map((v, k) => t('cat' + (k ? '' : ' on'), v)).join('') + '</span><span class="browse">' + t('browse-t', u.browse) + ic('arrow') + '</span>';
+  // The icon follows the English kind; a translated kind names its icon with card.icon.
   const kindIcon = { image: 'image', slides: 'slides', write: 'write' };
   // Card art is decoration (data-layout-ignore); the second row is cut off at the window's bottom edge, as in the product.
   h += u.cards.map((card, k) => '<span class="card" style="left:' + (90 + (k % 4) * 330) + 'px;top:' + (598 + Math.floor(k / 4) * 271) + 'px">'
     + '<span class="art art-' + card.art + '"><span class="art-t" data-layout-ignore>' + esc(card.label) + '</span></span>'
-    + (k < 4 ? t('card-t', card.title) + '<span class="card-k">' + ic(kindIcon[card.kind.toLowerCase()] || 'write') + t('card-kt', card.kind) + '</span>' : '') + '</span>').join('');
+    + (k < 4 ? t('card-t', card.title) + '<span class="card-k">' + ic(card.icon || kindIcon[card.kind.toLowerCase()] || 'write') + t('card-kt', card.kind) + '</span>' : '') + '</span>').join('');
   h += '</span>';
   // Model menu: the list state (A, scrollable), the auto-on state (B) and the "More models" submenu.
-  const row = (v, k) => '<span id="mr' + k + '" class="m-row"><span id="mr' + k + '-h" class="m-hov">' + ic('sliders', 'm-tune') + '</span>' + ic(v.by, 'm-ic') + t('m-name', v.name) + t('m-sub', v.tag + ' · ' + v.credits) + '</span>';
+  const row = (v, k) => '<span id="mr' + k + '" class="m-row"><span id="mr' + k + '-h" class="m-hov">' + ic('sliders', 'm-tune') + '</span>' + ic(v.by, 'm-ic') + t('m-name', v.name) + t('m-sub', v.tag + (v.credits ? ' · ' + v.credits : '')) + '</span>';
   h += '<span id="menuA" class="menu">' + t('m-title', m.title) + '<span class="m-auto">' + t('m-auto-t', m.auto) + '<span id="toggleA" class="toggle"><i id="knobA" class="knob"></i></span></span><i class="m-div"></i>'
     + '<span id="mview" class="m-view"><span id="mlist" class="m-list">' + t('m-sec', m.section) + m.models.map(row).join('')
     + '<i class="m-div2"></i><span id="mmore" class="m-more"><span id="mmore-h" class="m-hov"></span>' + t('m-more-t', m.more) + ic('right', 'm-more-i') + '</span></span></span></span>';
@@ -197,6 +238,69 @@ function stage(c) {
   // The cursor and click ring move in window px, the space every target is measured in.
   h += '</span><span id="cursor" class="cursor"></span><span id="ring" class="ring"></span></span>';
   return h;
+}
+
+// Task scenes: a card over the camera for each beat that has one. The "before" layer shows the raw task, the "after"
+// layer the result with the model's name on its tag; .rv parts of the result appear one after another.
+const sceneIcon = { email: 'mail', slides: 'slides', doc: 'write', article: 'write', motion: 'play', bug: 'code', script: 'play', page: 'globe', brief: 'stack' };
+const rv = (cls, v) => t(cls + ' rv', v);
+const bars = (...widths) => widths.map(w => '<i class="sc-line" style="width:' + w + '%"></i>').join('');
+const notes = lines => '<span class="notes">' + lines.map(v => t('note-line', v)).join('') + '</span>';
+const stickies = [[0, 0, -4], [470, 30, 3], [30, 300, 2], [480, 340, -3], [240, 610, -1]];
+const sceneBody = {
+  email: s => {
+    const head = '<span class="em-head">' + t('em-from', s.from) + t('em-subj', s.subject) + '</span>' + t('em-in', s.incoming);
+    return [head + '<span class="em-reply">' + t('em-draft', s.before) + '</span>',
+      head + '<span class="em-reply">' + s.after.map(v => rv('em-line', v)).join('') + '<i class="em-send rv">' + ic('arrow') + '</i></span>'];
+  },
+  slides: s => [notes(s.before),
+    '<span class="slide rv">' + t('sl-title', s.title) + t('sl-stat', s.stat) + t('sl-note', s.note)
+      + '<span class="sl-bars">' + [38, 52, 61, 88].map(h => '<i class="sl-bar rv" style="height:' + h + '%"></i>').join('') + '</span></span>'
+      + '<span class="sl-thumbs">' + '<i class="sl-thumb rv"></i>'.repeat(3) + '</span>'],
+  doc: s => [s.before.map((v, k) => '<span class="sticky" style="left:' + stickies[k][0] + 'px;top:' + stickies[k][1] + 'px;transform:rotate(' + stickies[k][2] + 'deg)">' + t('sticky-t', v) + '</span>').join(''),
+    rv('sc-h1', s.title) + s.sections.map(v => '<span class="dc-sec rv">' + t('dc-h', v) + bars(94, 72) + '</span>').join('')],
+  article: s => [s.before.map((v, k) => '<span class="tx">' + t('tx-who', String(k + 1)) + t('tx-t', v) + '</span>').join(''),
+    rv('ar-title', s.title) + '<span class="rv">' + bars(36) + '</span><span class="rv">' + bars(96, 90, 94) + '</span>'
+      + '<span class="ar-quote rv">' + t('ar-q', s.quote) + '</span><span class="rv">' + bars(92, 70) + '</span>'],
+  motion: s => ['<span class="brief">' + t('brief-t', s.before) + '</span>',
+    '<span class="mo rv"><i class="mo-sun"></i><i class="mo-a"></i><i class="mo-b"></i><i class="mo-c"></i>' + t('mo-title', s.title) + '<span class="mo-track"><i class="mo-play"></i></span></span>'],
+  bug: s => ['<span class="term">' + s.before.map((v, k) => t('tm-line' + (k ? (v.startsWith('✗') ? ' fail' : '') : ' err'), v)).join('') + '</span>',
+    '<span class="term">' + s.after.map(v => rv('tm-line' + (v.startsWith('+') ? ' add' : v.startsWith('-') ? ' del' : ''), v)).join('') + rv('tm-line ok', s.result) + '</span>'],
+  script: s => [notes(s.before),
+    rv('sc-h1', s.title) + s.after.map((v, k) => '<span class="sh rv">' + t('sh-n', String(k + 1).padStart(2, '0')) + '<i class="sh-thumb"></i>' + t('sh-t', v) + '</span>').join('')],
+  page: s => ['<span class="wire"><i class="wf wf-nav"></i><i class="wf wf-hero"></i><i class="wf wf-btn"></i><i class="wf wf-img"></i>' + t('wf-file', s.before) + '</span>',
+    '<span class="site"><span class="st-nav rv">' + t('st-brand', s.brand) + '<i class="st-dots"></i></span>' + rv('st-title', s.title)
+      + '<span class="st-cta rv">' + t('st-cta-t', s.cta) + '</span><i class="st-img rv"></i></span>'],
+  brief: s => [s.before.map(v => '<span class="ac">' + ic('write') + t('ac-t', v) + '</span>').join(''),
+    rv('sc-h1', s.title) + s.after.map(v => '<span class="bf-pt rv"><i class="bf-check">' + ic('check') + '</i>' + t('bf-t', v) + '</span>').join('')]
+};
+function scenes(c) {
+  return c.beats.map((b, i) => {
+    if (!b.scene) return '';
+    const s = b.scene, model = c.menu.models.find(v => v.name === b.model), [before, after] = sceneBody[s.kind](s);
+    return '<span id="sc' + i + '" class="scene sc-' + s.kind + '"><span class="sc-bar">' + ic(sceneIcon[s.kind]) + t('sc-app', s.app) + '</span>'
+      + '<span class="sc-layer sc-before">' + t('sc-tag', c.sceneLabels.before) + '<span class="sc-body">' + before + '</span></span>'
+      + '<span class="sc-layer sc-after"><span class="sc-tag on">' + ic(model.by) + t('sc-tag-t', c.sceneLabels.after + ' · ' + model.name) + '</span>'
+      + '<span class="sc-body">' + after + '</span></span></span>';
+  }).join('');
+}
+
+// With sinister, the lines that say the model names (the hook and the answers) drop three semitones with the
+// speaker's own timbre kept, get a little low end and a short dark echo: the same voice, low and sly. The treated clip
+// is cached beside the original and the video is timed from it.
+const SINISTER = 'rubberband=pitch=0.84:formant=preserved:pitchq=quality,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3500:t=q:w=1.5:g=-2,lowpass=f=7000,'
+  + 'apad=pad_dur=0.3,aecho=0.85:0.45:70|150:0.22|0.12,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03';
+function darken(line, voice) {
+  if (line.audio) return line;
+  const { file, pending } = speech(root, line, voice);
+  if (pending) return line; // made on the next pass, once the clip exists
+  const out = 'assets/voice/' + path.basename(file, '.m4a') + '-sinister-' + createHash('sha1').update(SINISTER).digest('hex').slice(0, 6) + '.m4a';
+  if (!fs.existsSync(path.join(root, out))) {
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(root, file), '-af', SINISTER, '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', path.join(root, out + '.tmp.m4a')]);
+    if (r.error || r.status !== 0) throw new Error('ffmpeg could not darken the line "' + (line.speak || line.text) + '" (it needs librubberband). ' + (r.stderr || ''));
+    fs.renameSync(path.join(root, out + '.tmp.m4a'), path.join(root, out));
+  }
+  return { ...line, audio: out };
 }
 
 export function build(input = readConfig(), { write = true } = {}) {
@@ -215,44 +319,99 @@ export function build(input = readConfig(), { write = true } = {}) {
   const hit = at => { if (config.style === 'hype') { anim(at, '#bump', 'punch'); anim(at, '#view', 'shake'); anim(at, '#flash', 'flash'); } };
 
   // Hook: the whole window, then a push in on the composer while the cursor heads for the model button.
-  narration.wait(0.3);
-  const hook = config.hook.say.map(l => narration.say(l));
-  anim(0, '#cam', 'cam', { targets: ['#win'], zoom: 1 });
-  anim(0, '#cursor', 'cur', { target: '#composer', fx: 0.35, fy: 0.62 });
-  anim(Math.max(0.6, hook.at(-1).start - 0.2), '#cam', 'cam', { targets: ['#composer'], zoom: 1.5, d: 1 });
-  anim(hook.at(-1).end - 0.75, '#cursor', 'cur', { target: '#autobtn', fx: 0.45, d: 0.55 });
-  narration.wait(0.1); onBeat();
-  const opened = narration.t; hit(opened);
-  anim(opened, '#ring', 'ring', { target: '#autobtn', fx: 0.45 }); narration.sound('click', opened, 0.9);
-  anim(opened, '#autobtn-bg', 'show'); anim(opened + 0.05, '#menuA', 'open');
-  anim(opened + 0.1, '#cam', 'cam', { targets: menuRect, zoom: 2.2, d: 0.6 });
-  narration.wait(0.55);
-  cap(hook[0].start - 0.1, narration.t, '<span class="hook">' + marked(config.hook.text, 'hl') + '</span>', 'hookcap');
+  // With hook.open the menu is already open on the first frame, and the list rolls past every model while the hook is said.
+  // With breaths, a quick inhale fills the pause before each new sentence, the way one person talking fast catches
+  // their breath: before every question, or, when the questions are text only, before every answer.
+  let lastEnd = 0;
+  const say = (line, breathe, names = false) => {
+    if (breathe && config.breaths) {
+      const room = narration.t - lastEnd;
+      if (room < 0.36) narration.wait(0.36 - room);
+      narration.sound('breath', narration.t - 0.35, 0.7);
+    }
+    const said = narration.say(names && config.sinister ? darken(line, config.voice) : line); lastEnd = said.end; return said;
+  };
+  // Text that is not spoken holds the screen for a while instead: a question for its reading time, with a whoosh as it
+  // lands (speakAsks false); an answer for a moment, the click carrying it (speakAnswers false).
+  const silent = seconds => { const start = narration.t; narration.wait(seconds); return { start, end: start + seconds }; };
+  const quiet = text => {
+    const weight = [...text].reduce((n, ch) => n + (/[\u2e80-\u9fff\uff00-\uffef]/.test(ch) ? 2 : 1), 0);
+    narration.sound('whoosh', narration.t, 0.5);
+    return silent(Math.min(1.6, Math.max(1.0, 0.7 + 0.03 * weight)));
+  };
+
+  narration.wait(config.hook.open ? 0.1 : 0.3);
+  const hook = config.hook.say.map(l => say(l, true, true));
+  let opened;
+  if (config.hook.open) {
+    anim(0, '#cam', 'cam', { targets: menuRect, zoom: 2.2 });
+    anim(0, '#autobtn-bg', 'show', { d: 0 }); anim(0, '#menuA', 'show', { d: 0 });
+    anim(0, '#cursor', 'cur', { target: '#autobtn', fx: 0.45 });
+    anim(hook[0].start, '#mlist', 'scroll', { view: '#mview', target: '#mmore', d: Math.max(0.8, hook.at(-1).end - hook[0].start - 0.3) });
+    narration.wait(0.1); onBeat();
+    opened = narration.t; hit(opened);
+    narration.wait(0.2);
+  } else {
+    anim(0, '#cam', 'cam', { targets: ['#win'], zoom: 1 });
+    anim(0, '#cursor', 'cur', { target: '#composer', fx: 0.35, fy: 0.62 });
+    anim(Math.max(0.6, hook.at(-1).start - 0.2), '#cam', 'cam', { targets: ['#composer'], zoom: 1.5, d: 1 });
+    anim(hook.at(-1).end - 0.75, '#cursor', 'cur', { target: '#autobtn', fx: 0.45, d: 0.55 });
+    narration.wait(0.1); onBeat();
+    opened = narration.t; hit(opened);
+    anim(opened, '#ring', 'ring', { target: '#autobtn', fx: 0.45 }); narration.sound('click', opened, 0.9);
+    anim(opened, '#autobtn-bg', 'show'); anim(opened + 0.05, '#menuA', 'open');
+    anim(opened + 0.1, '#cam', 'cam', { targets: menuRect, zoom: 2.2, d: 0.6 });
+    narration.wait(0.55);
+  }
+  // Opening on the menu, the hook text is already up on the first frame (the thumbnail).
+  cap(config.hook.open ? 0 : hook[0].start - 0.1, narration.t, '<span class="hook">' + marked(config.hook.text, 'hl') + '</span>', 'hookcap');
 
   // Beats: ask, then the cursor lands on the answer as its name is said.
-  let lit = null;
+  let lit = null, shown = null;
   config.beats.forEach((b, i) => {
     const k = b.model !== undefined ? m.models.findIndex(v => v.name === b.model) : -1;
     const model = k >= 0 ? m.models[k] : null;
-    const answer = answerOf(b, m), ask = narration.say(askLine(b));
+    const answer = answerOf(b, m), ask = config.speakAsks ? say(askLine(b), true) : quiet(b.ask);
+    // A scene holds its "before" a moment past the question; its result comes up while the answer is said and holds a moment past it.
+    // (On a beat grid the wait for the next beat is that moment already.)
+    if (b.scene && !beat) narration.wait(0.2);
     onBeat();
-    const said = narration.say(answerLine(b, m));
+    const said = config.speakAnswers ? say(answerLine(b, m), !config.speakAsks, true) : silent(0.9);
     hit(said.start);
-    narration.wait(0.06);
-    const id = 'c' + i, travel = Math.min(0.6, Math.max(0.25, said.start - ask.start - 0.15));
+    narration.wait(b.scene ? 0.4 : 0.06);
+    if (shown !== null) { anim(ask.start - 0.05, '#sc' + shown, 'cardout'); shown = null; }
+    // With a scene up, the cursor waits under the card and moves once the card slides away.
+    const hide = b.scene ? Math.max(ask.start + 0.6, said.start - 0.42) : null, from = b.scene ? hide + 0.02 : ask.start + 0.05;
+    const travel = Math.min(b.scene ? 0.4 : 0.6, Math.max(0.25, said.start - from - 0.1));
     cap(ask.start, said.start, '<span class="ask">' + esc(b.ask) + '</span>', 'askcap');
+    if (b.scene) {
+      const s = '#sc' + i;
+      anim(ask.start, s, 'cardin'); anim(hide, s, 'cardout');
+      anim(said.start + 0.36, s, 'swap'); anim(said.start + 0.36, s, 'cardin'); anim(said.start + 0.5, s + ' .rv', 'stagger');
+      if (b.scene.kind === 'motion') {
+        const at = said.start + 0.55, d = Math.max(1.2, narration.t - at + 0.6);
+        anim(at, s + ' .mo-sun', 'tween', { from: { y: 260 }, to: { y: 0 }, d, ease: 'power2.out' });
+        anim(at, s + ' .mo-a', 'tween', { from: { x: -260, rotation: -90 }, to: { x: 0, rotation: 0 }, d: d * 0.7, ease: 'back.out(1.6)' });
+        anim(at, s + ' .mo-b', 'tween', { from: { x: 260, scale: 0.4 }, to: { x: 0, scale: 1 }, d: d * 0.7, ease: 'back.out(1.6)' });
+        anim(at + 0.2, s + ' .mo-c', 'tween', { from: { scale: 0, rotation: 0 }, to: { scale: 1, rotation: 180 }, d: d * 0.6 });
+        anim(at, s + ' .mo-play', 'tween', { from: { x: 0 }, to: { x: 734 }, d, ease: 'none' });
+      }
+      shown = i;
+    }
     let tile, sub;
     if (model) {
       const target = '#mr' + k;
       anim(ask.start, '#mlist', 'scroll', { view: '#mview', target, d: 0.35 });
-      anim(ask.start + 0.05, '#cursor', 'cur', { target, fx: 0.88, fy: 0.78, scroll: { list: '#mlist', view: '#mview' }, d: travel });
+      anim(from, '#cursor', 'cur', { target, fx: 0.88, fy: 0.78, scroll: { list: '#mlist', view: '#mview' }, d: travel });
       if (lit) anim(said.start, lit, 'off');
       anim(said.start, target + '-h', 'on'); lit = target + '-h';
       anim(said.start, '#ring', 'ring', { target, fx: 0.88, fy: 0.78, scroll: { list: '#mlist', view: '#mview' } });
-      tile = '<span class="tile by-' + model.by + '"><i class="ic i-' + model.by + '"></i></span>'; sub = b.sub || model.tag + ' · ' + model.credits;
+      tile = '<span class="tile by-' + model.by + '"><i class="ic i-' + model.by + '"></i></span>';
+      // The scene explains the answer, so a scene beat has no chip unless it sets one.
+      sub = b.sub !== undefined ? b.sub : b.scene ? '' : model.tag + (model.credits ? ' · ' + model.credits : '');
     } else if (b.more) {
       anim(ask.start, '#mlist', 'scroll', { view: '#mview', target: '#mmore', d: 0.35 });
-      anim(ask.start + 0.05, '#cursor', 'cur', { target: '#mmore', fx: 0.4, scroll: { list: '#mlist', view: '#mview' }, d: travel });
+      anim(from, '#cursor', 'cur', { target: '#mmore', fx: 0.4, scroll: { list: '#mlist', view: '#mview' }, d: travel });
       if (lit) anim(said.start, lit, 'off');
       anim(said.start, '#mmore-h', 'on'); lit = '#mmore-h';
       anim(said.start, '#ring', 'ring', { target: '#mmore', fx: 0.4, scroll: { list: '#mlist', view: '#mview' } });
@@ -270,16 +429,20 @@ export function build(input = readConfig(), { write = true } = {}) {
       tile = '<span class="tile auto"><i class="ic i-sparkle"></i></span>'; sub = b.sub || m.autoNote.split(/[,，、]/)[0];
     }
     narration.sound('click', said.start, 0.9);
-    cap(said.start, null, tile + '<span class="ans">' + esc(answer) + '</span><span class="chip">' + esc(sub) + '</span>', 'anscap');
+    cap(said.start, null, tile + '<span class="ans">' + esc(answer) + '</span>' + (sub ? '<span class="chip">' + esc(sub) + '</span>' : ''), 'anscap');
   });
 
   // Outro: pull back to the whole window, then the window gives way to the YouMind logo.
   narration.wait(0.1);
   // The last outro line (and the logo with it) lands on a beat.
-  const outro = config.outro.say.map((l, k, all) => { if (k && k === all.length - 1) onBeat(); return narration.say(l); });
+  // A silent outro (no outro.say) holds its text a moment, then the logo lands on a beat.
+  let silentLogo = null;
+  const outro = config.outro.say.length ? config.outro.say.map((l, k, all) => { if (k && k === all.length - 1) onBeat(); return say(l, true); })
+    : (() => { const start = narration.t; narration.wait(1.2); onBeat(); silentLogo = narration.t; narration.wait(0.9); return [{ start, end: narration.t }]; })();
+  if (shown !== null) anim(outro[0].start - 0.1, '#sc' + shown, 'cardout');
   anim(outro[0].start - 0.1, '#cam', 'cam', { targets: ['#win'], zoom: 1, d: 0.9 });
   narration.sound('whoosh', outro[0].start - 0.1, 0.5);
-  const logoAt = outro.length > 1 ? outro.at(-1).start : outro[0].end - 0.2;
+  const logoAt = silentLogo ?? (outro.length > 1 ? outro.at(-1).start : outro[0].end - 0.2);
   anim(logoAt - 0.3, '#view', 'dim'); anim(logoAt, '#endlogo', 'logo'); if (config.style === 'hype') anim(logoAt, '#flash', 'flash');
   const duration = Number((outro.at(-1).end + 0.9).toFixed(3));
   cap(outro[0].start - 0.1, duration, '<span class="hook">' + marked(config.outro.text, 'hl') + '</span>' + (config.outro.cta ? '<span class="chip cta">' + esc(config.outro.cta) + '</span>' : ''), 'outcap');
@@ -288,7 +451,8 @@ export function build(input = readConfig(), { write = true } = {}) {
   if (narration.pending.length) { synthesize(root, config.voice, narration.pending); return build(input, { write }); }
   let music = config.music;
   if (generated) {
-    const params = { bpm: generated.bpm, key: generated.key || 'C#', seed: generated.seed ?? 1, drop: Number(opened.toFixed(3)), stop: Number(logoAt.toFixed(3)), length: duration };
+    const params = { bpm: generated.bpm, key: generated.key || 'C#', seed: generated.seed ?? 1, drop: Number(opened.toFixed(3)), stop: Number(logoAt.toFixed(3)), length: duration,
+      accents: caps.filter(c => c.cls === 'anscap').map(c => Number(c.start.toFixed(3))) };
     const relative = 'assets/voice/phonk-' + createHash('sha1').update(JSON.stringify(params)).digest('hex').slice(0, 16) + '.wav';
     if (!fs.existsSync(path.join(root, relative))) writeWav(path.join(root, relative), phonk(params));
     music = { file: relative, volume: config.music.volume };
@@ -298,15 +462,15 @@ export function build(input = readConfig(), { write = true } = {}) {
   caps.forEach((c, i) => {
     const s = '#cap' + i;
     const enter = config.style === 'hype' ? 'slam' : 'rise';
-    if (c.cls === 'anscap') { anim(c.start, s + ' .tile', 'pop'); anim(c.start, s + ' .ans', enter); anim(c.start + 0.12, s + ' .chip', 'fade'); }
+    if (c.cls === 'anscap') { anim(c.start, s + ' .tile', 'pop'); anim(c.start, s + ' .ans', enter); if (c.html.includes('class="chip')) anim(c.start + 0.12, s + ' .chip', 'fade'); }
     else if (c.cls === 'askcap') anim(c.start, s + ' .ask', enter);
-    else { anim(c.start, s + ' .hook', 'rise'); if (c.cls === 'outcap' && config.outro.cta) anim(c.start + 0.6, s + ' .chip', 'fade'); }
+    else { if (!(c.cls === 'hookcap' && config.hook.open)) anim(c.start, s + ' .hook', 'rise'); if (c.cls === 'outcap' && config.outro.cta) anim(c.start + 0.6, s + ' .chip', 'fade'); }
   });
   anims.sort((a, b) => a.t - b.t);
   const plan = { duration, anims };
   const c = config.colors;
   const tokens = {
-    LANG: config.lang, DURATION: fixed(duration), PLAN: JSON.stringify(plan), ICONS: iconCss(), STAGE: stage(config),
+    LANG: config.lang, DURATION: fixed(duration), PLAN: JSON.stringify(plan), ICONS: iconCss(), STAGE: stage(config), SCENES: scenes(config),
     ACCENT: c.accent, ANSWER: c.answer, BG: c.bg, FRAME: c.frame,
     CAPTIONS: captions.join('\n'),
     AUDIO: mix ? '<audio id="soundtrack" class="clip" src="' + esc(mix) + '" data-start="0" data-duration="' + fixed(duration) + '" data-track-index="5" data-volume="1" preload="auto"></audio>' : ''
@@ -314,7 +478,8 @@ export function build(input = readConfig(), { write = true } = {}) {
   const html = fs.readFileSync(path.join(root, 'scripts/every-job.html'), 'utf8').replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, name) => {
     if (!(name in tokens)) throw new Error('Unknown template field ' + name); return String(tokens[name]);
   });
-  const metadata = { duration, width: 1080, height: 1920, lang: config.lang, beats: config.beats.length, lines: narration.spoken.length, captions: caps.length, soundtrack: mix };
+  const metadata = { duration, width: 1080, height: 1920, lang: config.lang, beats: config.beats.length, lines: narration.spoken.length, captions: caps.length, soundtrack: mix,
+    speech: narration.spoken.map(l => Number(l.start.toFixed(3))), sounds: narration.effects.map(e => ({ name: e.name, at: Number(e.at.toFixed(3)) })) };
   if (!write) return { config, metadata, html, plan };
   fs.mkdirSync(path.join(root, 'assets/vendor'), { recursive: true });
   fs.copyFileSync(require.resolve('gsap/dist/gsap.min.js'), path.join(root, 'assets/vendor/gsap.min.js'));

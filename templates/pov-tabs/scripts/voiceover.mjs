@@ -129,7 +129,9 @@ const effects = {
   ding: "aevalsrc='0.32*(sin(2*PI*1320*t)+0.5*sin(2*PI*1980*t))*exp(-t*6)':s=48000:d=0.6",
   tick: "aevalsrc='0.22*sin(2*PI*1900*t)*exp(-t*90)':s=48000:d=0.05",
   // A crisp mouse click: a bright transient plus a very short noise snap.
-  click: "aevalsrc='0.5*sin(2*PI*3800*t)*exp(-t*380)+0.32*(2*random(0)-1)*exp(-t*900)':s=48000:d=0.04"
+  click: "aevalsrc='0.5*sin(2*PI*3800*t)*exp(-t*380)+0.32*(2*random(0)-1)*exp(-t*900)':s=48000:d=0.04",
+  // A quick mouth inhale between lines: pink noise through the formants of a whispered "ah", swelling then cut short.
+  breath: 'anoisesrc=d=0.34:c=pink:a=0.6:r=48000,highpass=f=380,lowpass=f=4200,equalizer=f=820:t=q:w=2:g=7,equalizer=f=1250:t=q:w=2.5:g=6,equalizer=f=2600:t=q:w=3:g=4,afade=t=in:curve=qsin:d=0.22,afade=t=out:curve=exp:st=0.24:d=0.1'
 };
 function effect(root, name) {
   const relative = 'assets/voice/sfx-' + name + '-' + hash(effects[name]).slice(0, 8) + '.wav', target = path.join(root, relative);
