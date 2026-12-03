@@ -8,7 +8,12 @@ its own voice.
 | --- | --- |
 | [ja-tech-streamer-luka](ja-tech-streamer-luka/character.json) | 星野 ルカ, 24, a costumed tech streamer in Tokyo who rants at her webcam about AI tools. Japanese. Used by `templates/stream-clip`. Her sheet adds a flat anime `mascot` in three poses. |
 
-Every character is fictional. Never prompt with a real person's name or photo.
+**Before making or using a character, follow [AGENT.md](AGENT.md).** It is the hard rulebook: the three ways a user can
+give a character, the six gates that lock her (role, style, tone, sheet, voice and test take, sign-off) and the rules
+for voice lines, takes, audio and timing. `pnpm character check <name>` says whether a character is locked.
+
+Characters are fictional unless a portrait is given with consent (AGENT.md, mode `portrait`). Never prompt with a real
+person's name, or with a photo of someone who has not agreed.
 
 ## What a character folder holds
 
@@ -37,13 +42,16 @@ Every character is fictional. Never prompt with a real person's name or photo.
 ## Commands
 
 ```sh
-N=ja-insurance-adviser-misaki C=templates/switch-ad/examples/ja-insurance-adviser.json
+N=ja-tech-streamer-luka C=idea/08-ai-tabs-rant/config.ja.json M="Seedance 2.0, medium quality"
 
+pnpm character check $N                                  # what is still missing before she may be used in a video
+pnpm character attach $N source portrait.jpg             # mode `portrait`: upload the given picture so the sheet can attach it
 pnpm character sheet $N                                  # print the sheet prompts in order
 pnpm character sheet $N --only turnaround --call         # send one through the YouMind CLI
-pnpm character lines $N --template switch-ad --config $C --write   # TTS jobs for every shot, in her voice
-pnpm character shots $N --template switch-ad --config $C           # one Seedance prompt per empty person slot
-pnpm character shots $N --template switch-ad --config $C --only 01-hook --call
+pnpm character shots $N --template stream-clip --config $C                       # one Seedance prompt per empty camera take
+pnpm character shots $N --template stream-clip --config $C --only a-tabs --model "$M" --test --call   # the one take before sign-off
+pnpm character shots $N --template stream-clip --config $C --only b-which --model "$M" --call          # refused until she is locked
+pnpm character lines $N --template stream-clip --config $C --write               # TTS jobs in her cloned voice, for templates without a talking clip
 ```
 
 `--call` needs a valid `YOUMIND_API_KEY`. Replies are saved under `intermediate/characters/<name>/` (gitignored).

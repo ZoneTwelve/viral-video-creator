@@ -11,6 +11,10 @@ The repo has nine templates. Pick one from the user's material, or ask once if i
 - **prompt-anthem:** a calm landscape (1920×1080) brand film for an AI tool: "You. Just you.", self-typing prompts, results blooming out of a dot field, screen recordings in floating windows. See "Prompt Anthem" near the end.
 - **edit-swarm:** a 4:5 (1080×1350, 60 fps) editing-desk short: eighteen named cursors drag clips in, type the caption, ride a 9:16 reframe box and poke every panel while the footage hard-cuts and the camera punches in, then a dive into the output phone and a YouMind end card. See "Edit Swarm" near the end.
 
+**Any video with a generated person** (a character from `characters/`, e.g. `stream-clip`) follows
+[characters/AGENT.md](characters/AGENT.md) first: the character is locked (role, style, tone, sheet, voice, test take,
+sign-off) before anything else is made. Those rules are not optional.
+
 The editorial-explainer template turns two videos and a few lines of text into a finished 1080×1920 short:
 **top** = product / share-content video, **middle** = headline and subtitles, **bottom** = a talking person,
 cut out with SAM2 so their head pops out of a rounded scene card. Rendering is HyperFrames (headless Chrome).

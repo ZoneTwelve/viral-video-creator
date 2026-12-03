@@ -1,20 +1,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { repositoryRoot } from './runtime-paths.mjs';
 
 const help = [
-  'Usage: pnpm character sheet <name> [--only <id>] [--call]',
+  'Usage: pnpm character check <name>',
+  '       pnpm character attach <name> <key> <image>',
+  '       pnpm character sheet <name> [--only <id>] [--call]',
   '       pnpm character lines <name> --template <template> [--config <file>] [--write]',
   '       pnpm character finish <name> --template <template> [--config <file>]',
   '       pnpm character shots <name> --template <template> [--config <file>] [--only <shot>] [--model <model and quality>] [--call]',
+  'check  lists what is still missing before the character may be used in a video (see characters/AGENT.md).',
+  'attach uploads a reference image to YouMind under <key> (e.g. source), so sheet prompts can attach it.',
   'sheet  the character sheet and portrait prompts, in the order they have to be made.',
   'lines  a `pnpm tts --jobs` file that speaks every shot in the character\'s cloned voice.',
   'finish runs the character\'s voice.finish filter over those lines (the untouched takes move to voice-raw/).',
   'shots  one video prompt per empty person slot of a template.',
   'Without --call / --write the prompts are only printed. --call sends them through the YouMind CLI (YOUMIND_API_KEY),',
+  'shots --call refuses a character that fails check; --test allows one take before the character is approved.',
   'waits for the result and saves it: sheet images under characters/<name>/sheet/, clips into the template\'s person slots.',
   'Replies and YouMind file IDs are kept under intermediate/characters/<name>/.'
 ].join('\n');
@@ -27,6 +33,23 @@ export function readCharacter(name) {
   for (const key of ['identity', 'looks', 'camera', 'performance', 'never', 'voice', 'sheet']) if (!c[key]) throw new Error(`characters/${name}/character.json is missing ${key}.`);
   if (!c.looks[c.defaultLook]) throw new Error('defaultLook must name one of looks.');
   return c;
+}
+
+export const sourceModes = ['description', 'reference', 'portrait'];
+// Everything characters/AGENT.md requires before a character may appear in a video. `approval: false` leaves out
+// the sign-off itself, for the one test take that is part of it.
+export function problems(c, { approval = true } = {}) {
+  const folder = path.join(repositoryRoot, 'characters', c.name), missing = [], text = value => typeof value === 'string' && value.trim();
+  if (!sourceModes.includes(c.source?.mode)) missing.push('source.mode must be description, reference or portrait');
+  if (c.source?.mode === 'portrait' && !text(c.source.consent)) missing.push('source.consent: who is in the portrait and how they agreed to it');
+  if (c.source?.mode === 'reference' && !text(c.source.differs)) missing.push('source.differs: how the character differs from the reference');
+  for (const [key, value] of [['persona', c.persona], ['identity.marks', c.identity.marks], ['camera', c.camera], ['performance', c.performance], ['voice.persona', c.voice.persona], ['voice.instruct', c.voice.instruct], ['voice.reference.text', c.voice.reference?.text]]) if (!text(value)) missing.push(key + ' is empty');
+  if (!c.never.length) missing.push('never is empty');
+  for (const item of c.sheet) if (!fs.existsSync(path.join(folder, item.file))) missing.push(`sheet "${item.id}" has not been made (${item.file})`);
+  for (const id of ['turnaround', 'expressions', 'portrait']) if (!c.sheet.some(item => item.id === id)) missing.push(`sheet needs a "${id}" item`);
+  if (!c.voice.reference?.file || !fs.existsSync(path.join(folder, c.voice.reference.file))) missing.push('voice reference clip has not been made');
+  if (approval && !(text(c.approved?.date) && text(c.approved?.by))) missing.push('approved: the user has not signed the character off (date, by)');
+  return missing;
 }
 
 // The lock is pasted, unchanged, into every image and video prompt: that is what keeps her the same person.
@@ -113,13 +136,33 @@ async function send(c, id, message, uses, target, key) {
 
 async function main(argv) {
   const { values, positionals } = parseArgs({ args: argv.filter(arg => arg !== '--'), allowPositionals: true, options: {
-    help: { type: 'boolean' }, only: { type: 'string' }, call: { type: 'boolean' }, write: { type: 'boolean' }, template: { type: 'string' }, config: { type: 'string' }, model: { type: 'string' }
+    help: { type: 'boolean' }, test: { type: 'boolean' }, only: { type: 'string' }, call: { type: 'boolean' }, write: { type: 'boolean' }, template: { type: 'string' }, config: { type: 'string' }, model: { type: 'string' }
   } });
   const [command, name] = positionals;
   if (values.help || !command) { console.log(help); return; }
   const c = readCharacter(name), show = (id, text) => console.log(`\n===== ${id} =====\n${text}`);
 
-  if (command === 'sheet') {
+  if (command === 'check') {
+    const missing = problems(c);
+    console.log(missing.length ? `${c.name} is not ready:\n` + missing.map(m => '- ' + m).join('\n') : `${c.name} is locked: approved ${c.approved.date} by ${c.approved.by}.`);
+    if (missing.length) process.exitCode = 1;
+  } else if (command === 'attach') {
+    // Three steps: ask for an upload address by hash, PUT the bytes, then register the file on the board.
+    const [, , key, file] = positionals, types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+    const mimeType = types[path.extname(file || '').toLowerCase()];
+    if (!/^[a-z][a-z0-9-]*$/.test(key || '') || !mimeType || !fs.existsSync(file)) throw new Error('Usage: pnpm character attach <name> <key> <image.png|jpg|webp>');
+    const work = path.join(repositoryRoot, 'intermediate/characters', c.name), idsFile = path.join(work, 'youmind.json');
+    fs.mkdirSync(work, { recursive: true });
+    const ids = { files: {}, ...(fs.existsSync(idsFile) ? JSON.parse(fs.readFileSync(idsFile, 'utf8')) : {}) };
+    const bytes = fs.readFileSync(file), hash = createHash('sha256').update(bytes).digest('hex');
+    const slot = youmind('genSignedPutUrlIfNotExist', { hash, mimeType });
+    if (!slot.alreadyExists) { const put = await fetch(slot.uploadUrl, { method: 'PUT', headers: { 'Content-Type': mimeType }, body: bytes }); if (!put.ok) throw new Error(`Upload failed: ${put.status}`); }
+    const created = youmind('replace', { ...(ids.boardId ? { boardId: ids.boardId } : {}), title: `${c.name}-${key}${path.extname(file).toLowerCase()}`, hash, mimeType, cdnUrl: slot.cdnUrl });
+    const fileId = created.id || created.file?.id;
+    if (!fileId) throw new Error('YouMind did not return a file ID: ' + JSON.stringify(created).slice(0, 200));
+    ids.files[key] = fileId; fs.writeFileSync(idsFile, JSON.stringify(ids, null, 2) + '\n');
+    console.log(`${key}: uploaded as YouMind file ${fileId}.`);
+  } else if (command === 'sheet') {
     for (const item of c.sheet.filter(item => !values.only || item.id === values.only)) {
       const message = sheetPrompt(c, item);
       if (values.call) await send(c, item.id, message, item.uses, path.join(repositoryRoot, 'characters', c.name, item.file), item.id); else show(`${item.id} → characters/${c.name}/${item.file}`, message);
@@ -148,6 +191,11 @@ async function main(argv) {
     console.log(`Finished ${list.length} lines for ${c.name}.`);
   } else if (command === 'shots') {
     const { list } = await templateSlots(values.template, values.config);
+    if (values.call) {
+      const missing = problems(c, { approval: !values.test });
+      if (missing.length) throw new Error(`${c.name} is not ready for video (characters/AGENT.md):\n` + missing.map(m => '- ' + m).join('\n'));
+      if (values.test && !values.only) throw new Error('--test generates one take: add --only <take>.');
+    }
     for (const slot of list.filter(slot => !slot.filled && (!values.only || slot.id === values.only))) {
       const message = shotPrompt(c, slot, values.model);
       if (values.call) await send(c, 'shot-' + slot.id, message, c.sheet.map(item => item.id), path.join(repositoryRoot, 'templates', values.template, slot.file)); else show(`${slot.id} → templates/${values.template}/${slot.file}`, message);

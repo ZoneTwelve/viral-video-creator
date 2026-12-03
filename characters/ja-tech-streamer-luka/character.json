@@ -2,7 +2,17 @@
   "name": "ja-tech-streamer-luka",
   "displayName": "星野 ルカ (Luka Hoshino)",
   "synthetic": "A fictional person made for YouMind videos. Not based on any real individual; do not prompt with a real person's name or photo.",
-  "persona": "東京のワンルームから配信しているテック系ストリーマー、24歳。コスプレ風の衣装でウェブカメラに向かって、AIツールの話を早口でまくしたてる。タメ口で毒舌、でも最後はちゃんと役に立つことを言う。政治や人の悪口は言わない。怒る相手はいつも「面倒な作業」。",
+  "source": {
+    "mode": "reference",
+    "note": "Designed after a Japanese fan-cut stream clip: only the genre was taken (a costumed streamer at a webcam, gaming chair, coloured backdrop).",
+    "differs": "Her own face, teal bob with a white streak, star sticker, orange cat-ear headphones, sailor blouse and purple backdrop. None of the reference streamer's marks (pink long hair, horns, nose strip), enforced in `never`."
+  },
+  "approved": {
+    "date": "2026-12-02",
+    "by": "wilson",
+    "note": "Turnaround approved (\"I like it\"), voice approved (「可以」), performance toned down to low-key after the first take (「不太喜歡這種太用力的人臉」); v5 made with the result."
+  },
+  "persona": "東京のワンルームから配信しているテック系ストリーマー、24歳。コスプレ風の衣装でウェブカメラに向かって、AIツールの話を力を抜いて淡々と話す。タメ口で少し毒舌、声は荒げない。最後はちゃんと役に立つことを言う。政治や人の悪口は言わない。ぼやく相手はいつも「面倒な作業」。",
   "market": "JP",
   "language": "ja",
   "identity": {
@@ -41,22 +51,21 @@
     "no camera movement and no cuts inside one clip"
   ],
   "voice": {
-    "persona": "東京のテック系ストリーマー、20代半ばの女性。配信で視聴者に向かって早口でツッコむ。タメ口で、語尾は「〜なのよ」「〜だよ」。怒っているようで楽しんでいる。アナウンサーのようには話さない。",
+    "persona": "東京のテック系ストリーマー、20代半ばの女性。深夜のゆるい配信で、常連に話しかけるように淡々とぼやく。タメ口で、語尾は「〜なのよ」「〜だよ」。声は張らず、少し笑いを含んでいる。アナウンサーのようには話さない。",
     "language": "japanese",
     "instruct": "A Japanese woman in her mid twenties talking on a relaxed late-night live stream. Bright, slightly husky voice, dry and lightly amused, casual Tokyo Japanese at a natural conversational pace. Complains without raising her voice, small pauses and a quick audible breath between sentences. Not an announcer, not a narrator, not reading a script, not shouting.",
-    "seed": 7,
+    "seed": 31,
     "reference": {
       "file": "voice/reference.wav",
       "text": "いや、だからさ、毎回ツールを開き直すのが面倒なのよ。で、気づいたらタブが二十個。ほんと、誰か止めてほしい。",
-      "seconds": 9.4,
-      "pace": "about 5.3 characters/s",
-      "candidate": "2 of 3 from one --seed 7 batch"
+      "seconds": 10.4,
+      "pace": "about 4.8 characters/s",
+      "candidate": "1 of 3 from one --seed 31 batch, designed from the low-key voice.instruct"
     },
     "tts": {
       "language": "japanese",
       "seed": 1
-    },
-    "finish": "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,atempo=1.2,highpass=f=100,loudnorm=I=-16:TP=-1.5:LRA=11"
+    }
   },
   "sheet": [
     {
