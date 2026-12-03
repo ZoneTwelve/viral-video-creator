@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Line lesson</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: 'Lesson Sans'; src: url('assets/fonts/Poppins-SemiBold.ttf'); font-weight: 600; }
+    @font-face { font-family: 'Lesson Sans'; src: url('assets/fonts/Poppins-Black.ttf'); font-weight: 900; }
+    @font-face { font-family: 'Lesson Mono'; src: url('assets/fonts/JetBrainsMono.ttf'); font-weight: 100 800; }
+    @font-face { font-family: 'Lesson Serif'; src: url('assets/fonts/InstrumentSerif-Regular.ttf'); font-weight: 400; }
+    :root { --night: {{NIGHT}}; --line: {{LINE}}; --halo: rgba(255, 255, 255, .5); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+    #line-lesson { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); color: var(--line);
+      font-family: 'Lesson Sans', sans-serif; }
+    /* Layers: 1 scenes · 20 captions */
+    .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .box { position: absolute; }
+    .glow { filter: drop-shadow(0 0 14px var(--halo)); }
+    .frame { border: 5px solid var(--line); border-radius: 26px; box-shadow: 0 0 22px var(--halo), inset 0 0 18px rgba(255, 255, 255, .16); }
+    .drawing { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: center / 100% 100% no-repeat; }
+    .drawing.glyph { background-size: auto 52%; }
+    .axis { position: absolute; display: block; height: 3px; background: rgba(255, 255, 255, .3); }
+    .bars { position: absolute; display: flex; align-items: flex-end; gap: 18px; }
+    .bar { display: block; flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(to top, rgba(255, 255, 255, .3), var(--line)); transform-origin: 50% 100%; }
+    .big { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 150px; font-weight: 900; letter-spacing: .04em; }
+    .sub, .note, .step-note, .contact, .cap { font-family: 'Lesson Mono', monospace; }
+
+    /* Headings: wide, spaced capitals */
+    .title { left: 60px; width: 960px; text-align: center; }
+    .title-line { display: block; white-space: nowrap; font-size: 74px; font-weight: 900; line-height: 1.22; letter-spacing: .12em; text-transform: uppercase; }
+    .thin { color: transparent; -webkit-text-stroke: 2px var(--line); }
+    .sub { left: 90px; top: 1030px; width: 900px; text-align: center; font-size: 42px; line-height: 1.35; opacity: .9; }
+
+    /* Question */
+    .q-glyph { left: 420px; top: 700px; width: 240px; height: 240px; background: center / contain no-repeat; }
+
+    /* Choice */
+    .option { left: 230px; width: 620px; }
+    .label { display: block; height: 70px; text-align: center; white-space: nowrap; font-size: 52px; font-weight: 900; line-height: 60px; letter-spacing: .12em; text-transform: uppercase; }
+    .option .frame { position: relative; display: block; width: 620px; height: 380px; overflow: hidden; }
+    .note { display: block; margin-top: 18px; text-align: center; white-space: nowrap; font-size: 36px; opacity: .85; }
+    .rule { left: 180px; top: 768px; width: 720px; height: 3px; background: rgba(255, 255, 255, .45); }
+    .tick { left: 890px; width: 150px; height: 150px; background: center / contain no-repeat; }
+
+    /* Term */
+    .term-frame { left: 160px; top: 560px; width: 760px; height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .term-word { display: block; white-space: nowrap; font-size: 76px; font-weight: 900; line-height: 1.25; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* Lanes */
+    .lane { left: 120px; width: 840px; }
+    .lane-label { display: block; text-align: center; white-space: nowrap; font-family: 'Lesson Serif', serif; font-size: 76px; line-height: 1.1; }
+    .lane-track { position: relative; display: block; height: 200px; margin-top: 36px; }
+    .lane-base { position: absolute; left: 0; top: 180px; width: 840px; height: 2px; background: rgba(255, 255, 255, .5); }
+    .ball { position: absolute; left: -13px; top: 167px; width: 26px; height: 26px; border-radius: 50%; background: var(--line); box-shadow: 0 0 16px var(--halo); }
+    .flag { position: absolute; left: 836px; top: 112px; width: 70px; height: 70px; background: center / contain no-repeat; }
+
+    /* Steps */
+    .step-icon { left: 120px; width: 120px; height: 120px; border: 5px solid var(--line); border-radius: 50%; background: center / 54% auto no-repeat; }
+    .link { position: absolute; left: 178px; width: 0; border-left: 4px dashed rgba(255, 255, 255, .5); transform-origin: 50% 0; }
+    .step-text { left: 290px; width: 730px; }
+    .step-label { display: block; white-space: nowrap; font-size: 64px; font-weight: 600; line-height: 1.15; }
+    .step-note { display: block; margin-top: 8px; white-space: nowrap; font-size: 36px; opacity: .8; }
+
+    /* Show */
+    .show-frame { left: 160px; top: 500px; width: 760px; height: 520px; }
+    .show-note { top: 1070px; }
+
+    /* End card */
+    .logo { left: 400px; top: 400px; width: 280px; height: 280px; background: center / contain no-repeat; }
+    .brand { left: 60px; width: 960px; text-align: center; white-space: nowrap; font-size: 130px; font-weight: 900; line-height: 1.1; letter-spacing: .02em; }
+    .contacts { left: 90px; width: 900px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .contact { display: block; padding: 14px 32px; border: 3px solid rgba(255, 255, 255, .6); border-radius: 50px; white-space: nowrap; font-size: 42px; }
+
+    /* Captions */
+    .cap { position: absolute; left: 60px; top: 1380px; z-index: 20; width: 960px; height: 240px; display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 54px; font-weight: 600; line-height: 1.38; color: var(--line); }
+    .cap-text { display: block; max-width: 960px; text-wrap: balance; }
+    .cap .w { display: inline-block; }
+    .cap .nw { white-space: nowrap; }
+    .cap .hl { margin: 0 .05em; padding: 0 .28em; border-radius: .16em; background: var(--line); color: var(--night); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="line-lesson" data-composition-id="line-lesson" data-start="0" data-duration="{{DURATION}}" data-width="1080" data-height="1920">
+{{SCENES}}
+{{CAPTIONS}}
+    {{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    // Fit user-supplied text before constructing the synchronous GSAP timeline.
+    function fitWidth(element, maxWidth) {
+      var size = parseFloat(getComputedStyle(element).fontSize);
+      while (size > 16 && element.scrollWidth > maxWidth) { size -= 2; element.style.fontSize = size + 'px'; }
+    }
+    function fitHeight(element, min) {
+      var size = parseFloat(getComputedStyle(element).fontSize);
+      while (size > min && element.scrollHeight > element.clientHeight) { size -= 2; element.style.fontSize = size + 'px'; }
+    }
+    document.querySelectorAll('.title-line, .brand').forEach(function(el) { fitWidth(el, 960); });
+    document.querySelectorAll('.label, .note').forEach(function(el) { fitWidth(el, 620); });
+    document.querySelectorAll('.term-word').forEach(function(el) { fitWidth(el, 680); });
+    document.querySelectorAll('.lane-label').forEach(function(el) { fitWidth(el, 840); });
+    document.querySelectorAll('.step-label, .step-note').forEach(function(el) { fitWidth(el, 730); });
+    document.querySelectorAll('.contact').forEach(function(el) { fitWidth(el, 900); });
+    document.querySelectorAll('.cap').forEach(function(el) { fitHeight(el, 34); });
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    var kinds = {
+      rise: function(s, t) { tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, t); },
+      pop: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(2)' }, t); },
+      fade: function(s, t) { tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t); },
+      blur: function(s, t) { tl.fromTo(s, { opacity: 0, filter: 'blur(16px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power2.out' }, t); },
+      frame: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, t); },
+      wipe: function(s, t, a) { tl.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: a.d, ease: a.ease || 'power1.inOut' }, t); },
+      grow: function(s, t) { tl.fromTo(s, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'power3.out' }, t); },
+      stretch: function(s, t) { tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.out' }, t); },
+      unroll: function(s, t) { tl.fromTo(s, { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: 'power1.out' }, t); },
+      defocus: function(s, t) { tl.to(s, { opacity: 0.28, filter: 'blur(9px)', duration: 0.4, ease: 'power2.out' }, t); },
+      dim: function(s, t) { tl.to(s, { opacity: 0.35, duration: 0.5 }, t); },
+      fadeout: function(s, t) { tl.to(s, { opacity: 0, duration: 0.5 }, t); },
+      hide: function(s, t) { tl.set(s, { opacity: 0 }, t); },
+      // x runs at a steady pace while each hop rises and falls, which traces the same parabolas as the drawn path.
+      ball: function(s, t, a) {
+        tl.fromTo(s, { x: 0 }, { x: a.x, duration: a.d, ease: 'none' }, t);
+        var at = t;
+        a.hops.forEach(function(h) {
+          var d = a.d * h.w;
+          if (h.h) { tl.to(s, { y: -h.h, duration: d / 2, ease: 'power2.out' }, at); tl.to(s, { y: 0, duration: d / 2, ease: 'power2.in' }, at + d / 2); }
+          at += d;
+        });
+      }
+    };
+    plan.anims.forEach(function(a) { kinds[a.kind](a.sel, a.t, a); });
+    plan.reveals.forEach(function(w) { tl.fromTo('#' + w.id, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power2.out' }, w.t); });
+    tl.set('#line-lesson', { opacity: 1 }, plan.duration);
+    window.__timelines['line-lesson'] = tl;
+  </script>
+</body>
+</html>

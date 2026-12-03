@@ -87,6 +87,10 @@
     "preview:pov-tabs": "pnpm --filter @viral-video-creator/pov-tabs preview",
     "render:pov-tabs": "pnpm --filter @viral-video-creator/pov-tabs render",
     "check:pov-tabs": "pnpm --filter @viral-video-creator/pov-tabs check",
+    "build:line-lesson": "pnpm --filter @viral-video-creator/line-lesson build",
+    "preview:line-lesson": "pnpm --filter @viral-video-creator/line-lesson preview",
+    "render:line-lesson": "pnpm --filter @viral-video-creator/line-lesson render",
+    "check:line-lesson": "pnpm --filter @viral-video-creator/line-lesson check",
     "setup:sam2": "node scripts/setup.mjs --sam2-only",
     "test:setup": "node --test scripts/setup.test.mjs",
     "verify": "node scripts/verify-monorepo.mjs"

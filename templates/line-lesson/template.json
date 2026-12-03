@@ -1,0 +1,60 @@
+{
+  "voice": { "engine": "tts", "instruct": "A calm British man in his fifties narrating a documentary. Deep, warm and unhurried, measured pace with natural pauses, thoughtful and serious.", "language": "english", "gap": 0.16, "volume": 1 },
+  "music": { "file": "", "volume": 0.5, "bed": true },
+  "sfx": true,
+  "scenes": [
+    {
+      "kind": "question",
+      "glyph": "play",
+      "title": ["Which team is", "still growing", "{a year from now?}"],
+      "say": ["Let's play a game.", "Which team is {still growing} a year from now?"]
+    },
+    {
+      "kind": "choice",
+      "options": [
+        { "label": "Team 1", "note": "paid someone to run the launch", "visual": { "type": "curve", "values": [0.04, 0.1, 0.96, 0.55, 0.26, 0.15, 0.11, 0.09, 0.08] } },
+        { "label": "Team 2", "note": "learned how to run it", "visual": { "type": "curve", "values": [0.04, 0.08, 0.14, 0.22, 0.32, 0.44, 0.58, 0.74, 0.92] } }
+      ],
+      "answer": 1,
+      "say": ["Team one paid someone to {run the launch}.", "Team two {learned} how to run it.", "If you chose team two, {you are right}."]
+    },
+    {
+      "kind": "term",
+      "word": ["In-house", "growth"],
+      "sub": "the skill stays when the campaign ends",
+      "say": "It is the difference between {renting} growth, and {owning} it."
+    },
+    {
+      "kind": "lanes",
+      "background": "#8E1B2B",
+      "lanes": [
+        { "label": "A launch run for you", "hops": [1, 0.5, 0.24, 0.1, 0.04, 0, 0, 0], "end": "fade" },
+        { "label": "A method your team runs", "hops": [0.16, 0.2, 0.25, 0.3, 0.36, 0.43, 0.5, 0.58, 0.67], "end": "flag" }
+      ],
+      "say": ["A launch that someone else runs for you {peaks}, then fades when the contract ends.", "A method your own team runs starts small, and {compounds}."]
+    },
+    {
+      "kind": "steps",
+      "title": ["What you keep"],
+      "items": [
+        { "glyph": "compass", "label": "Consulting", "note": "we work through your launch with you" },
+        { "glyph": "chart", "label": "Data", "note": "channel lists and benchmarks" },
+        { "glyph": "book", "label": "Methodology", "note": "a playbook your team runs again" }
+      ],
+      "say": ["So we don't launch it for you.", "We sit with your team. That's {consulting}.", "We hand you the {data}.", "And we teach the {method}, so you can run it again without us."]
+    },
+    {
+      "kind": "show",
+      "title": ["Growth that", "{feeds itself}"],
+      "visual": { "type": "bars", "values": [0.16, 0.24, 0.35, 0.5, 0.7, 0.96] },
+      "say": "That is growth your company can {feed itself}."
+    },
+    {
+      "kind": "end",
+      "brand": "Gingiris",
+      "tagline": "Learn the method. Keep the growth.",
+      "contact": ["https://gingiris.com"],
+      "say": { "text": "{Gingiris}. Learn the method, keep the growth.", "speak": "Ginger Iris. Learn the method, keep the growth." }
+    }
+  ]
+}
