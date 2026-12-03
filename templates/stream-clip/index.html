@@ -22,6 +22,7 @@
     .box-cam-clip { left: 0; top: 1290px; width: 1080px; height: 630px; }
     .box-page { left: 0; top: 0; width: 1080px; height: 1700px; }
     .box-cam-page { left: 740px; top: 1560px; width: 340px; height: 360px; z-index: 6; box-shadow: -8px -8px 0 rgba(5, 7, 15, .55); }
+    video.cam.punch { object-view-box: inset(2% 6% 10% 6%); }
     .panel { overflow: hidden; background: #1B2440; color: #FFFFFF; }
     video.cam { object-fit: cover; object-position: 50% var(--focus); background: #101320; }
     .band { left: 0; width: 1080px; z-index: 4; background:
@@ -124,6 +125,23 @@
     .doc-label { margin-bottom: 10px; font-family: 'Inter', var(--sans); font-size: 34px; font-weight: 600; color: #6B7183; }
     .doc-p span { display: inline; } .mark { background: linear-gradient(var(--yellow), var(--yellow)) 0 60% / 0% 78% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
+    /* style "clean": the US phone-video look. A light band, dark Inter captions, a marker under the point instead of
+       outlined colour, and no heavy strokes. */
+    .style-clean { --sans: 'Inter', 'Noto Sans JP', sans-serif; }
+    .style-clean .band { background: #F4F1EA; box-shadow: inset 0 2px 0 rgba(0, 0, 0, .08), inset 0 -2px 0 rgba(0, 0, 0, .08); }
+    .style-clean .cap-line { font-size: 66px; font-weight: 800; letter-spacing: -.015em; color: #17181C; -webkit-text-stroke: 0; }
+    .style-clean .cap-line.two { font-size: 56px; } .style-clean .cap-page .cap-line { font-size: 50px; }
+    .style-clean .y { color: inherit; background: linear-gradient(transparent 56%, var(--yellow) 56%); padding: 0 6px; }
+    .style-clean .r { color: var(--red); }
+    .style-clean .chip { left: 20px; top: 20px; padding: 8px 20px; border-radius: 999px; background: rgba(23, 24, 28, .82); color: #FFFFFF; font-size: 26px; font-weight: 600; }
+    .style-clean .slam.dark { background: rgba(23, 24, 28, .6); }
+    .style-clean .slam-s { font-size: 84px; letter-spacing: -.02em; text-shadow: none; }
+    .style-clean .slam-b { font-size: 156px; letter-spacing: -.035em; color: #FFFFFF; text-shadow: none; }
+    .style-clean .clipsub { left: 50%; width: auto; bottom: 70px; transform: translateX(-50%); padding: 10px 30px 14px; border-radius: 18px; background: var(--yellow); color: #17181C; font-size: 62px; font-weight: 800; letter-spacing: -.015em; white-space: nowrap; -webkit-text-stroke: 0; }
+    .style-clean .box-cam-page { box-shadow: 0 0 0 8px #F4F1EA; border-radius: 28px 0 0 0; }
+    .style-clean .p-quote, .style-clean .p-post { background: linear-gradient(160deg, #E9E4D8, #D9D2C2); }
+    .style-clean .pill-t { font: 900 84px 'Inter', sans-serif; letter-spacing: -.02em; }
+
     /* Empty slots */
     .slot { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #1C2233 0 28px, #171C2B 28px 56px); color: #AEB6CC; text-align: center; }
     .slot-text { max-width: 86%; } .slot-tag { font: 800 30px 'Inter', sans-serif; letter-spacing: .16em; color: var(--yellow); }
@@ -142,7 +160,7 @@
   </style>
 </head>
 <body>
-  <div id="stream-clip" data-composition-id="stream-clip" data-start="0" data-duration="32.2" data-width="1080" data-height="1920">
+  <div id="stream-clip" class="style-clip" data-composition-id="stream-clip" data-start="0" data-duration="32.2" data-width="1080" data-height="1920">
 <div id="panel-0" class="clip panel box-panel p-post" data-start="0" data-duration="1.9" data-track-index="1"><span class="chip">よく見るアドバイス（イメージ）</span><span class="post"><span class="post-head"><span class="post-av"></span><span><span class="post-name">AI活用アカウント</span><span class="post-handle">@example（イメージ）</span></span></span><span class="post-text">AIは用途ごとに<br><span>使い分けるのが正解</span>。</span><span class="post-foot"><i></i><i></i><i></i></span></span></div>
 <div id="cam-0" class="clip slot box-cam" data-start="0" data-duration="1.9" data-track-index="2"><span class="slot-text"><span class="slot-tag">CAMERA</span><span class="slot-id">a-tabs</span><span class="slot-meta">7.8 s take · 1080×860 · ja-tech-streamer-luka</span><span class="slot-note">Mildly fed up, not angry. Lists the three tools flatly with a small tilt of the head, then delivers the last sentence as a dry aside with a faint smirk.</span></span></div>
 <div id="band-0" class="clip band band-split" data-start="0" data-duration="1.9" data-track-index="3"></div>

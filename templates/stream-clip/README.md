@@ -39,6 +39,8 @@ pnpm character shots $N --template stream-clip --only a-tabs --call   # 透過 Y
 | 欄位 | 說明 |
 | --- | --- |
 | `language`、`character`、`inputs` | 頁面語言、角色名稱（`characters/<名稱>`）、素材子資料夾。 |
+| `style` | `clip`（預設，日本切抜風：深藍字幕帶、描邊字幕）或 `clean`（美國手機口播風：淺色字幕帶、深色 Inter 字幕、重點用螢光筆底線）。 |
+| `punch` | 同一個 take 的 `split` 場景隔一個放大一次，讓跳剪看起來像換鏡位。`clean` 預設開，`clip` 預設關。 |
 | `badge` | 右上角紅色標，16 字以內；留空不顯示。 |
 | `faceFocus` | 人物片段裁切時臉部的垂直位置（%）。 |
 | `menu` | `menu` 面板的資料：`title`、`auto`、`autoNote`、`section`、`more`、`models`（`name`、`by`、`tag`、`credits`）、`moreModels`。 |

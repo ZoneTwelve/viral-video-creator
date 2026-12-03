@@ -8,6 +8,8 @@ import { parseArgs } from 'node:util';
 
 export const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const require = createRequire(path.join(root, 'package.json'));
+// clip: the Japanese stream-clip look (outlined captions on a navy band). clean: the US phone-video look.
+export const styles = ['clip', 'clean'];
 export const layouts = ['split', 'clip', 'page'], panelKinds = ['quote', 'post', 'art', 'mascot', 'plate', 'menu', 'page'];
 const imageTypes = ['.jpg', '.jpeg', '.png', '.webp'], videoTypes = ['.mp4', '.mov', '.m4v', '.webm'], audioTypes = ['.wav', '.mp3', '.m4a'];
 // Where the panel sits in each layout, and the camera box that goes with it (px in the 1080×1920 frame).
@@ -16,7 +18,7 @@ const boxes = { split: { panel: 'box-panel', cam: 'box-cam', height: 860, camSiz
 // …/mascot/<pose>.png. Empty slots show a placeholder, so a script can be built before anything is generated.
 export const slotFolder = (config, kind) => `assets/inputs/${config.inputs ? config.inputs + '/' : ''}${kind}`;
 const defaults = {
-  language: 'ja', character: '', inputs: '', badge: '', faceFocus: 28, menu: null,
+  language: 'ja', style: 'clip', punch: null, character: '', inputs: '', badge: '', faceFocus: 28, menu: null,
   colors: { yellow: '#FFE81A', red: '#FF2D2D', band: '#0B1535', cream: '#F7E7A6' },
   end: { seconds: 2.8, title: 'FOLLOW ME', name: '' },
   takes: [], scenes: []
@@ -59,6 +61,10 @@ export function normalizeConfig(input) {
   if (!input || typeof input !== 'object') throw new Error('template.json must be an object.');
   const c = { ...defaults, ...input, colors: { ...defaults.colors, ...input.colors }, end: input.end === null ? null : { ...defaults.end, ...input.end } };
   if (typeof c.language !== 'string' || !c.language) throw new Error('language must be a BCP 47 tag such as ja or en.');
+  // Every other scene of a take is punched in, the way a jump-cut edit hides its cuts. On by default in the clean style.
+  if (c.punch === null) c.punch = c.style === 'clean';
+  if (typeof c.punch !== 'boolean') throw new Error('punch must be true or false.');
+  if (!styles.includes(c.style)) throw new Error('style must be one of ' + styles.join(', ') + '.');
   if (typeof c.inputs !== 'string' || !/^[a-z0-9-]*$/.test(c.inputs)) throw new Error('inputs must be a folder name: lowercase letters, digits and hyphens.');
   if (typeof c.badge !== 'string' || c.badge.length > 16) throw new Error('badge must be text of 16 characters or fewer.');
   if (!Number.isFinite(c.faceFocus) || c.faceFocus < 0 || c.faceFocus > 100) throw new Error('faceFocus must be 0–100.');
@@ -210,7 +216,8 @@ export function build(input = readConfig(), { write = true, useSlots = true } = 
     const s = scene.start, d = scene.seconds, timing = clip(s, d), box = boxes[scene.layout], p = scene.panel, take = takes.find(t => t.id === scene.take), file = files[take.id];
     if (p.media) asset(p.media);
     html.push(`<div id="panel-${i}" class="clip panel ${box.panel} p-${p.kind}${p.bg === 'cream' ? ' cream' : ''}"${timing} data-track-index="1">${chip(p.chip)}${panels[p.kind](p, i, s, d, box)}</div>`);
-    if (file) html.push(`<video id="cam-${i}" class="clip cam ${box.cam}" src="${esc(file)}"${timing} data-media-start="${fixed(scene.mediaAt)}" data-track-index="2" muted playsinline preload="auto"></video>`);
+    const punched = config.punch && scene.layout === 'split' && scenes.filter(other => other.take === scene.take).indexOf(scene) % 2 === 1;
+    if (file) html.push(`<video id="cam-${i}" class="clip cam ${box.cam}${punched ? ' punch' : ''}" src="${esc(file)}"${timing} data-media-start="${fixed(scene.mediaAt)}" data-track-index="2" muted playsinline preload="auto"></video>`);
     // A take's own speech plays scene by scene, so a jump cut drops the same stretch of sound and picture.
     if (file && !voices[take.id] && sounds[take.id]) audio.push(`<audio id="voice-${i}" class="clip" src="${esc(file)}"${timing} data-media-start="${fixed(scene.mediaAt)}" data-track-index="${10 + i % 2}" data-volume="1" preload="auto"></audio>`);
     else html.push(`<div id="cam-${i}" class="clip slot ${box.cam}"${timing} data-track-index="2"><span class="slot-text"><span class="slot-tag">CAMERA</span><span class="slot-id">${esc(take.id)}</span><span class="slot-meta">${fixed(take.seconds)} s take · ${box.camSize}${config.character ? ' · ' + esc(config.character) : ''}</span>${take.direction ? `<span class="slot-note">${esc(take.direction)}</span>` : ''}</span></div>`);
@@ -244,7 +251,7 @@ export function build(input = readConfig(), { write = true, useSlots = true } = 
   }
   plan.duration = duration;
 
-  const tokens = { LANG: esc(config.language), DURATION: fixed(duration), YELLOW: config.colors.yellow, RED: config.colors.red, BAND: config.colors.band, CREAM: config.colors.cream, FOCUS: config.faceFocus,
+  const tokens = { LANG: esc(config.language), STYLE: config.style, DURATION: fixed(duration), YELLOW: config.colors.yellow, RED: config.colors.red, BAND: config.colors.band, CREAM: config.colors.cream, FOCUS: config.faceFocus,
     SCENES: html.join('\n'), CAPTIONS: captions.join('\n'), AUDIO: audio.join('\n'), PLAN: JSON.stringify(plan) };
   const page = fs.readFileSync(path.join(root, 'scripts/stream-clip.html'), 'utf8').replace(/\{\{([A-Z_]+)\}\}/g, (_, name) => {
     if (!(name in tokens)) throw new Error('Unknown template field ' + name); return String(tokens[name]);
