@@ -1,0 +1,381 @@
+{
+  "lang": "en",
+  "url": "https://youmind.com/new-task?tab=home",
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-female-grave-warning.wav",
+    "refText": "Choose carefully. One model thinks fast. Another thinks deep. And only one of them is right for this.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.12,
+    "volume": 1,
+    "tempo": 1.18
+  },
+  "music": {
+    "file": "assets/inputs/music/phonk-pixabay-cut.m4a",
+    "volume": 0.35,
+    "bpm": 133,
+    "offset": 0.125
+  },
+  "sfx": true,
+  "ui": {
+    "board": "Ideas",
+    "credits": "",
+    "headline": "What can I do for you?",
+    "placeholder": "Describe a task or ask anything",
+    "modes": [
+      "Inspirations",
+      "Home"
+    ],
+    "model": "Auto",
+    "categories": [
+      "For you",
+      "Research",
+      "Write",
+      "Image",
+      "Slides",
+      "Video",
+      "Webpage"
+    ],
+    "browse": "Browse all",
+    "nav": [
+      "New task",
+      "Boards",
+      "Sprite",
+      "Skills",
+      "Scheduled",
+      "Search"
+    ],
+    "favoritesLabel": "Favorites",
+    "favorites": [
+      "Work",
+      "Personal"
+    ],
+    "recentsLabel": "Recents",
+    "recents": [
+      "Product research",
+      "Weekly review",
+      "Launch plan",
+      "Reading list",
+      "Podcast notes",
+      "Competitor scan",
+      "Learn Korean: daily phrases",
+      "Trip to Kyoto",
+      "Course outline"
+    ],
+    "invite": "Invite friends",
+    "inviteSub": "Earn credits and gift cards",
+    "account": "You",
+    "plan": "Max",
+    "cards": [
+      {
+        "title": "Naive Doodle Avatar",
+        "kind": "Image",
+        "art": "doodle",
+        "label": "Naive Doodle Avatar"
+      },
+      {
+        "title": "Serif & Void Minimal",
+        "kind": "Slides",
+        "art": "serif",
+        "label": "Brand Deck Template ✱"
+      },
+      {
+        "title": "Whimsical storybook",
+        "kind": "Slides",
+        "art": "story",
+        "label": "Alice in Wonderland"
+      },
+      {
+        "title": "YouTube Video to Article",
+        "kind": "Write",
+        "art": "video",
+        "label": "YouTube Video to Article"
+      },
+      {
+        "title": "Ideas in Motion",
+        "kind": "Video",
+        "art": "motion",
+        "label": "IDEAS IN MOTION"
+      },
+      {
+        "title": "Fiscal Year Report",
+        "kind": "Slides",
+        "art": "report",
+        "label": "Fiscal Year 2026"
+      },
+      {
+        "title": "Bazi Astrology",
+        "kind": "Webpage",
+        "art": "chart",
+        "label": "BAZI ASTROLOGY"
+      },
+      {
+        "title": "Daily Vlog",
+        "kind": "Video",
+        "art": "vlog",
+        "label": "Daily Vlog"
+      }
+    ]
+  },
+  "menu": {
+    "title": "Model",
+    "auto": "Auto mode",
+    "autoNote": "Matches your task with the right model, balancing quality, speed, and credit usage.",
+    "section": "Recommended",
+    "more": "More models",
+    "models": [
+      {
+        "name": "GPT-6.2 Astra",
+        "by": "openai",
+        "tag": "All-rounder"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "by": "openai",
+        "tag": "Complex tasks"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "by": "openai",
+        "tag": "Fast & capable"
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "by": "anthropic",
+        "tag": "Most advanced"
+      },
+      {
+        "name": "Claude Opus 5.5",
+        "by": "anthropic",
+        "tag": "Best overall"
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "by": "anthropic",
+        "tag": "Daily tasks"
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "by": "google",
+        "tag": "Most expressive"
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "by": "google",
+        "tag": "Fast & powerful"
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "by": "google",
+        "tag": "Light but solid"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "by": "deepseek",
+        "tag": "Smart & affordable"
+      }
+    ],
+    "moreModels": [
+      {
+        "name": "Claude Fable 5.1",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Fable 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 4.6",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 4.6",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Haiku 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "GPT-6 Astra",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.1 Sol",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6 Sol",
+        "by": "openai",
+        "badge": "High"
+      },
+      {
+        "name": "GPT-6 Luna",
+        "by": "openai"
+      }
+    ]
+  },
+  "hook": {
+    "text": "Astra? Sol? Fable? Carbon? {Which one do I pick?}",
+    "open": true,
+    "say": [
+      "Astra. Sol. Fable. Opus. Carbon."
+    ]
+  },
+  "beats": [
+    {
+      "ask": "Replying to an upset client?",
+      "model": "GPT-6.2 Sol",
+      "scene": {
+        "kind": "email",
+        "app": "Gmail",
+        "from": "Dana Reyes · Northwind",
+        "subject": "Re: Q3 report",
+        "incoming": "We were promised the report last Friday. What's going on?",
+        "before": "sorry!! data broke, will send asap",
+        "after": [
+          "Hi Dana, you're right, and I'm sorry it slipped.",
+          "A data issue held us up. It's fixed now.",
+          "You'll have the full report by Tuesday, 10 am."
+        ]
+      }
+    },
+    {
+      "ask": "Making a deck for a big meeting?",
+      "model": "GPT-6.2 Astra",
+      "scene": {
+        "kind": "slides",
+        "app": "Slides",
+        "before": [
+          "q3 revenue up 18%",
+          "2.4k new customers",
+          "churn down",
+          "need slides by 9am!!"
+        ],
+        "title": "Q3 at a glance",
+        "stat": "+18%",
+        "note": "Revenue, quarter over quarter"
+      }
+    },
+    {
+      "ask": "Proposal due tomorrow?",
+      "model": "Claude Sonnet 5.5",
+      "scene": {
+        "kind": "doc",
+        "app": "Docs",
+        "before": [
+          "budget??",
+          "call w/ Sam: pilot first",
+          "6 weeks?",
+          "risks"
+        ],
+        "title": "Pilot proposal",
+        "sections": [
+          "Problem",
+          "Plan",
+          "Budget",
+          "Timeline"
+        ]
+      }
+    },
+    {
+      "ask": "Ten interviews, one article?",
+      "model": "Claude Opus 5.5",
+      "scene": {
+        "kind": "article",
+        "app": "Docs",
+        "before": [
+          "“I just want it to remember what I said.”",
+          "“I copy my notes into five apps.”",
+          "“Search never finds the right file.”"
+        ],
+        "title": "What ten users told us about their notes",
+        "quote": "“I copy my notes into five apps.”"
+      }
+    },
+    {
+      "ask": "Motion graphics? A little game?",
+      "model": "Claude Fable 5.2",
+      "scene": {
+        "kind": "motion",
+        "app": "Motion",
+        "before": "Brief: a 15-second launch animation. The logo builds itself, the product slides in, end on the tagline.",
+        "title": "LAUNCH DAY"
+      }
+    },
+    {
+      "ask": "A bug you just can't find?",
+      "model": "Gemini 4 Carbon",
+      "scene": {
+        "kind": "bug",
+        "app": "Terminal",
+        "before": [
+          "TypeError: Cannot read 'id' of undefined",
+          "  at saveOrder (orders.ts:42)",
+          "  at checkout (cart.ts:118)",
+          "✗ 3 tests failed"
+        ],
+        "after": [
+          "- const id = user.id;",
+          "+ if (!user) return retry(order);",
+          "+ const id = user.id;"
+        ],
+        "result": "✓ 24 tests passed"
+      }
+    },
+    {
+      "ask": "Screenshot to a real webpage?",
+      "model": "Gemini 4 Hydrogen",
+      "scene": {
+        "kind": "page",
+        "app": "Browser",
+        "before": "screenshot.png",
+        "brand": "Lumen",
+        "title": "Plan your week in one place",
+        "cta": "Start free"
+      }
+    },
+    {
+      "ask": "Five articles, one summary?",
+      "model": "DeepSeek V4.1 Flash",
+      "scene": {
+        "kind": "brief",
+        "app": "Brief",
+        "before": [
+          "Remote work in 2026",
+          "Why async teams ship faster",
+          "The 4-day week, one year in",
+          "How to run fewer meetings",
+          "Burnout and meeting load"
+        ],
+        "title": "Key takeaways",
+        "after": [
+          "Fewer meetings, more focus time",
+          "Async updates replace status calls",
+          "Protect two deep-work blocks a day"
+        ]
+      }
+    },
+    {
+      "ask": "Still can't decide?",
+      "auto": true
+    }
+  ],
+  "outro": {
+    "text": "Every model. {One menu.}",
+    "cta": "Save this for later",
+    "say": []
+  },
+  "breaths": true,
+  "style": "hype",
+  "speakAsks": false
+}

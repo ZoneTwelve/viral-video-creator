@@ -1,0 +1,23 @@
+{
+  "name": "en-us-female-grave-warning",
+  "description": "A woman delivering a verdict: low, slow and grave, like a warning in a dark trailer.",
+  "persona": "A woman in her thirties who says little and means all of it: low, husky, slow and grave, like the warning in a dark movie trailer. Used for one- or two-word verdicts (a model's name), not for chatty narration.",
+  "language": "english",
+  "instruct": "A woman in her thirties with a low, deep, husky voice, speaking slowly and gravely, like a serious warning in a dark movie trailer. Calm, measured and ominous, quiet intensity, clear diction, not whispering, not dramatic shouting.",
+  "seed": 61,
+  "reference": {
+    "file": "reference.wav",
+    "text": "Choose carefully. One model thinks fast. Another thinks deep. And only one of them is right for this.",
+    "seconds": 9.52,
+    "pace": "about 2 words/s of speech; median pitch 152 Hz"
+  },
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-female-grave-warning.wav",
+    "refText": "Choose carefully. One model thinks fast. Another thinks deep. And only one of them is right for this.",
+    "language": "english",
+    "seed": 1,
+    "gap": 0.14,
+    "volume": 1
+  }
+}

@@ -9,6 +9,7 @@ voice with `instruct` alone lets it drift from line to line.
 | [en-us-male-narrator](en-us-male-narrator/role.json) | Clear, friendly young American male; about 207 words/min. Used by `idea/01`–`03`. |
 | [en-us-female-explainer](en-us-female-explainer/role.json) | Calm, thoughtful American woman sharing a product insight; about 184 words/min. Used by `idea/05` (EN). |
 | [en-us-female-energetic-host](en-us-female-energetic-host/role.json) | Bright, punchy young American woman for fast roundups and lists. |
+| [en-us-female-grave-warning](en-us-female-grave-warning/role.json) | Low, slow, grave woman, like the warning in a dark trailer; says a model's name like a verdict (median pitch 152 Hz, about 2 words/s). Used by `idea/06` v4. |
 | [en-us-male-founder](en-us-male-founder/role.json) | Casual founder talking straight to camera; honest, a little self-deprecating. |
 | [en-gb-male-documentary](en-gb-male-documentary/role.json) | Unhurried British documentary narrator in his fifties; warm, with gravity. |
 | [ja-female-explainer](ja-female-explainer/role.json) | The calm explainer persona in standard Tokyo Japanese; about 5.3 characters/s. Used by `idea/05` (JA). |

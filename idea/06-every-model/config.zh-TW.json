@@ -1,0 +1,398 @@
+{
+  "lang": "zh-TW",
+  "url": "https://youmind.com/new-task?tab=home",
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/zh-cn-female-explainer.wav",
+    "refText": "我最近在 AI 应用层看到最有意思的一个用户：她不是程序员，却是我们用得最深的人。",
+    "language": "chinese",
+    "seed": 1,
+    "gap": 0.08,
+    "volume": 1,
+    "tempo": 1.15
+  },
+  "music": {
+    "file": "assets/inputs/music/mixkit-pop-track-03.mp3",
+    "volume": 0.16
+  },
+  "sfx": true,
+  "ui": {
+    "board": "點子",
+    "credits": "",
+    "headline": "有什麼我可以幫你的？",
+    "placeholder": "描述任務或詢問任何問題",
+    "modes": [
+      "靈感",
+      "首頁"
+    ],
+    "model": "自動",
+    "categories": [
+      "為你推薦",
+      "研究",
+      "寫作",
+      "圖片",
+      "簡報",
+      "影片",
+      "網頁"
+    ],
+    "browse": "瀏覽全部",
+    "nav": [
+      "新任務",
+      "專案",
+      "精靈",
+      "技能",
+      "定時任務",
+      "搜尋"
+    ],
+    "favoritesLabel": "收藏",
+    "favorites": [
+      "工作",
+      "個人"
+    ],
+    "recentsLabel": "最近",
+    "recents": [
+      "產品調研",
+      "每週回顧",
+      "上線計畫",
+      "閱讀清單",
+      "Podcast 筆記",
+      "競品掃描",
+      "學韓文：每日一句",
+      "京都旅行",
+      "課程大綱"
+    ],
+    "invite": "邀請好友",
+    "inviteSub": "可獲得點數和禮品卡",
+    "account": "你",
+    "plan": "Max",
+    "cards": [
+      {
+        "title": "Naive Doodle Avatar",
+        "kind": "圖片",
+        "art": "doodle",
+        "label": "Naive Doodle Avatar",
+        "icon": "image"
+      },
+      {
+        "title": "Serif & Void Minimal",
+        "kind": "簡報",
+        "art": "serif",
+        "label": "Brand Deck Template ✱",
+        "icon": "slides"
+      },
+      {
+        "title": "Whimsical storybook",
+        "kind": "簡報",
+        "art": "story",
+        "label": "Alice in Wonderland",
+        "icon": "slides"
+      },
+      {
+        "title": "YouTube Video to Article",
+        "kind": "寫作",
+        "art": "video",
+        "label": "YouTube Video to Article",
+        "icon": "write"
+      },
+      {
+        "title": "Ideas in Motion",
+        "kind": "影片",
+        "art": "motion",
+        "label": "IDEAS IN MOTION",
+        "icon": "write"
+      },
+      {
+        "title": "Fiscal Year Report",
+        "kind": "簡報",
+        "art": "report",
+        "label": "Fiscal Year 2026",
+        "icon": "slides"
+      },
+      {
+        "title": "Bazi Astrology",
+        "kind": "網頁",
+        "art": "chart",
+        "label": "BAZI ASTROLOGY",
+        "icon": "write"
+      },
+      {
+        "title": "Daily Vlog",
+        "kind": "影片",
+        "art": "vlog",
+        "label": "Daily Vlog",
+        "icon": "write"
+      }
+    ]
+  },
+  "menu": {
+    "title": "模型",
+    "auto": "自動模式",
+    "autoNote": "為你的任務配對合適的模型，兼顧品質、速度與點數消耗。",
+    "section": "推薦模型",
+    "more": "更多模型",
+    "models": [
+      {
+        "name": "GPT-6.2 Astra",
+        "by": "openai",
+        "tag": "全面均衡"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "by": "openai",
+        "tag": "複雜任務"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "by": "openai",
+        "tag": "快速好用"
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "by": "anthropic",
+        "tag": "全球領先"
+      },
+      {
+        "name": "Claude Opus 5.5",
+        "by": "anthropic",
+        "tag": "綜合最優"
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "by": "anthropic",
+        "tag": "日常任務"
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "by": "google",
+        "tag": "文采飛揚"
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "by": "google",
+        "tag": "快速強大"
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "by": "google",
+        "tag": "輕量夠用"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "by": "deepseek",
+        "tag": "聰明划算"
+      }
+    ],
+    "moreModels": [
+      {
+        "name": "Claude Fable 5.1",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Fable 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 4.6",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 4.6",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Haiku 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "GPT-6 Astra",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.1 Sol",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6 Sol",
+        "by": "openai",
+        "badge": "High"
+      },
+      {
+        "name": "GPT-6 Luna",
+        "by": "openai"
+      }
+    ]
+  },
+  "hook": {
+    "text": "Astra？Sol？Fable？Carbon？{到底要選哪個？}",
+    "open": true,
+    "say": [
+      "Astra、Sol、Fable……",
+      "到底選哪一個？"
+    ]
+  },
+  "beats": [
+    {
+      "ask": "要回一封生氣的客戶信？",
+      "model": "GPT-6.2 Sol",
+      "scene": {
+        "kind": "email",
+        "app": "Gmail",
+        "from": "陳小姐 · 北風設計",
+        "subject": "回覆：第三季報告",
+        "incoming": "上週五就說要給報告了，現在是什麼狀況？",
+        "before": "抱歉!!資料壞掉 會盡快給",
+        "after": [
+          "陳小姐您好，您說得對，這次延誤很抱歉。",
+          "是資料出了問題，目前已經修好。",
+          "完整報告會在週二早上 10 點前寄給您。"
+        ]
+      },
+      "answerSpeak": "GPT 六點二 Sol。"
+    },
+    {
+      "ask": "大會議要用的簡報？",
+      "model": "GPT-6.2 Astra",
+      "scene": {
+        "kind": "slides",
+        "app": "簡報",
+        "before": [
+          "Q3 營收 +18%",
+          "新客戶 2.4k",
+          "流失率下降",
+          "明天 9 點要用!!"
+        ],
+        "title": "Q3 重點一頁看",
+        "stat": "+18%",
+        "note": "營收季增"
+      },
+      "answerSpeak": "GPT 六點二 Astra。"
+    },
+    {
+      "ask": "提案明天就要交？",
+      "model": "Claude Sonnet 5.5",
+      "scene": {
+        "kind": "doc",
+        "app": "文件",
+        "before": [
+          "預算??",
+          "跟 Sam 通話：先試行",
+          "6 週?",
+          "風險"
+        ],
+        "title": "試行計畫提案",
+        "sections": [
+          "問題",
+          "做法",
+          "預算",
+          "時程"
+        ]
+      },
+      "answerSpeak": "Claude Sonnet 五點五。"
+    },
+    {
+      "ask": "十份訪談整理成一篇文章？",
+      "model": "Claude Opus 5.5",
+      "scene": {
+        "kind": "article",
+        "app": "文件",
+        "before": [
+          "「我只希望它記得我說過什麼。」",
+          "「我的筆記要貼到五個 App。」",
+          "「搜尋永遠找不到那個檔案。」"
+        ],
+        "title": "十位使用者告訴我們的筆記煩惱",
+        "quote": "「我的筆記要貼到五個 App。」"
+      },
+      "answerSpeak": "Claude Opus 五點五。"
+    },
+    {
+      "ask": "動態圖像？網頁小遊戲？",
+      "model": "Claude Fable 5.2",
+      "scene": {
+        "kind": "motion",
+        "app": "動畫",
+        "before": "需求：15 秒上市動畫。Logo 自己組起來，產品滑進來，最後停在標語。",
+        "title": "LAUNCH DAY"
+      },
+      "answerSpeak": "Claude Fable 五點二。"
+    },
+    {
+      "ask": "一直抓不到的 bug？",
+      "model": "Gemini 4 Carbon",
+      "scene": {
+        "kind": "bug",
+        "app": "終端機",
+        "before": [
+          "TypeError: Cannot read 'id' of undefined",
+          "  at saveOrder (orders.ts:42)",
+          "  at checkout (cart.ts:118)",
+          "✗ 3 個測試失敗"
+        ],
+        "after": [
+          "- const id = user.id;",
+          "+ if (!user) return retry(order);",
+          "+ const id = user.id;"
+        ],
+        "result": "✓ 24 個測試通過"
+      },
+      "answerSpeak": "Gemini 四 Carbon。"
+    },
+    {
+      "ask": "截圖直接變網頁？",
+      "model": "Gemini 4 Hydrogen",
+      "scene": {
+        "kind": "page",
+        "app": "瀏覽器",
+        "before": "screenshot.png",
+        "brand": "Lumen",
+        "title": "一個地方排好你的一週",
+        "cta": "免費開始"
+      },
+      "answerSpeak": "Gemini 四 Hydrogen。"
+    },
+    {
+      "ask": "五篇文章濃縮成重點？",
+      "model": "DeepSeek V4.1 Flash",
+      "scene": {
+        "kind": "brief",
+        "app": "摘要",
+        "before": [
+          "2026 遠距工作現況",
+          "為什麼非同步團隊做得更快",
+          "週休三日，一年後",
+          "怎麼少開一點會",
+          "倦怠和會議量"
+        ],
+        "title": "三個重點",
+        "after": [
+          "少開會，多一點專注時間",
+          "用非同步更新取代進度會議",
+          "每天留兩段深度工作時間"
+        ]
+      },
+      "answerSpeak": "DeepSeek Flash，最便宜。"
+    },
+    {
+      "ask": "還是不知道選哪個？",
+      "auto": true,
+      "answer": "自動模式",
+      "answerSpeak": "直接開自動模式。"
+    }
+  ],
+  "outro": {
+    "text": "所有模型，{一個選單。}",
+    "cta": "先存起來，下次用得到",
+    "say": [
+      "所有模型，一個選單。"
+    ]
+  },
+  "breaths": true
+}
