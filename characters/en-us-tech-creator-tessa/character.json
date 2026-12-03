@@ -1,0 +1,94 @@
+{
+  "name": "en-us-tech-creator-tessa",
+  "displayName": "Tessa Marlow",
+  "synthetic": "A fictional person made for YouMind videos. Not based on any real individual; do not prompt with a real person's name or photo.",
+  "source": {
+    "mode": "reference",
+    "note": "Designed from research on 2026-12-02: nine TikTok video searches (US, last 6 months, by likes), 155 videos, of which 33 by US tech creators were kept and their cover images read (intermediate/research/us-tech-women/). Taken from the group, not from any one creator: a phone propped at a desk at home, daylight, everyday clothes (crewnecks, hoodies, button-ups), almost no makeup, hair down or clipped up, plain talk to the lens, one or two lines of small text. The AI how-to videos in the set were saved far more than the life-in-tech ones (0.79 saves per like against 0.12), so she is the friend who tells you what she actually uses, not a day-in-the-life vlogger.",
+    "differs": "A composite with her own face and marks (clear round glasses, freckles, a tortoiseshell claw clip, a sage crewneck). No creator's face, name, handle, room or catchphrase is used, and no picture from the research is attached to any prompt."
+  },
+  "persona": "A 27-year-old product engineer at a mid-size software company in Seattle. After work she props her phone against her monitor and tells people which AI tools she actually uses and which ones she quit. Talks like a voice memo to a friend: plain, dry, a little self-deprecating, never salesy, never hyped. She doesn't do hustle talk, income claims or hot takes about people; her complaints are about busywork.",
+  "market": "US",
+  "language": "en",
+  "identity": {
+    "age": "27, reads as late twenties",
+    "ethnicity": "American, of mixed European and Mexican-American heritage",
+    "face": "heart-shaped face, defined cheekbones, soft but slightly wide jaw",
+    "eyes": "hazel-green eyes, slightly hooded lids, faint smile lines at the outer corners",
+    "brows": "full, dark brown, natural shape, brushed up",
+    "nose": "straight nose with a slight bump at the bridge",
+    "lips": "medium lips, natural colour, no gloss",
+    "skin": "light olive skin with real texture: visible pores, a little shine on the nose, no retouching",
+    "hair": "dark chestnut-brown wavy hair to the collarbone, half up, held at the back of the head with a tortoiseshell claw clip, two loose strands framing the face",
+    "marks": "round clear-acetate glasses with thin frames; a scatter of freckles across the bridge of the nose and both cheeks; the tortoiseshell claw clip",
+    "build": "average build, about 5 ft 6, sits relaxed with one shoulder slightly lower"
+  },
+  "looks": {
+    "desk-day": {
+      "wardrobe": "oversized washed sage-green crewneck sweatshirt with the sleeves pushed up to the elbows, no print, no logo",
+      "accessories": "a thin gold chain with a tiny bar pendant, small gold huggie hoop earrings; nothing else",
+      "makeup": "almost none: tinted lip balm, brushed brows, no eyeliner, no false lashes",
+      "location": "an ordinary lived-in apartment in Seattle, not arranged for the camera: a plain off-white wall and a door frame behind her, the corner of a cluttered wooden shelf at one edge, a ceiling light fixture just in frame at the top",
+      "light": "mixed light as it comes: overcast window daylight from camera left and a warm ceiling light on, slightly uneven on her face, no ring light, no coloured light"
+    }
+  },
+  "defaultLook": "desk-day",
+  "camera": "Her own phone, front camera, leaning against a mug on the desk a little below her eye level, so it looks slightly up at her. 4:3 landscape. Wide front-lens look, about 24 mm equivalent, with the mild distortion and softness of a phone. Close: head and shoulders, her face about a third of the frame height, sitting a little left of centre, some ceiling above her. The phone does not move, but she does: she leans in toward it and sits back, so her size in the frame changes.",
+  "performance": "A real person talking to her phone after work, low energy but physically loose, never posed. She talks with her hands: they come up into the frame on their own, she counts things off on her fingers, pushes her glasses up once, tucks a strand of hair behind her ear, lets a hand drop out of frame again. Her eyes leave the lens often: down to think, off to the side at her monitor, then back. She shifts her weight, leans in on a question and sits back on a dry aside. Uneven rhythm, a small audible breath, one tiny hesitation. Face relaxed, small natural mouth movements, the occasional half-smile or one raised eyebrow. Never shouting, never a wide-open mouth, no held smile, no presenter posture, no symmetrical pose, no nodding on every phrase, no constant eye contact. Casual General American English, contractions.",
+  "never": [
+    "no on-screen text, captions, subtitles, watermarks or logos",
+    "no change to hair colour, hair length, the claw clip, the glasses or the freckles",
+    "no change of sweatshirt, necklace or earrings inside one video",
+    "no ring light, studio backdrop, styled set, neon or coloured light",
+    "no beauty filter, plastic skin, heavy makeup, anime or illustration look",
+    "no second person, no one else speaking",
+    "no microphone and no second phone in frame",
+    "no presenter stillness: she must not sit centred and motionless looking at the lens",
+    "no cuts inside one clip"
+  ],
+  "voice": {
+    "persona": "An American woman in her late twenties, a product engineer in Seattle, talking to her phone at her desk after work as if leaving a voice memo for a friend. Plain and dry, a little amused at herself, never selling anything.",
+    "language": "english",
+    "instruct": "An American woman in her late twenties leaving a casual voice memo for a friend. Warm, slightly low voice, dry and lightly amused, General American accent, natural conversational pace with small pauses and a quick audible breath between sentences, a touch of vocal fry at the ends of sentences. Complains without raising her voice. Not an announcer, not a narrator, not reading a script, not an influencer voice.",
+    "seed": 41,
+    "reference": {
+      "file": "voice/reference.wav",
+      "text": "Okay, so, I have a confession. I counted my browser tabs this morning, and eleven of them were AI tools. Eleven. I don't even remember opening half of them.",
+      "seconds": 11.3,
+      "pace": "about 2.6 words/s",
+      "candidate": "3 of 3 from one --seed 41 batch; all three were read back word for word, this one has the middle pace"
+    },
+    "tts": {
+      "language": "english",
+      "seed": 1
+    }
+  },
+  "sheet": [
+    {
+      "id": "turnaround",
+      "file": "sheet/turnaround.png",
+      "aspect": "16:9",
+      "uses": [],
+      "brief": "Photorealistic character reference sheet of one woman, five views side by side at the same scale on a plain light-grey studio background, even soft light: front, three-quarter left, left profile, three-quarter right, back. Head to mid-thigh, arms relaxed, neutral expression, mouth closed. The same person, hair, glasses and outfit in every view."
+    },
+    {
+      "id": "expressions",
+      "file": "sheet/expressions.png",
+      "aspect": "16:9",
+      "uses": [
+        "turnaround"
+      ],
+      "brief": "Photorealistic expression sheet of the woman in the attached reference: a 3×2 grid of head-and-shoulders close-ups on a plain light-grey background, front-facing, even soft light. Expressions in order: neutral; small closed-mouth half-smile; mid-sentence, mouth slightly open, relaxed; one eyebrow raised, sceptical; looking down to the side as if reading a screen; quiet laugh, eyes soft. All understated. Identical face, hair, glasses and outfit in all six."
+    },
+    {
+      "id": "portrait",
+      "file": "sheet/portrait.png",
+      "aspect": "4:3",
+      "uses": [
+        "turnaround",
+        "expressions"
+      ],
+      "brief": "Photorealistic frame from a phone video of the woman in the attached references, in her location. This is the key image and the first frame for her videos: framed and lit exactly as the camera notes say, caught just before she speaks: looking slightly off the lens, mouth closed, one hand raised loosely at chest height at the bottom of the frame as if about to gesture. It must look like an unedited frame from an ordinary phone video, a little imperfect, with nothing overlaid."
+    }
+  ]
+}

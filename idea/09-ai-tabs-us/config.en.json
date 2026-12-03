@@ -1,0 +1,378 @@
+{
+  "language": "en",
+  "style": "clean",
+  "character": "en-us-tech-creator-tessa",
+  "inputs": "en-ai-tabs",
+  "badge": "",
+  "faceFocus": 22,
+  "colors": {
+    "yellow": "#FFE14D",
+    "red": "#E0452F",
+    "band": "#F4F1EA",
+    "cream": "#FFFFFF"
+  },
+  "menu": {
+    "title": "Model",
+    "auto": "Auto mode",
+    "autoNote": "Matches your task with the right model.",
+    "section": "Recommended",
+    "more": "More models",
+    "models": [
+      {
+        "name": "GPT-6.2 Astra",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "by": "openai"
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "by": "openai"
+      },
+      {
+        "name": "Claude Fable 5.2",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Opus 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "by": "anthropic"
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "by": "google"
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "by": "google"
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "by": "google"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash",
+        "by": "deepseek"
+      }
+    ],
+    "moreModels": [
+      {
+        "name": "Claude Fable 5.1"
+      },
+      {
+        "name": "Claude Fable 5"
+      },
+      {
+        "name": "Claude Opus 5"
+      },
+      {
+        "name": "Claude Opus 4.6"
+      },
+      {
+        "name": "Claude Sonnet 5"
+      },
+      {
+        "name": "Claude Sonnet 4.6"
+      },
+      {
+        "name": "Claude Haiku 5.5"
+      },
+      {
+        "name": "GPT-6 Astra"
+      },
+      {
+        "name": "GPT-6.1 Sol"
+      },
+      {
+        "name": "GPT-6 Sol"
+      },
+      {
+        "name": "GPT-6 Luna"
+      }
+    ]
+  },
+  "takes": [
+    {
+      "id": "a-tabs",
+      "say": "Okay, be honest. How many AI tabs do you have open right now? One for writing, one for code, one for research. Same.",
+      "direction": "Leans in a little on the question. Counts the three on her fingers, hand in frame, then sits back and admits \"Same\" as a dry aside with a half-smile, looking away.",
+      "start": 0.7
+    },
+    {
+      "id": "b-which",
+      "say": "And everyone asks me the same thing: which one do I actually use? YouMind has twenty-one models.",
+      "direction": "Quotes the question with a small shrug of one hand, eyes off to the side, then looks back at the lens and states the number flatly."
+    },
+    {
+      "id": "c-menu",
+      "say": "And they're not in twenty-one tabs. They're in one menu.",
+      "direction": "Matter-of-fact, one hand flicking toward her monitor, glancing down-right at it as she says the second sentence."
+    },
+    {
+      "id": "d-auto",
+      "say": "Can't decide? Turn on Auto mode. It matches your task with the right model. So, close the tabs.",
+      "direction": "Pushes her glasses up, reads the description off her monitor, then looks back at the lens and says the last sentence quietly, a small wave of the hand as if closing something."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-hook",
+      "take": "a-tabs",
+      "seconds": 3.25,
+      "panel": {
+        "kind": "art",
+        "chip": "Illustration",
+        "tabs": [
+          "Writing AI",
+          "Code AI",
+          "Research AI",
+          "Image AI",
+          "Slides AI",
+          "Notes AI",
+          "Email AI",
+          "Video AI",
+          "Another AI",
+          "That one AI"
+        ],
+        "dark": true,
+        "small": "how many",
+        "big": "AI tabs?",
+        "bigAt": 1.5
+      },
+      "captions": [
+        {
+          "text": "Okay, be honest.",
+          "at": 0
+        },
+        {
+          "text": "How many {AI tabs} are open right now?",
+          "at": 1.25
+        }
+      ]
+    },
+    {
+      "id": "02-list",
+      "take": "a-tabs",
+      "seconds": 4.25,
+      "panel": {
+        "kind": "art",
+        "chip": "Illustration",
+        "pop": true,
+        "tabs": [
+          "Writing AI",
+          "Code AI",
+          "Research AI",
+          "Image AI",
+          "Slides AI",
+          "Notes AI",
+          "Email AI",
+          "Video AI",
+          "Another AI",
+          "That one AI"
+        ]
+      },
+      "captions": [
+        {
+          "text": "One for writing,",
+          "at": 0
+        },
+        {
+          "text": "one for code,",
+          "at": 1.0
+        },
+        {
+          "text": "one for research.",
+          "at": 2.25
+        },
+        {
+          "text": "{Same.}",
+          "at": 3.7
+        }
+      ],
+      "cut": 0.85
+    },
+    {
+      "id": "03-ask",
+      "take": "b-which",
+      "seconds": 3.6,
+      "panel": {
+        "kind": "post",
+        "chip": "A question I get a lot (illustration)",
+        "name": "a friend",
+        "handle": "illustration, not a real message",
+        "text": "ok but which AI do you\n==actually use==?"
+      },
+      "captions": [
+        "And everyone asks me the same thing:",
+        "\"which one do I [actually use]?\""
+      ]
+    },
+    {
+      "id": "04-count",
+      "take": "b-which",
+      "seconds": 3.2,
+      "panel": {
+        "kind": "art",
+        "chip": "YouMind's model menu",
+        "pop": true,
+        "compact": true,
+        "dark": true,
+        "tabs": [
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.1 Terra",
+          "Claude Fable 5.2",
+          "Claude Opus 5.5",
+          "Claude Sonnet 5.5",
+          "Gemini 4 Carbon",
+          "Gemini 4 Neon",
+          "Gemini 4 Hydrogen",
+          "DeepSeek V4.1 Flash",
+          "Claude Fable 5.1",
+          "Claude Fable 5",
+          "Claude Opus 5",
+          "Claude Opus 4.6",
+          "Claude Sonnet 5",
+          "Claude Sonnet 4.6",
+          "Claude Haiku 5.5",
+          "GPT-6 Astra",
+          "GPT-6.1 Sol",
+          "GPT-6 Sol",
+          "GPT-6 Luna"
+        ],
+        "small": "YouMind has",
+        "big": "21 models"
+      },
+      "captions": [
+        "{YouMind} has",
+        "[twenty-one models]"
+      ]
+    },
+    {
+      "id": "05-plate",
+      "take": "c-menu",
+      "seconds": 1.8,
+      "panel": {
+        "kind": "plate",
+        "chip": "Source: YouMind",
+        "role": "Model menu",
+        "name": "YouMind"
+      },
+      "captions": [
+        "And they're not in {21 tabs}."
+      ]
+    },
+    {
+      "id": "06-menu",
+      "take": "c-menu",
+      "seconds": 2.2,
+      "panel": {
+        "kind": "menu",
+        "chip": "Source: YouMind's model menu",
+        "scroll": true
+      },
+      "captions": [
+        "They're in {one menu}."
+      ]
+    },
+    {
+      "id": "07-receipt",
+      "take": "c-menu",
+      "layout": "clip",
+      "seconds": 2.8,
+      "panel": {
+        "kind": "menu",
+        "chip": "Source: YouMind's model menu",
+        "steps": [
+          0,
+          3,
+          5,
+          9
+        ]
+      }
+    },
+    {
+      "id": "08-auto",
+      "take": "d-auto",
+      "seconds": 3.0,
+      "panel": {
+        "kind": "menu",
+        "chip": "Source: YouMind's model menu",
+        "auto": true
+      },
+      "captions": [
+        "Can't decide?",
+        "Turn on {Auto mode}."
+      ]
+    },
+    {
+      "id": "09-page",
+      "take": "d-auto",
+      "layout": "page",
+      "seconds": 4.8,
+      "panel": {
+        "kind": "page",
+        "source": "YouMind · Model",
+        "heading": "Auto mode",
+        "text": "==Matches your task with the right model== …",
+        "listLabel": "Recommended",
+        "list": [
+          {
+            "name": "GPT-6.2 Astra",
+            "by": "openai"
+          },
+          {
+            "name": "GPT-6.2 Sol",
+            "by": "openai"
+          },
+          {
+            "name": "GPT-6.1 Terra",
+            "by": "openai"
+          },
+          {
+            "name": "Claude Fable 5.2",
+            "by": "anthropic"
+          },
+          {
+            "name": "Claude Opus 5.5",
+            "by": "anthropic"
+          },
+          {
+            "name": "Claude Sonnet 5.5",
+            "by": "anthropic"
+          },
+          {
+            "name": "Gemini 4 Carbon",
+            "by": "google"
+          },
+          {
+            "name": "Gemini 4 Neon",
+            "by": "google"
+          },
+          {
+            "name": "Gemini 4 Hydrogen",
+            "by": "google"
+          },
+          {
+            "name": "DeepSeek V4.1 Flash",
+            "by": "deepseek"
+          }
+        ]
+      },
+      "captions": [
+        "\"[Matches your task]",
+        "with the right model.\"",
+        "{So, close the tabs.}"
+      ]
+    }
+  ],
+  "end": {
+    "seconds": 2.8,
+    "title": "FOLLOW",
+    "name": ""
+  }
+}
