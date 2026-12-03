@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Structure behind</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: 'Structure Sans'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --accent: {{ACCENT}}; --paper: #E8E8E8; --panel: #F3F3F2; --block: #DCDCDC; --ink: #111111; --soft: #6B6B6B; --sans: 'Structure Sans', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+    #structure-behind { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); letter-spacing: -0.02em; }
+    /* Layers: 0 window panel · 2–3 scenes (inside the window) · 4 header, strip and playhead */
+    .glyph { display: block; width: 100%; height: 100%; background-position: center; background-size: contain; background-repeat: no-repeat; }
+    .w { display: inline-block; }
+
+    #header { position: absolute; left: 60px; top: 112px; width: 960px; height: 150px; display: flex; align-items: flex-end; opacity: 0;
+      font-size: 44px; line-height: 1.16; font-weight: 500; color: var(--soft); }
+    #header b { font-weight: 600; color: var(--ink); }
+    #window { position: absolute; left: 48px; top: 300px; width: 984px; height: 930px; border-radius: 56px; background: var(--panel); }
+
+    .scene { position: absolute; left: 48px; top: 300px; width: 984px; height: 930px; border-radius: 56px; overflow: hidden; background: var(--panel); opacity: 0; }
+    .scene.dark { background: #1B1B1B; color: #FFFFFF; }
+    .inner { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 60px 64px 64px; transform-origin: 50% 55%; }
+
+    .hook { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 64px; }
+    .h-lead { display: block; font-size: 68px; line-height: 1.14; font-weight: 500; color: var(--soft); }
+    .h-subject { position: relative; display: block; margin: 26px 0 26px -14px; padding: 6px 22px 14px 14px; line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; }
+    .h-subject .mark { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 18px; background: var(--accent); transform-origin: 0 50%; }
+    .h-subject .w { position: relative; }
+    .h-note { display: block; margin-top: 56px; padding: 14px 28px; border-radius: 999px; border: 2.5px solid var(--ink); font-size: 34px; font-weight: 500; }
+
+    .s-top { display: flex; justify-content: space-between; align-items: center; height: 60px; font-size: 34px; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
+    .s-num b { font-weight: 600; color: var(--ink); }
+    .dark .s-num b { color: #FFFFFF; }
+    .s-when { padding: 10px 26px; border-radius: 999px; border: 2.5px solid currentColor; font-size: 30px; color: var(--ink); }
+    .dark .s-when { color: #FFFFFF; }
+    .dark .s-top, .dark .s-line { color: #B9B9B9; }
+    .s-tile { display: flex; align-items: center; justify-content: center; width: 148px; height: 148px; margin-top: 64px; padding: 34px; border-radius: 40px; background: var(--accent); color: #111111; }
+    .s-digit { font-size: 84px; font-weight: 700; line-height: 1; }
+    .s-name { display: block; margin-top: 44px; line-height: 1.03; font-weight: 700; letter-spacing: -0.04em; }
+    .s-line { display: block; margin-top: 28px; font-size: 48px; line-height: 1.25; font-weight: 500; color: var(--soft); }
+    .s-example { display: flex; align-items: center; gap: 20px; margin-top: auto; padding: 26px 32px; border-radius: 28px; background: #FFFFFF; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+    .dark .s-example { background: #2E2E2E; }
+    .s-ghost { position: absolute; right: 56px; bottom: 56px; font-size: 300px; line-height: 0.74; font-weight: 700; letter-spacing: -0.05em; color: rgba(17, 17, 17, .06); font-variant-numeric: tabular-nums; }
+    .dark .s-ghost { color: rgba(255, 255, 255, .08); }
+    .s-example .glyph { flex: none; width: 40px; height: 40px; }
+
+    .end .inner { align-items: center; justify-content: center; text-align: center; padding-top: 64px; }
+    .e-logo { display: block; flex: none; width: 180px; height: 180px; margin-bottom: 36px; background-position: center; background-size: contain; background-repeat: no-repeat; }
+    .e-brand { display: block; line-height: 1.05; white-space: nowrap; font-weight: 700; letter-spacing: -0.045em; }
+    .e-line { display: block; max-width: 800px; margin-top: 30px; font-size: 46px; line-height: 1.25; font-weight: 500; color: var(--soft); }
+    .e-contacts { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 60px; }
+    .e-contact { display: block; padding: 18px 34px; border-radius: 999px; background: #FFFFFF; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+
+    #strip { position: absolute; left: 48px; top: 1340px; width: 984px; height: 280px; }
+    .blk { position: absolute; top: 0; height: 280px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: var(--block); opacity: 0; overflow: hidden; }
+    .lbl { display: block; font-size: {{LABEL_SIZE}}px; line-height: 1.1; font-weight: 500; text-align: center; }
+    .across .lbl { padding: 0 10px; }
+    .vertical .lbl { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+    #ruler { position: absolute; left: 48px; top: 1650px; width: 986px; height: 36px;
+      background: repeating-linear-gradient(to right, #A2A2A2 0 2px, transparent 2px 24.6px); }
+    #playhead { position: absolute; left: 0; top: 1296px; width: 0; height: 0; }
+    #playhead-fade { position: absolute; left: 0; top: 0; opacity: 0; }
+    .knob { position: absolute; left: -10px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); }
+    .rod { position: absolute; left: -1.5px; top: 10px; width: 3px; height: 388px; background: var(--ink); }
+    .pill { position: absolute; left: 22px; top: -12px; width: 132px; height: 44px; border-radius: 22px; background: var(--ink); color: #FFFFFF; opacity: 0;
+      font-size: 24px; line-height: 44px; font-weight: 600; text-align: center; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .pill.flip { left: -154px; }
+  </style>
+</head>
+<body>
+  <div id="structure-behind" data-composition-id="structure-behind" data-start="0" data-duration="{{DURATION}}" data-width="1080" data-height="1920">
+    <div id="window"></div>
+    <div id="header"><span>{{HEADER}}</span></div>
+{{SCENES}}
+    <div id="strip" class="{{STRIP_CLASS}}">{{BLOCKS}}</div>
+    <div id="ruler"></div>
+    <div id="playhead"><div id="playhead-fade">{{PILLS}}<span class="knob"></span><span class="rod"></span></div></div>
+    {{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    gsap.set('#playhead', { x: {{PLAYHEAD_X}} });
+    var kinds = {
+      show: function(s, t, a) { tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: a.d || 0.3, ease: 'power1.out' }, t); },
+      hide: function(s, t, a) { tl.to(s, { opacity: 0, duration: a.d || 0.2, ease: 'power1.in' }, t); },
+      word: function(s, t) { tl.fromTo(s, { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power3.out' }, t); },
+      rise: function(s, t, a) { tl.fromTo(s, { opacity: 0, y: a.y || 20 }, { opacity: 1, y: 0, duration: a.d || 0.45, ease: 'power3.out' }, t); },
+      pop: function(s, t) { tl.fromTo(s, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, t); },
+      fill: function(s, t, a) { tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: a.d, ease: 'power3.out' }, t); },
+      wipe: function(s, t, a) { tl.fromTo(s, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: a.d, ease: 'power2.out' }, t); },
+      camera: function(s, t, a) { tl.fromTo(s, { scale: 1 }, { scale: a.scale, duration: a.d, ease: 'none' }, t); },
+      block: function(s, t, a) { tl.to(s, { backgroundColor: a.on ? plan.accent : '#DCDCDC', duration: 0.2, ease: 'power1.out' }, t); },
+      travel: function(s, t, a) { tl.fromTo(s, { x: a.from }, { x: a.to, duration: a.d, ease: 'none', immediateRender: false }, t); },
+      pill: function(s, t, a) { tl.set(s, { opacity: 1 }, t); if (a.off != null) tl.set(s, { opacity: 0 }, a.off); }
+    };
+    plan.anims.forEach(function(a) { kinds[a.k](a.s, a.t, a); });
+    tl.set('#structure-behind', { opacity: 1 }, plan.duration);
+    window.__timelines['structure-behind'] = tl;
+  </script>
+</body>
+</html>

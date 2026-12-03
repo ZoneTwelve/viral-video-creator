@@ -1,0 +1,32 @@
+{
+  "subject": "open-source repo",
+  "colors": { "accent": "#F9D3C3" },
+  "music": { "file": "", "volume": 0.5 },
+  "sfx": true,
+  "hook": {
+    "title": "The structure behind every great {subject}",
+    "note": "%n stages · the Gingiris playbook"
+  },
+  "stages": [
+    { "name": "Positioning", "label": "Position", "icon": "target", "when": "First",
+      "line": "Say what it is in one line people already understand.",
+      "example": "The open-source alternative to X" },
+    { "name": "Business model", "label": "Model", "icon": "coin", "when": "Before open-sourcing",
+      "line": "Decide how the project earns before the code goes public." },
+    { "name": "README", "icon": "doc", "when": "Before launch",
+      "line": "README and landing page are finished before launch day.",
+      "example": "What it is · why it exists · how to start" },
+    { "name": "Launch week", "label": "Launch", "icon": "rocket", "when": "One week", "tone": "dark",
+      "line": "One concentrated week, not a slow trickle.",
+      "example": "X · Hacker News · Product Hunt · Reddit" },
+    { "name": "Trending", "icon": "chart", "when": "Every day",
+      "line": "Track stars daily and aim for GitHub Trending." },
+    { "name": "Community", "icon": "people", "when": "After launch",
+      "line": "Turn first users into contributors who stay." }
+  ],
+  "end": {
+    "brand": "Gingiris",
+    "line": "We teach the playbook. You run the growth.",
+    "contact": ["https://gingiris.com"]
+  }
+}

@@ -91,6 +91,10 @@
     "preview:line-lesson": "pnpm --filter @viral-video-creator/line-lesson preview",
     "render:line-lesson": "pnpm --filter @viral-video-creator/line-lesson render",
     "check:line-lesson": "pnpm --filter @viral-video-creator/line-lesson check",
+    "build:structure-behind": "pnpm --filter @viral-video-creator/structure-behind build",
+    "preview:structure-behind": "pnpm --filter @viral-video-creator/structure-behind preview",
+    "render:structure-behind": "pnpm --filter @viral-video-creator/structure-behind render",
+    "check:structure-behind": "pnpm --filter @viral-video-creator/structure-behind check",
     "setup:sam2": "node scripts/setup.mjs --sam2-only",
     "test:setup": "node --test scripts/setup.test.mjs",
     "verify": "node scripts/verify-monorepo.mjs"
