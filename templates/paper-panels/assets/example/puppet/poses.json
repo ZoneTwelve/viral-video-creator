@@ -1,0 +1,67 @@
+{
+  "_comment": "Pose set for templates/paper-panels. All boxes are fractions of the PNG size (u0, v0, u1, v1, origin top-left). Swap the figure by replacing this folder and pointing template.json puppetSet at it; the composition never names art files directly.",
+  "imageSize": [1792, 1344],
+  "scale": 0.64,
+  "centerX": 540,
+  "bottom": 1905,
+  "eyeHalf": [0.0324, 0.0223],
+  "notes": "v1 set traced from paper/puppet/cut. neutral and annoyed share the master plate (mildly annoyed resting face); the torn-paper set will ship distinct plates. desk-* plates are silent holds: mouth/eyes landmarks are measured but only used if a line ever talks on them.",
+  "poses": {
+    "neutral": {
+      "art": "neutral.png",
+      "mouth": [0.4436, 0.4576, 0.5609, 0.517],
+      "skin": [0.4129, 0.4315, 0.4464, 0.4613],
+      "eyes": [[0.3934, 0.3832], [0.611, 0.3832]],
+      "blink": true
+    },
+    "annoyed": {
+      "art": "annoyed.png",
+      "mouth": [0.4436, 0.4576, 0.5609, 0.517],
+      "skin": [0.4129, 0.4315, 0.4464, 0.4613],
+      "eyes": [[0.3934, 0.3832], [0.611, 0.3832]],
+      "blink": true
+    },
+    "rant": {
+      "art": "rant.png",
+      "mouth": [0.4436, 0.4576, 0.5609, 0.517],
+      "skin": [0.4129, 0.4315, 0.4464, 0.4613],
+      "eyes": [[0.3934, 0.3832], [0.611, 0.3832]],
+      "blink": true
+    },
+    "doubt": {
+      "art": "doubt.png",
+      "mouth": [0.4436, 0.4576, 0.5609, 0.517],
+      "skin": [0.4129, 0.4315, 0.4464, 0.4613],
+      "eyes": [[0.3934, 0.3832], [0.611, 0.3832]],
+      "blink": true
+    },
+    "deflate": {
+      "art": "deflate.png",
+      "mouth": [0.4436, 0.4576, 0.5609, 0.517],
+      "skin": [0.4129, 0.4315, 0.4464, 0.4613],
+      "eyes": [[0.3934, 0.3832], [0.611, 0.3832]],
+      "blink": true
+    },
+    "desk-down": {
+      "art": "desk-down.png",
+      "mouth": [0.3682, 0.4911, 0.4855, 0.5506],
+      "skin": [0.4855, 0.4167, 0.519, 0.4464],
+      "eyes": [[0.3711, 0.3832], [0.4911, 0.3943]],
+      "blink": false
+    },
+    "desk-turn": {
+      "art": "desk-turn.png",
+      "mouth": [0.4994, 0.4874, 0.6167, 0.5467],
+      "skin": [0.4464, 0.4464, 0.4799, 0.4762],
+      "eyes": [[0.519, 0.3869], [0.6278, 0.3906]],
+      "blink": false
+    },
+    "desk-brow": {
+      "art": "desk-brow.png",
+      "mouth": [0.4883, 0.497, 0.6056, 0.5565],
+      "skin": [0.3906, 0.4315, 0.4241, 0.4613],
+      "eyes": [[0.5246, 0.3981], [0.639, 0.4057]],
+      "blink": false
+    }
+  }
+}

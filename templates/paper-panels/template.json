@@ -1,0 +1,511 @@
+{
+  "language": "zh-TW",
+  "font": "assets/fonts/NotoSansTC.ttf",
+  "puppetSet": "assets/example/puppet",
+  "theme": {
+    "paper": "#E9DCC5",
+    "desk": "#B09476",
+    "band": "#0B1535",
+    "yellow": "#FFE81A",
+    "red": "#FF2D2D",
+    "cream": "#F7E7A6",
+    "badge": ""
+  },
+  "endCard": {
+    "seconds": 2,
+    "title": "FOLLOW ME",
+    "name": "YouMind"
+  },
+  "scenes": [
+    {
+      "id": "a1-hook",
+      "say": "我跟你說，YouMind 真的很煩。",
+      "voice": {
+        "src": "assets/example/voice/a1-t.wav",
+        "words": "assets/example/align/a1-t.words.json"
+      },
+      "pose": "annoyed",
+      "card": "真的很煩",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "YouTube 影片轉文章"
+        ],
+        "chip": "開唸了"
+      },
+      "captions": [
+        {
+          "text": "我跟你說，YouMind{真的很煩}。",
+          "word": 0
+        }
+      ]
+    },
+    {
+      "id": "a2-yt",
+      "say": "YouTube 連結丟過去，它就自己看完寫成文章，害我以後都不能說這支我還沒看。",
+      "voice": {
+        "src": "assets/example/voice/a2-t.wav",
+        "words": "assets/example/align/a2-t.words.json"
+      },
+      "pose": "annoyed",
+      "panel": {
+        "kind": "media",
+        "media": "assets/example/panels/e1-youtube.jpg",
+        "chip": "YouTube 轉文章"
+      },
+      "captions": [
+        {
+          "text": "YouTube 連結丟過去，",
+          "word": 0
+        },
+        {
+          "text": "它就自己看完{寫成文章}，",
+          "word": 6
+        },
+        {
+          "text": "害我以後都不能說[這支我還沒看]。",
+          "word": 16
+        }
+      ]
+    },
+    {
+      "id": "b1-deck",
+      "say": "更氣的是，我丟一句話，它就生一整套投影片，",
+      "voice": {
+        "src": "assets/example/voice/b1-t.wav",
+        "words": "assets/example/align/b1-t.words.json"
+      },
+      "pose": "rant",
+      "card": "一整套投影片",
+      "panel": {
+        "kind": "media",
+        "media": "assets/example/panels/e2-slides.jpg",
+        "chip": "一句話生整套"
+      },
+      "captions": [
+        {
+          "text": "更氣的是，我丟{一句話}，",
+          "word": 0
+        },
+        {
+          "text": "它就生{一整套投影片}，",
+          "word": 9
+        }
+      ]
+    },
+    {
+      "id": "b2-keynote",
+      "say": "排版還比我調三年的好看。我 Keynote 白學了？",
+      "voice": {
+        "src": "assets/example/voice/b2-t.wav",
+        "words": "assets/example/align/b2-t.words.json"
+      },
+      "pose": "rant",
+      "card": "Keynote 白學了？",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "一整套投影片"
+        ],
+        "chip": "排版比我強"
+      },
+      "captions": [
+        {
+          "text": "排版還比我調三年的好看。",
+          "word": 0
+        },
+        {
+          "text": "[我 Keynote 白學了？]",
+          "word": 11
+        }
+      ]
+    },
+    {
+      "id": "b3-strip",
+      "pose": "neutral",
+      "figure": {
+        "x": 620,
+        "tilt": -1.5
+      },
+      "seconds": 3.0,
+      "props": [
+        {
+          "kind": "laptop",
+          "from": 0.1
+        }
+      ],
+      "panel": {
+        "kind": "media",
+        "media": "assets/example/panels/e4-filmstrip.mp4",
+        "chip": "實錄"
+      },
+      "captions": []
+    },
+    {
+      "id": "c1-ar",
+      "say": "它還順手翻成日文跟阿拉伯文，",
+      "voice": {
+        "src": "assets/example/voice/c1-t.wav",
+        "words": "assets/example/align/c1-t.words.json"
+      },
+      "pose": "doubt",
+      "card": "日文跟阿拉伯文",
+      "panel": {
+        "kind": "media",
+        "media": "assets/example/panels/e3-arabic.jpg",
+        "chip": "同一份簡報"
+      },
+      "captions": [
+        {
+          "text": "它還順手翻成{日文跟阿拉伯文}，",
+          "word": 0
+        }
+      ]
+    },
+    {
+      "id": "c2-sour",
+      "say": "我連英文都講不輪轉，它是在酸我嗎？",
+      "voice": {
+        "src": "assets/example/voice/c2-t.wav",
+        "words": "assets/example/align/c2-t.words.json"
+      },
+      "pose": "doubt",
+      "card": "酸我嗎？",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "日本語",
+          "阿拉伯文"
+        ],
+        "chip": "多國語言"
+      },
+      "captions": [
+        {
+          "text": "我連英文都講不輪轉，",
+          "word": 0
+        },
+        {
+          "text": "[它是在酸我嗎？]",
+          "word": 9
+        }
+      ]
+    },
+    {
+      "id": "d1-tab",
+      "say": "不爽，我去試別人。同一支連結丟給 ChatGPT，",
+      "voice": {
+        "src": "assets/example/voice/d1-t.wav",
+        "words": "assets/example/align/d1-t.words.json"
+      },
+      "pose": "rant",
+      "card": "ChatGPT",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "ChatGPT",
+          "youtube.com/watch?v=…"
+        ],
+        "chip": "去試別人"
+      },
+      "captions": [
+        {
+          "text": "不爽，我去試別人。",
+          "word": 0
+        },
+        {
+          "text": "同一支連結丟給 {ChatGPT}，",
+          "word": 7
+        }
+      ]
+    },
+    {
+      "id": "d2-guess",
+      "say": "我上次丟過去，寫出來的跟影片裡講的對不上，像照標題猜的。",
+      "voice": {
+        "src": "assets/example/voice/d2-t.wav",
+        "words": "assets/example/align/d2-t.words.json"
+      },
+      "pose": "rant",
+      "card": "照標題猜的",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "ChatGPT"
+        ],
+        "chip": "跟影片對不上"
+      },
+      "captions": [
+        {
+          "text": "我上次丟過去，",
+          "word": 0
+        },
+        {
+          "text": "寫出來的跟影片裡講的[對不上]，",
+          "word": 6
+        },
+        {
+          "text": "像[照標題猜的]。",
+          "word": 19
+        }
+      ]
+    },
+    {
+      "id": "e1-tab",
+      "say": "Claude 寫得是不錯，",
+      "voice": {
+        "src": "assets/example/voice/e1-t.wav",
+        "words": "assets/example/align/e1-t.words.json"
+      },
+      "pose": "doubt",
+      "card": "Claude",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "Claude"
+        ],
+        "chip": "寫得是不錯"
+      },
+      "captions": [
+        {
+          "text": "{Claude} 寫得是不錯，",
+          "word": 0
+        }
+      ]
+    },
+    {
+      "id": "e2-charts",
+      "say": "但我上次用它生投影片，匯出之後圖表全變成圖，下週要改數字，改什麼？",
+      "voice": {
+        "src": "assets/example/voice/e2-t.wav",
+        "words": "assets/example/align/e2-t.words.json"
+      },
+      "pose": "doubt",
+      "card": "改什麼？",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "Claude"
+        ],
+        "chip": "匯出變成圖"
+      },
+      "captions": [
+        {
+          "text": "但我上次用它生投影片，",
+          "word": 0
+        },
+        {
+          "text": "匯出之後圖表[全變成圖]，",
+          "word": 10
+        },
+        {
+          "text": "下週要改數字，[改什麼？]",
+          "word": 20
+        }
+      ]
+    },
+    {
+      "id": "f1-tab",
+      "say": "Higgsfield 更瞎，我要簡報，它給我短片。",
+      "voice": {
+        "src": "assets/example/voice/f1-t2.wav",
+        "words": "assets/example/align/f1-t2.words.json"
+      },
+      "pose": "doubt",
+      "card": "Higgsfield",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "Higgsfield"
+        ],
+        "chip": "走錯棚"
+      },
+      "captions": [
+        {
+          "text": "{Higgsfield} 更瞎，",
+          "word": 0
+        },
+        {
+          "text": "我要簡報，它給我短片。",
+          "word": 4
+        }
+      ]
+    },
+    {
+      "id": "f2-empty",
+      "say": "很帥，但我的簡報還是空的。",
+      "voice": {
+        "src": "assets/example/voice/f2-t.wav",
+        "words": "assets/example/align/f2-t.words.json"
+      },
+      "pose": "doubt",
+      "card": "簡報還是空的",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "Higgsfield"
+        ],
+        "chip": "簡報還是空的"
+      },
+      "captions": [
+        {
+          "text": "很帥，但我的[簡報還是空的]。",
+          "word": 0
+        }
+      ]
+    },
+    {
+      "id": "g1-tab",
+      "say": "Manus。說交給它，然後就去跑了。",
+      "voice": {
+        "src": "assets/example/voice/g1-t2.wav",
+        "words": "assets/example/align/g1-t2.words.json"
+      },
+      "pose": "annoyed",
+      "card": "Manus",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "Manus"
+        ],
+        "chip": "交給它"
+      },
+      "captions": [
+        {
+          "text": "{Manus}。說交給它，",
+          "word": 0
+        },
+        {
+          "text": "然後就去跑了。",
+          "word": 5
+        }
+      ]
+    },
+    {
+      "id": "g2-wait",
+      "say": "我等到咖啡都涼了，它還在跑。",
+      "voice": {
+        "src": "assets/example/voice/g2-t.wav",
+        "words": "assets/example/align/g2-t.words.json"
+      },
+      "pose": "deflate",
+      "card": "還在跑",
+      "props": [
+        {
+          "kind": "mug",
+          "from": 0.1
+        }
+      ],
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "Manus"
+        ],
+        "chip": "咖啡都涼了"
+      },
+      "captions": [
+        {
+          "text": "我等到咖啡都涼了，",
+          "word": 0
+        },
+        {
+          "text": "[它還在跑]。",
+          "word": 8
+        }
+      ]
+    },
+    {
+      "id": "h1-admit",
+      "say": "好啦，我承認。",
+      "voice": {
+        "src": "assets/example/voice/h1-t.wav",
+        "words": "assets/example/align/h1-t.words.json"
+      },
+      "pose": "deflate",
+      "card": "好啦，我承認",
+      "panel": {
+        "kind": "tabs",
+        "tabs": [
+          "YouMind"
+        ],
+        "chip": "好啦我承認"
+      },
+      "captions": [
+        {
+          "text": "{好啦，我承認}。",
+          "word": 0
+        }
+      ]
+    },
+    {
+      "id": "h2-proof",
+      "say": "它看影片、寫文章、生投影片，還附出處…",
+      "voice": {
+        "src": "assets/example/voice/h2-t.wav",
+        "words": "assets/example/align/h2-t.words.json"
+      },
+      "pose": "deflate",
+      "card": "還附出處",
+      "panel": {
+        "kind": "media",
+        "media": "assets/example/panels/e5-sources.jpg",
+        "chip": "每題都附出處"
+      },
+      "captions": [
+        {
+          "text": "它看影片、寫文章、生投影片，",
+          "word": 0
+        },
+        {
+          "text": "{還附出處}…",
+          "word": 11
+        }
+      ]
+    },
+    {
+      "id": "i1-look",
+      "say": "…可惡，還不錯。",
+      "voice": {
+        "src": "assets/example/voice/i1-t.wav",
+        "words": "assets/example/align/i1-t.words.json"
+      },
+      "tail": 5.1,
+      "pose": "neutral",
+      "props": [
+        {
+          "kind": "laptop",
+          "from": 0.2
+        }
+      ],
+      "panel": {
+        "kind": "plate",
+        "role": "為學習和創作而生的",
+        "name": "AI 工作室"
+      },
+      "captions": [
+        {
+          "text": "…{可惡，還不錯}。",
+          "word": 0,
+          "until": 2.35
+        }
+      ],
+      "frames": [
+        {
+          "at": 2.45,
+          "pose": "desk-down"
+        },
+        {
+          "at": 3.65,
+          "pose": "desk-turn",
+          "scale": 1.35
+        },
+        {
+          "at": 4.35,
+          "pose": "desk-brow",
+          "scale": 2.0,
+          "x": 540,
+          "y": 2465
+        }
+      ]
+    }
+  ]
+}

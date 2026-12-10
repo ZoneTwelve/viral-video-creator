@@ -1,0 +1,15 @@
+{
+  "name": "@viral-video-creator/paper-panels",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "plan": "python3 scripts/render.py plan",
+    "render": "python3 scripts/render.py render",
+    "stills": "python3 scripts/render.py stills",
+    "check": "python3 scripts/render.py check"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
