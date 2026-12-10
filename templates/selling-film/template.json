@@ -1,0 +1,528 @@
+{
+  "language": "zh-CN",
+  "theme": "flat",
+  "colors": {
+    "dark": "#0D0B10",
+    "light": "#EFEDF2",
+    "accent": "#214FFD"
+  },
+  "accent": [
+    "#5B4BFF",
+    "#C06BF0",
+    "#FFB3C7"
+  ],
+  "glow": "#6B4DFF",
+  "brand": {
+    "url": "youmind.com"
+  },
+  "music": {
+    "file": "",
+    "volume": 1
+  },
+  "slides": [
+    {
+      "kicker": "Proposed four-week pilot",
+      "title": "Test two AI workflows next month",
+      "rows": [
+        "① Selected sources → cited outline",
+        "② Approved copy → channel drafts"
+      ]
+    },
+    {
+      "kicker": "What the reports say",
+      "title": "Usage signals suggest what to test",
+      "stat": "49%"
+    },
+    {
+      "kicker": "Pilot 1",
+      "title": "Selected sources to a cited outline",
+      "rows": [
+        "Set review rules before the first run"
+      ]
+    },
+    {
+      "kicker": "Scorecard",
+      "title": "Measure effort and quality together",
+      "stat": "20%"
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "icon",
+      "seconds": 2,
+      "ground": "light"
+    },
+    {
+      "kind": "word",
+      "seconds": 3,
+      "words": [
+        "认识"
+      ],
+      "ground": "light"
+    },
+    {
+      "kind": "word",
+      "seconds": 1.43,
+      "words": [
+        "YOUMIND"
+      ],
+      "size": "huge",
+      "ground": "light"
+    },
+    {
+      "kind": "build",
+      "seconds": 1.54,
+      "parts": [
+        "为学习",
+        "和创作",
+        "而生的"
+      ],
+      "big": "AI 工作室",
+      "ground": "light"
+    },
+    {
+      "kind": "build",
+      "seconds": 0.96,
+      "parts": [
+        "随手",
+        "保存"
+      ],
+      "big": "一切",
+      "ground": "light"
+    },
+    {
+      "kind": "stack",
+      "seconds": 0.9,
+      "lines": [
+        "网页 · 播客",
+        "YOUTUBE · PDF",
+        "和你的笔记"
+      ],
+      "ground": "light"
+    },
+    {
+      "kind": "screen",
+      "seconds": 1.1,
+      "screen": {
+        "type": "board",
+        "board": "从资料到 PPT | 内容团队 AI 试点",
+        "tabs": [
+          "文件",
+          "对话"
+        ],
+        "label": "你的文件",
+        "files": [
+          "定稿 PPT",
+          "修改记录",
+          "审阅稿",
+          "早期笔记",
+          "柔光风备选",
+          "原始简报",
+          "已归档的中文初版大纲",
+          "项目简报"
+        ],
+        "title": "研究笔记",
+        "blocks": [
+          "**这是什么**：交付文件**定稿 PPT** 背后的工作文档，也就是八页已确认内容的手绘风改版。",
+          "**场景说明**：基于公开资料的教学演示。简报、团队和两个工作流都是练习用的，不是客户项目。",
+          "**已确认参数**：八页、英文、16:9、10 分钟讲完。",
+          {
+            "h": "1. 任务简报（译文）"
+          },
+          "**受众**：一个小型内容团队的负责人和编辑。**问题**：团队下个月可以试哪两个 AI 工作流？",
+          {
+            "li": "不编造人数、预算、过往结果、节省的时间或效率提升。"
+          },
+          {
+            "li": "不把某个产品的用户样本推广到整个行业。"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "build",
+      "seconds": 1.1,
+      "parts": [
+        "基于",
+        "你自己的"
+      ],
+      "big": "资料提问"
+    },
+    {
+      "kind": "screen",
+      "seconds": 1.9,
+      "screen": {
+        "type": "chat",
+        "sources": [
+          "Microsoft-2026-Work-Tre…",
+          "Anthropic Economic Index…"
+        ],
+        "question": "这两份报告里，大家工作中到底用 AI 做什么？",
+        "answer": "两份报告给出的信号不同。微软抽样的 Copilot 对话里，49% 的已分类用户目标属于认知类工作：分析、解决问题、评估和创作。Anthropic 则发现，20% 的工作类对话会产出文档或报告。",
+        "cite": {
+          "file": "Microsoft-2026-Work-Trend-Index.pdf",
+          "title": "Microsoft 2026 Work Trend Index · p.08",
+          "note": "Share of classified user goals in sampled Copilot conversations that relate to cognitive work: 49%."
+        }
+      }
+    },
+    {
+      "kind": "word",
+      "seconds": 1.07,
+      "words": [
+        "创作"
+      ],
+      "style": "accent"
+    },
+    {
+      "kind": "wall",
+      "seconds": 3,
+      "cards": [
+        {
+          "tag": "视频",
+          "title": "雨夜之城",
+          "tone": "night"
+        },
+        {
+          "tag": "PPT",
+          "title": "Spark Loop",
+          "tone": "paper"
+        },
+        {
+          "tag": "海报",
+          "title": "AI FUN",
+          "tone": "ink"
+        },
+        {
+          "tag": "网页",
+          "title": "Loam.",
+          "tone": "green"
+        },
+        {
+          "tag": "图片",
+          "title": "Meowy Christmas!",
+          "tone": "rose"
+        },
+        {
+          "tag": "PPT",
+          "title": "Ideas, aligned.",
+          "tone": "cream"
+        },
+        {
+          "tag": "文档",
+          "title": "海上生明月，天涯共此时",
+          "tone": "green"
+        },
+        {
+          "tag": "PPT",
+          "title": "SPACE DESIGN",
+          "tone": "yellow"
+        },
+        {
+          "tag": "视频",
+          "title": "雪地漫步",
+          "tone": "violet"
+        },
+        {
+          "tag": "图片",
+          "title": "ALICE",
+          "tone": "paper"
+        },
+        {
+          "tag": "PPT",
+          "title": "YouMind 1.0",
+          "tone": "night"
+        },
+        {
+          "tag": "网页",
+          "title": "Silicon Valley's miracle",
+          "tone": "cream"
+        },
+        {
+          "tag": "漫画",
+          "title": "录音 · 转写 · 行动",
+          "tone": "paper"
+        },
+        {
+          "tag": "海报",
+          "title": "THE MILKY WAY",
+          "tone": "violet"
+        }
+      ]
+    },
+    {
+      "kind": "word",
+      "seconds": 0.77,
+      "words": [
+        "撰写"
+      ],
+      "style": "accent"
+    },
+    {
+      "kind": "screen",
+      "seconds": 1.46,
+      "screen": {
+        "type": "doc",
+        "mode": "write",
+        "title": "研究笔记",
+        "blocks": [
+          "**这是什么**：交付文件**定稿 PPT** 背后的工作文档，也就是八页已确认内容的手绘风改版。先列证据，再写大纲，最后记录对中文初稿的修正。",
+          "**场景说明**：基于公开资料的教学演示。简报、团队和两个工作流都是用已发表的研究搭起来的练习，不是客户项目。",
+          "**已确认参数**：八页、英文、16:9、10 分钟讲完。四个待定问题的决定记在第 5 节。",
+          {
+            "h": "1. 任务简报（译文）"
+          },
+          "**受众**：一个小型内容团队的负责人和编辑。**问题**：团队下个月可以试哪两个 AI 工作流？",
+          {
+            "li": "不编造人数、预算、过往结果、节省的时间或效率提升。"
+          },
+          {
+            "li": "不把某个产品的用户样本推广到整个行业。"
+          },
+          {
+            "li": "每个外部数字都注明来源、年份、样本和分母。"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "word",
+      "seconds": 0.77,
+      "words": [
+        "修改"
+      ],
+      "style": "accent"
+    },
+    {
+      "kind": "screen",
+      "seconds": 3.67,
+      "screen": {
+        "type": "doc",
+        "mode": "edit",
+        "title": "研究笔记",
+        "note": "3 条批注",
+        "blocks": [
+          "**这是什么**：交付文件**定稿 PPT** 背后的工作文档，也就是八页已确认内容的手绘风改版。",
+          {
+            "text": "场景说明：基于公开资料的教学演示。简报、团队和两个工作流都是练习用的，不是客户项目。",
+            "to": "场景说明：只用公开研究搭的教学演示，没有客户，没有获批计划，也还没有结果。"
+          },
+          {
+            "text": "已确认参数：八页、英文、16:9、10 分钟讲完。四个待定问题的决定记在第 5 节。",
+            "to": "已确认参数：给内容团队负责人和编辑看的八页英文 PPT，16:9，10 分钟讲完。"
+          },
+          {
+            "h": "1. 任务简报（译文）"
+          },
+          "**受众**：一个小型内容团队的负责人和编辑。**问题**：团队下个月可以试哪两个 AI 工作流？",
+          {
+            "li": "不编造人数、预算、过往结果、节省的时间或效率提升。",
+            "to": "严禁编造人数、预算、过往结果、节省的时间或效率提升。"
+          },
+          {
+            "li": "不把某个产品的用户样本推广到整个行业。"
+          },
+          {
+            "li": "每个外部数字都注明来源、年份、样本和分母；找不到就留空或删掉。"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "word",
+      "seconds": 1.8,
+      "words": [
+        "而且",
+        "现在",
+        "还能"
+      ]
+    },
+    {
+      "kind": "orbit",
+      "seconds": 1.43,
+      "label": "社交媒体",
+      "platforms": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "x",
+        "reddit",
+        "xiaohongshu",
+        "douyin",
+        "bilibili"
+      ]
+    },
+    {
+      "kind": "screen",
+      "seconds": 1.47,
+      "screen": {
+        "type": "menu",
+        "items": [
+          "从文件添加",
+          "从 YouMind 添加",
+          "使用浏览器",
+          "添加连接器"
+        ],
+        "connectors": [
+          "社交媒体",
+          "flomo",
+          "Readwise",
+          "Gmail",
+          "YouTube",
+          "X"
+        ]
+      }
+    },
+    {
+      "kind": "build",
+      "seconds": 1.4,
+      "parts": [
+        "把",
+        "好用的",
+        "方法"
+      ],
+      "big": "变成技能"
+    },
+    {
+      "kind": "schedule",
+      "seconds": 2.13,
+      "task": {
+        "title": "周末长文精读",
+        "meta": "每周 · 下次运行 3 天后",
+        "source": "从资料到 PPT | 内容团队 AI 试点"
+      },
+      "weeks": [
+        "第 49 周",
+        "第 50 周",
+        "第 51 周",
+        "第 52 周",
+        "第 53 周",
+        "第 54 周",
+        "第 55 周",
+        "第 56 周"
+      ],
+      "runs": [
+        "周末长文精读 · 第 1 期",
+        "周末长文精读 · 第 2 期",
+        "周末长文精读 · 第 3 期",
+        "周末长文精读 · 第 4 期",
+        "周末长文精读 · 第 5 期",
+        "周末长文精读 · 第 6 期"
+      ]
+    },
+    {
+      "kind": "formats",
+      "seconds": 1.3,
+      "word": "导出",
+      "formats": [
+        "pdf",
+        "md",
+        "word",
+        "ppt",
+        "video",
+        "html"
+      ],
+      "count": "11 种格式"
+    },
+    {
+      "kind": "stack",
+      "seconds": 0.93,
+      "size": "small",
+      "lines": [
+        "PDF、Word、Markdown、PPTX、",
+        "HTML 网页、MP4 视频、SRT 字幕、",
+        "图片和图文卡片，",
+        "还能导出到公众号和 X 文章。"
+      ]
+    },
+    {
+      "kind": "screen",
+      "seconds": 5.64,
+      "screen": {
+        "type": "prompt",
+        "text": "把这 3 份报告做成给团队的 8 页 PPT",
+        "mode": "自动"
+      }
+    },
+    {
+      "kind": "screen",
+      "seconds": 1.1,
+      "screen": {
+        "type": "result",
+        "lines": [
+          "两份交付物都已就绪。",
+          "**文档**——研究笔记：任务简报、修正记录、两条保留下来的事实，以及八页大纲。",
+          "**PPT**——定稿 PPT · 8 页，16:9。"
+        ],
+        "files": [
+          {
+            "name": "定稿 PPT",
+            "kind": "幻灯片"
+          },
+          {
+            "name": "修改记录",
+            "kind": "文档"
+          },
+          {
+            "name": "研究笔记",
+            "kind": "文档"
+          },
+          {
+            "name": "MEMORY.md",
+            "kind": "文档"
+          }
+        ],
+        "next": [
+          "根据这篇文档生成演示文稿",
+          "将这篇文档的结构和风格保存为写作技能"
+        ]
+      }
+    },
+    {
+      "kind": "build",
+      "seconds": 0.93,
+      "parts": [
+        "3 份报告"
+      ],
+      "big": "进。"
+    },
+    {
+      "kind": "build",
+      "seconds": 0.93,
+      "parts": [
+        "8 页 PPT"
+      ],
+      "big": "出。"
+    },
+    {
+      "kind": "slides",
+      "seconds": 1.3
+    },
+    {
+      "kind": "stat",
+      "seconds": 1.1,
+      "label": "实际用时",
+      "value": "3分52秒"
+    },
+    {
+      "kind": "inline",
+      "seconds": 1.1,
+      "lines": [
+        "再来{1}",
+        "{3}一遍"
+      ]
+    },
+    {
+      "kind": "inline",
+      "seconds": 2.7,
+      "lines": [
+        "{2}大胆创作。",
+        "不止于学。{3}"
+      ]
+    },
+    {
+      "kind": "end",
+      "seconds": 3.07
+    }
+  ]
+}
