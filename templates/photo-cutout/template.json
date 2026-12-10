@@ -1,0 +1,576 @@
+{
+ "language": "zh-TW",
+ "inputs": "15-claude-cutout",
+ "label": "",
+ "takes": {
+  "t1": {
+   "audio": "audio/t1.m4a",
+   "puppet": "puppet/t1.webm"
+  },
+  "t2": {
+   "audio": "audio/t2.m4a",
+   "puppet": "puppet/t2.webm"
+  },
+  "t3": {
+   "audio": "audio/t3.m4a",
+   "puppet": "puppet/t3.webm"
+  },
+  "t4": {
+   "audio": "audio/t4.m4a",
+   "puppet": "puppet/t4.webm"
+  },
+  "t5": {
+   "audio": "audio/t5.m4a",
+   "puppet": "puppet/t5.webm"
+  },
+  "t6": {
+   "audio": "audio/t6.m4a",
+   "puppet": "puppet/t6.webm"
+  },
+  "t7": {
+   "audio": "audio/t7.m4a",
+   "puppet": "puppet/t7.webm"
+  },
+  "t1o": {
+   "audio": "audio/t1o.m4a",
+   "puppet": "puppet/t1o.webm"
+  },
+  "t3o": {
+   "audio": "audio/t3o.m4a",
+   "puppet": "puppet/t3o.webm"
+  }
+ },
+ "end": {
+  "seconds": 2.4,
+  "name": "YouMind",
+  "url": "youmind.com",
+  "line": ""
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "seconds": 1.02,
+   "take": "t1o",
+   "start": 0.4,
+   "captions": "我要抱怨 *YouMind*",
+   "screen": {
+    "media": "screen/s-a1.mp4",
+    "start": 2.6,
+    "enter": "drop"
+   },
+   "puppet": {
+    "enter": "pop",
+    "moves": []
+   }
+  },
+  {
+   "id": "s02",
+   "seconds": 0.96,
+   "take": "t1o",
+   "start": 1.92,
+   "captions": "貼一個 YouTube *連結*",
+   "screen": {
+    "media": "screen/s-a1.mp4",
+    "start": 3.9
+   },
+   "audio": "audio/v7a-b1.wav",
+   "audioStart": 0
+  },
+  {
+   "id": "s03",
+   "seconds": 1.32,
+   "take": "t1o",
+   "start": 2.88,
+   "captions": "它自己*寫成文章*",
+   "screen": {
+    "media": "screen/s-a2.mp4",
+    "start": 2.2,
+    "gags": [
+     {
+      "kind": "jolt",
+      "at": 0
+     }
+    ]
+   },
+   "audio": "audio/v7a-b1.wav",
+   "audioStart": 0.96
+  },
+  {
+   "id": "s04",
+   "seconds": 2.08,
+   "take": "t1o",
+   "start": 4.2,
+   "captions": "還跑進影片裡*截圖*",
+   "screen": {
+    "media": "screen/s-a2.mp4",
+    "start": 3.6,
+    "gags": [
+     {
+      "kind": "mark",
+      "at": 0.95,
+      "rect": [
+       0.07,
+       0.1,
+       0.86,
+       0.47
+      ]
+     }
+    ]
+   },
+   "puppet": {
+    "moves": [
+     "hop",
+     {
+      "kind": "lean",
+      "r": 7,
+      "at": 0.6,
+      "back": 1.0
+     }
+    ]
+   },
+   "audio": "audio/v7a-b1.wav",
+   "audioStart": 2.28
+  },
+  {
+   "id": "s05",
+   "seconds": 2.62,
+   "take": "t1o",
+   "start": 7.1,
+   "captions": "截圖的時候|我螢幕*閃了一下*欸",
+   "screen": {
+    "media": "screen/s-a3.mp4",
+    "start": 1,
+    "gags": [
+     {
+      "kind": "mark",
+      "at": 0.25,
+      "rect": [
+       0.0,
+       0.41,
+       1.0,
+       0.17
+      ]
+     },
+     {
+      "kind": "flash",
+      "at": 1.85
+     },
+     {
+      "kind": "flash",
+      "at": 2.3
+     }
+    ]
+   },
+   "puppet": {
+    "moves": [
+     "hop",
+     {
+      "kind": "shake",
+      "at": 1.85
+     },
+     {
+      "kind": "shake",
+      "at": 2.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "seconds": 2.02,
+   "take": "t2",
+   "start": 0.2,
+   "captions": "叫它做*簡報*|它*不直接做*喔",
+   "screen": {
+    "media": "screen/s-b1.mp4",
+    "start": 0,
+    "enter": "right"
+   }
+  },
+  {
+   "id": "s07",
+   "seconds": 1.96,
+   "take": "t2",
+   "start": 2.62,
+   "captions": "它先問我|*大綱*對不對",
+   "screen": {
+    "media": "screen/s-b1.mp4",
+    "start": 3,
+    "gags": [
+     {
+      "kind": "mark",
+      "at": 0.7,
+      "rect": [
+       0.02,
+       0.57,
+       0.96,
+       0.2
+      ]
+     }
+    ]
+   },
+   "puppet": {
+    "moves": [
+     "hop",
+     {
+      "kind": "lean",
+      "r": 6,
+      "at": 0.7,
+      "back": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "seconds": 1.02,
+   "take": "t2",
+   "start": 4.58,
+   "captions": "*風格*要哪一種",
+   "screen": {
+    "media": "screen/s-b2.mp4",
+    "start": 2,
+    "gags": [
+     {
+      "kind": "jolt",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "seconds": 1.76,
+   "take": "t2",
+   "start": 6.17,
+   "captions": "我就是*懶得想*|才找你的啊",
+   "screen": {
+    "media": "screen/s-b3.mp4",
+    "start": 1.5,
+    "gags": [
+     {
+      "kind": "jolt",
+      "at": 0
+     }
+    ]
+   },
+   "puppet": {
+    "moves": [
+     "hop",
+     {
+      "kind": "shake",
+      "at": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "seconds": 2.1,
+   "take": "t3o",
+   "start": 0.12,
+   "captions": "再叫它*配旁白*|變成*影片*",
+   "screen": {
+    "media": "screen/s-c1.mp4",
+    "start": 2,
+    "enter": "left"
+   }
+  },
+  {
+   "id": "s11",
+   "seconds": 2.86,
+   "take": "t3o",
+   "start": 2.76,
+   "captions": "它錄了*十一段*|一段一段*排給我看*",
+   "screen": {
+    "media": "screen/s-c2.mp4",
+    "start": 0
+   },
+   "audio": "audio/v7a-s11.wav",
+   "audioStart": 0
+  },
+  {
+   "id": "s12",
+   "seconds": 1.26,
+   "take": "t3o",
+   "start": 6.58,
+   "captions": "誰要聽*十一段*啦",
+   "screen": {
+    "media": "screen/s-c2.mp4",
+    "start": 3
+   },
+   "puppet": {
+    "moves": [
+     "hop",
+     {
+      "kind": "shake",
+      "at": 0.4
+     }
+    ]
+   },
+   "audio": "audio/v7a-s12.wav",
+   "audioStart": 0
+  },
+  {
+   "id": "s13",
+   "seconds": 1.05,
+   "take": "t4",
+   "start": 0.7,
+   "captions": "好，我*換別家*",
+   "screen": {
+    "media": "screen/s-c2.mp4",
+    "start": 4.6,
+    "gags": [
+     {
+      "kind": "shove",
+      "at": 0.3
+     }
+    ]
+   },
+   "puppet": {
+    "moves": [
+     {
+      "kind": "lunge",
+      "at": 0.22,
+      "dx": 190,
+      "r": 9
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "seconds": 2.42,
+   "take": "t4",
+   "start": 2.17,
+   "captions": "ChatGPT、Claude|連結貼進去",
+   "puppet": {
+    "height": 1400,
+    "x": -22,
+    "bottom": -80,
+    "enter": "left"
+   }
+  },
+  {
+   "id": "s15",
+   "seconds": 2.05,
+   "take": "t4",
+   "start": 5.1,
+   "captions": "它們*沒有真的去看*影片",
+   "puppet": {
+    "height": 1400,
+    "x": -22,
+    "bottom": -80,
+    "moves": [
+     "hop",
+     {
+      "kind": "shake",
+      "at": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "seconds": 2.05,
+   "take": "t5",
+   "start": 0.6,
+   "captions": "Higgsfield|人家是*做影片*的",
+   "puppet": {
+    "height": 1400,
+    "x": -22,
+    "bottom": -80
+   },
+   "audio": "audio/t5-cut.m4a"
+  },
+  {
+   "id": "s17",
+   "seconds": 3.37,
+   "take": "t5",
+   "start": 4.23,
+   "captions": "Manus *最接近*|可是要改影片|得*另外裝*一個 App",
+   "puppet": {
+    "height": 1400,
+    "x": -22,
+    "bottom": -80
+   },
+   "audio": "audio/t5-cut.m4a",
+   "audioStart": 2.65
+  },
+  {
+   "id": "s18",
+   "seconds": 0.75,
+   "take": "t6",
+   "start": 0.5,
+   "captions": "……等一下",
+   "puppet": {
+    "height": 1400,
+    "x": -22,
+    "bottom": -80,
+    "moves": [
+     "shake"
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "seconds": 4.5,
+   "take": "t6",
+   "start": 1.32,
+   "captions": "所以*一條連結*|做到一支*有旁白的影片*|我都*沒離開過*|那個對話框？",
+   "screen": {
+    "media": "screen/s-c3.mp4",
+    "start": 0,
+    "enter": "right"
+   },
+   "puppet": {
+    "enter": "pop",
+    "moves": [
+     {
+      "kind": "lean",
+      "r": 5,
+      "at": 2.6,
+      "back": 1.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "seconds": 3.4,
+   "take": "t7",
+   "start": 1.5,
+   "captions": "",
+   "puppet": {
+    "height": 1880,
+    "x": -26,
+    "bottom": -170,
+    "enter": "pop",
+    "moves": []
+   },
+   "mute": true
+  },
+  {
+   "id": "s22",
+   "seconds": 2.05,
+   "pose": "poses/look-eyebrow.png",
+   "captions": "喔，好啦",
+   "puppet": {
+    "height": 1880,
+    "x": -26,
+    "bottom": -170,
+    "moves": [
+     {
+      "kind": "hop",
+      "at": 0,
+      "h": 30
+     },
+     {
+      "kind": "punch",
+      "at": 0,
+      "s": 1.05
+     }
+    ]
+   },
+   "poseOpen": "poses/look-open.png",
+   "audio": "audio/haola-tts.wav",
+   "audioStart": 0
+  }
+ ],
+ "props": [
+  {
+   "kind": "pile",
+   "label": "旁白 {n}",
+   "count": 11,
+   "from": "s11+0.25",
+   "to": "s12.end",
+   "x": 10,
+   "y": 930,
+   "width": 760,
+   "height": 560,
+   "every": 0.14,
+   "enter": "drop",
+   "exit": "fall"
+  },
+  {
+   "kind": "card",
+   "text": "ChatGPT",
+   "from": "s14+0.15",
+   "to": "s15.end",
+   "x": 70,
+   "y": 150,
+   "tilt": -5,
+   "enter": "drop",
+   "exit": "flick"
+  },
+  {
+   "kind": "card",
+   "text": "Claude",
+   "from": "s14+0.85",
+   "to": "s15.end",
+   "x": 610,
+   "y": 300,
+   "tilt": 4,
+   "enter": "drop",
+   "exit": "flick"
+  },
+  {
+   "kind": "card",
+   "text": "Higgsfield",
+   "from": "s16+0.05",
+   "to": "s16.end",
+   "x": 280,
+   "y": 170,
+   "tilt": -3,
+   "enter": "right",
+   "exit": "flick"
+  },
+  {
+   "kind": "card",
+   "text": "Manus",
+   "from": "s17+0.05",
+   "to": "s17.end",
+   "x": 70,
+   "y": 140,
+   "tilt": 3,
+   "enter": "left",
+   "exit": "fall"
+  },
+  {
+   "kind": "card",
+   "note": true,
+   "text": "最接近",
+   "from": "s17+0.75",
+   "to": "s17.end",
+   "x": 560,
+   "y": 120,
+   "tilt": -8,
+   "enter": "drop",
+   "exit": "fall"
+  },
+  {
+   "kind": "card",
+   "note": true,
+   "text": "要另外裝 App",
+   "from": "s17+2.1",
+   "to": "s17.end",
+   "x": 470,
+   "y": 330,
+   "tilt": 5,
+   "enter": "drop",
+   "exit": "fall"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "sfx/ting.wav",
+   "at": "s22",
+   "gain": 1
+  },
+  {
+   "file": "sfx/sparkle.wav",
+   "at": "end+0.15",
+   "gain": 1
+  }
+ ]
+}

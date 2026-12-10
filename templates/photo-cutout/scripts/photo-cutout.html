@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width={{W}},initial-scale=1">
+  <title>Photo cutout</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: 'PC Sans'; src: url('assets/fonts/Poppins-SemiBold.ttf'); font-weight: 600; }
+    @font-face { font-family: 'PC Sans'; src: url('assets/fonts/Poppins-Bold.ttf'); font-weight: 700; }
+    @font-face { font-family: 'PC Sans'; src: url('assets/fonts/Poppins-ExtraBold.ttf'); font-weight: 800; }
+    /* Chinese falls back to the system PingFang at its heaviest weight; the unicode-range keeps Latin on Poppins. */
+    @font-face { font-family: 'PC CJK'; src: local('PingFangTC-Semibold'), local('PingFangHK-Semibold'), local('PingFangSC-Semibold'), local('PingFang TC Semibold'); font-weight: 100 900; unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF, U+3000-303F; }
+    @font-face { font-family: 'PC JP'; src: local('HiraginoSans-W7'), local('Hiragino Sans W7'), local('HiraKakuProN-W6'); font-weight: 100 900; unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF, U+3000-303F; }
+    :root { --cjk: 'PC CJK'; } :root:lang(ja) { --cjk: 'PC JP'; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; background: {{PAPER}}; }
+    /* Layers: 0 desk · 2 screen card · 4 marks on the card · 6 puppet · 8 props · 20 captions · 30 label */
+    #photo-cutout { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; color: {{INK}}; font-family: var(--cjk), 'PC Sans', sans-serif;
+      background-color: {{PAPER}}; background-image: radial-gradient(rgba(0, 0, 0, .07) 2px, transparent 2.5px); background-size: 44px 44px; }
+    video, img { display: block; }
+    .abs { position: absolute; left: 0; top: 0; }
+
+    /* The product footage sits in a paper card, like a print pinned to the desk. */
+    .screen { position: absolute; z-index: 2; border: 14px solid {{CARD}}; border-radius: 26px; background: #FFFFFF; object-fit: cover; object-position: 50% 0; box-shadow: 0 18px 0 rgba(0, 0, 0, .10), 0 30px 50px rgba(0, 0, 0, .16); transform-origin: 50% 50%; }
+    .screen-flash { position: absolute; z-index: 3; border-radius: 12px; background: #FFFFFF; opacity: 0; }
+    .mark { position: absolute; z-index: 4; border: 9px solid {{MARK}}; border-radius: 50%; transform: rotate(-4deg); }
+    .slot { display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; color: #6A6F7B; font-size: 34px; font-weight: 600; line-height: 1.3; border: 4px dashed #B5BAC6; }
+
+    /* The puppet: a cut-out photograph. The white paper edge is in the picture; the shadow is here. */
+    .puppet { position: absolute; z-index: 6; transform-origin: 30% 100%; filter: drop-shadow(0 14px 0 rgba(0, 0, 0, .13)) drop-shadow(0 26px 30px rgba(0, 0, 0, .18)); }
+    .puppet { object-fit: contain; object-position: 0 100%; }
+    .puppet.slot { background: rgba(255, 255, 255, .5); border-radius: 30px; filter: none; }
+
+    /* Props: name cards and piles of small paper cards. */
+    .prop { position: absolute; z-index: 8; }
+    .card { padding: 22px 44px 26px; border-radius: 12px; background: {{CARD}}; color: {{INK}}; font-family: 'PC Sans', var(--cjk), sans-serif; font-size: 78px; font-weight: 800; line-height: 1.1; white-space: nowrap; box-shadow: 0 10px 0 rgba(0, 0, 0, .12), 0 20px 30px rgba(0, 0, 0, .16); }
+    .card.note { background: {{ACCENT}}; font-size: 46px; font-weight: 700; padding: 14px 28px 18px; }
+    .chip { display: flex; align-items: center; gap: 16px; padding: 16px 26px; border-radius: 16px; background: {{CARD}}; font-family: 'PC Sans', var(--cjk), sans-serif; font-size: 38px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 0 rgba(0, 0, 0, .12), 0 14px 22px rgba(0, 0, 0, .16); }
+    .chip::before { content: ''; width: 44px; height: 44px; border-radius: 50%; background: {{INK}} radial-gradient(circle at 56% 50%, {{CARD}} 0 6px, transparent 7px); flex: none; clip-path: none; }
+
+    /* Captions: a strip of paper with a marker stroke under the key word. */
+    .cap { position: absolute; left: {{CAP_X}}px; z-index: 20; width: {{CAP_W}}px; text-align: center; }
+    .cap-line { display: inline-block; padding: 12px 34px 16px; border-radius: 10px; background: {{CARD}}; color: {{INK}}; font-size: {{CAP_SIZE}}px; font-weight: 800; line-height: 1.12; white-space: nowrap; box-shadow: 0 9px 0 rgba(0, 0, 0, .14), 0 16px 24px rgba(0, 0, 0, .14); }
+    .cap .hl { background: linear-gradient(transparent 58%, {{ACCENT}} 58% 94%, transparent 94%); }
+    .label { position: absolute; right: 28px; top: 28px; z-index: 30; padding: 8px 18px; border-radius: 14px; background: rgba(0, 0, 0, .58); color: #FFFFFF; font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: .02em; }
+
+    .end { position: absolute; left: 0; top: 0; z-index: 25; width: {{W}}px; height: {{H}}px; background-color: {{PAPER}}; background-image: radial-gradient(rgba(0, 0, 0, .07) 2px, transparent 2.5px); background-size: 44px 44px; font-family: 'PC Sans', var(--cjk), sans-serif; }
+    .end-card { position: absolute; left: {{END_X}}px; top: {{END_Y}}px; width: 860px; padding: 70px 40px 64px; border-radius: 30px; background: {{CARD}}; text-align: center; box-shadow: 0 18px 0 rgba(0, 0, 0, .10), 0 30px 50px rgba(0, 0, 0, .16); transform: rotate(-2deg); }
+    .end-brand { display: flex; justify-content: center; align-items: center; gap: 30px; }
+    .end-mark { width: 166px; height: 100px; }
+    .end-name { font-size: 112px; font-weight: 600; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+    .end-url { display: inline-block; margin-top: 40px; padding: 14px 34px; border-radius: 40px; background: {{INK}}; color: #FFFFFF; font-size: 40px; font-weight: 600; }
+    .end-line { display: block; margin-top: 30px; font-family: var(--cjk), 'PC Sans', sans-serif; font-size: 44px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="photo-cutout" data-composition-id="photo-cutout" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+{{STAGE}}
+{{CAPTIONS}}
+{{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    function fitLine(element, maxWidth) {
+      var size = parseFloat(getComputedStyle(element).fontSize);
+      while (size > 24 && element.scrollWidth > maxWidth) { size -= 2; element.style.fontSize = size + 'px'; }
+    }
+    document.querySelectorAll('.cap-line').forEach(function(el) { fitLine(el, {{CAP_FIT}}); });
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true }), fps = plan.fps;
+    // Everything the puppet and the paper props do is stepped at the puppet's frame rate: that is the choppy look.
+    function steps(seconds) { return 'steps(' + Math.max(1, Math.round(seconds * fps)) + ')'; }
+    function from(id, vars, t, d) { vars.duration = d; vars.ease = steps(d); vars.immediateRender = false; tl.from(id, vars, t); }
+    function to(id, vars, t, d) { vars.duration = d; vars.ease = steps(d); tl.to(id, vars, t); }
+    // A held pose that changes on the frame: set, wait, set.
+    function hold(id, frames, t) { frames.forEach(function(f) { tl.set(id, f.vars, t + f.at); }); }
+
+    plan.moves.forEach(function(m) {
+      var id = '#' + m.id, t = m.t, d = m.d;
+      if (m.kind === 'enter-pop') from(id, { y: {{POP_Y}} }, t, 0.38);
+      else if (m.kind === 'enter-left') from(id, { x: -{{SIDE_X}}, rotation: -14 }, t, 0.38);
+      else if (m.kind === 'enter-right') from(id, { x: {{SIDE_X}}, rotation: 14 }, t, 0.38);
+      else if (m.kind === 'enter-drop') from(id, { y: -{{DROP_Y}}, rotation: 10 }, t, 0.38);
+      else if (m.kind === 'enter-flip') from(id, { scaleX: 0.05 }, t, 0.25);
+      else if (m.kind === 'exit-sink') to(id, { y: {{SINK_Y}} }, t, 0.38);
+      else if (m.kind === 'exit-flick') to(id, { x: m.dx || {{FLICK_X}}, y: -500, rotation: 70 }, t, 0.38);
+      else if (m.kind === 'exit-fall') to(id, { y: {{FALL_Y}}, rotation: m.r || 50 }, t, 0.5);
+      else if (m.kind === 'hop') { to(id, { y: '-=' + (m.h || 46) }, t, 0.125); to(id, { y: '+=' + (m.h || 46) }, t + 0.125, 0.125); }
+      else if (m.kind === 'bob') { for (var k = 0, at = t; at < t + d - 0.3; k++, at += 0.375) tl.set(id, { rotation: (m.r0 || 0) + (k % 2 ? -1.6 : 1.6) }, at); tl.set(id, { rotation: m.r0 || 0 }, t + d - 0.02); }
+      else if (m.kind === 'shake') hold(id, [-18, 16, -12, 10, -6, 0].map(function(x, i) { return { at: i * 0.0625, vars: { x: (m.x0 || 0) + x } }; }), t);
+      else if (m.kind === 'lean') { to(id, { rotation: m.r, x: '+=' + (m.dx || 0) }, t, 0.25); if (m.back) to(id, { rotation: m.r0 || 0, x: '-=' + (m.dx || 0) }, t + m.back, 0.25); }
+      else if (m.kind === 'lunge') { to(id, { x: '+=' + (m.dx || 150), rotation: m.r || 10 }, t, 0.125); to(id, { x: '-=' + (m.dx || 150), rotation: m.r0 || 0 }, t + 0.375, 0.25); }
+      else if (m.kind === 'flash') hold(id, [1, 0, 0.9, 0].map(function(o, i) { return { at: i * 0.11, vars: { opacity: o } }; }), t);
+      else if (m.kind === 'shove') to(id, { x: m.dx || 1250, y: -260, rotation: m.r || 26 }, t, 0.38);
+      else if (m.kind === 'jolt') hold(id, [{ at: 0, vars: { rotation: (m.r0 || 0) + 3, x: 14 } }, { at: 0.125, vars: { rotation: (m.r0 || 0) - 2, x: -8 } }, { at: 0.25, vars: { rotation: m.r0 || 0, x: 0 } }], t);
+      else if (m.kind === 'mark') tl.fromTo(id, { clipPath: 'polygon(50% 50%, 50% 0, 50% 0, 50% 0, 50% 0, 50% 0)' }, { clipPath: 'polygon(50% 50%, 50% -40%, 140% -40%, 140% 140%, -40% 140%, -40% -40%)', duration: 0.38, ease: steps(0.38) }, t);
+      else if (m.kind === 'pop') from(id, { scale: 0.3, opacity: 0 }, t, 0.2);
+      else if (m.kind === 'punch') to(id, { scale: m.s || 1.12 }, t, 0.125);
+      else if (m.kind === 'set') tl.set(id, m.vars, t);
+    });
+    plan.beats.forEach(function(b) { from('#' + b.id + ' .cap-line', { scale: 0.7, y: 20, rotation: b.r * 2 }, b.t, 0.19); });
+    tl.set('#photo-cutout', { opacity: 1 }, plan.duration);
+    window.__timelines['photo-cutout'] = tl;
+  </script>
+</body>
+</html>
