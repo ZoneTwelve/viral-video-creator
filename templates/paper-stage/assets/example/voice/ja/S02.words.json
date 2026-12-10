@@ -1,0 +1,102 @@
+[
+ {
+  "text": "yu",
+  "start": 0.16,
+  "end": 0.416
+ },
+ {
+  "text": "chu",
+  "start": 0.416,
+  "end": 0.672
+ },
+ {
+  "text": "bu",
+  "start": 0.672,
+  "end": 0.8
+ },
+ {
+  "text": "no",
+  "start": 0.8,
+  "end": 0.88
+ },
+ {
+  "text": "ri",
+  "start": 0.88,
+  "end": 0.987
+ },
+ {
+  "text": "ku",
+  "start": 1.093,
+  "end": 1.2
+ },
+ {
+  "text": "o",
+  "start": 1.2,
+  "end": 1.28
+ },
+ {
+  "text": "ha",
+  "start": 1.28,
+  "end": 1.36
+ },
+ {
+  "text": "ta",
+  "start": 1.44,
+  "end": 1.76
+ },
+ {
+  "text": "ra",
+  "start": 1.76,
+  "end": 2.08
+ },
+ {
+  "text": "ka",
+  "start": 2.24,
+  "end": 2.347
+ },
+ {
+  "text": "te",
+  "start": 2.453,
+  "end": 2.56
+ },
+ {
+  "text": "ni",
+  "start": 2.56,
+  "end": 2.72
+ },
+ {
+  "text": "ki",
+  "start": 2.72,
+  "end": 2.88
+ },
+ {
+  "text": "ji",
+  "start": 2.88,
+  "end": 3.04
+ },
+ {
+  "text": "ni",
+  "start": 3.04,
+  "end": 3.2
+ },
+ {
+  "text": "shi",
+  "start": 3.2,
+  "end": 3.36
+ },
+ {
+  "text": "cha",
+  "start": 3.36,
+  "end": 3.48
+ },
+ {
+  "text": "u",
+  "start": 3.48,
+  "end": 3.6
+ },
+ {
+  "text": "no",
+  "start": 3.6,
+  "end": 3.734
+ }
+]

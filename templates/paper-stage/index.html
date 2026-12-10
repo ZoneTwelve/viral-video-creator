@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080,height=1920,initial-scale=1">
+<title>Paper Stage</title>
+<link rel="preload" as="image" href="assets/example/art/count.png">
+<link rel="preload" as="image" href="assets/example/art/count-talk.png">
+<link rel="preload" as="image" href="assets/example/art/cross.png">
+<link rel="preload" as="image" href="assets/example/art/cross-talk.png">
+<link rel="preload" as="image" href="assets/example/art/deflate.png">
+<link rel="preload" as="image" href="assets/example/art/deflate-talk.png">
+<link rel="preload" as="image" href="assets/example/art/desk-blink.png">
+<link rel="preload" as="image" href="assets/example/art/desk-brow.png">
+<link rel="preload" as="image" href="assets/example/art/desk-down.png">
+<link rel="preload" as="image" href="assets/example/art/desk-down-talk.png">
+<link rel="preload" as="image" href="assets/example/art/desk-ready.png">
+<link rel="preload" as="image" href="assets/example/art/desk-turn.png">
+<link rel="preload" as="image" href="assets/example/art/duck.png">
+<link rel="preload" as="image" href="assets/example/art/duck-talk.png">
+<link rel="preload" as="image" href="assets/example/art/facepalm.png">
+<link rel="preload" as="image" href="assets/example/art/facepalm-talk.png">
+<link rel="preload" as="image" href="assets/example/art/file-gold.png">
+<link rel="preload" as="image" href="assets/example/art/file-neutral.png">
+<link rel="preload" as="image" href="assets/example/art/flat.png">
+<link rel="preload" as="image" href="assets/example/art/flat-talk.png">
+<link rel="preload" as="image" href="assets/example/art/flick.png">
+<link rel="preload" as="image" href="assets/example/art/flick-talk.png">
+<link rel="preload" as="image" href="assets/example/art/mouth-open.png">
+<link rel="preload" as="image" href="assets/example/art/mouth-round.png">
+<link rel="preload" as="image" href="assets/example/art/mouth-small.png">
+<link rel="preload" as="image" href="assets/example/art/name-paper.png">
+<link rel="preload" as="image" href="assets/example/art/paper.webp">
+<link rel="preload" as="image" href="assets/example/art/peek-left.png">
+<link rel="preload" as="image" href="assets/example/art/peek-left-talk.png">
+<link rel="preload" as="image" href="assets/example/art/peek-top.png">
+<link rel="preload" as="image" href="assets/example/art/peek-top-talk.png">
+<link rel="preload" as="image" href="assets/example/art/point-left.png">
+<link rel="preload" as="image" href="assets/example/art/point-left-talk.png">
+<link rel="preload" as="image" href="assets/example/art/point-right.png">
+<link rel="preload" as="image" href="assets/example/art/point-right-talk.png">
+<link rel="preload" as="image" href="assets/example/art/push.png">
+<link rel="preload" as="image" href="assets/example/art/push-talk.png">
+<link rel="preload" as="image" href="assets/example/art/real-frame.png">
+<link rel="preload" as="image" href="assets/example/art/spark.png">
+<link rel="preload" as="image" href="assets/example/art/squint.png">
+<link rel="preload" as="image" href="assets/example/art/squint-talk.png">
+<link rel="preload" as="image" href="assets/example/art/stomp.png">
+<link rel="preload" as="image" href="assets/example/art/stomp-talk.png">
+<link rel="preload" as="image" href="assets/example/art/thought.png">
+<link rel="preload" as="image" href="assets/example/art/throw-up.png">
+<link rel="preload" as="image" href="assets/example/art/throw-up-talk.png">
+<link rel="preload" as="image" href="assets/example/art/walk-hop.png">
+<link rel="preload" as="image" href="assets/example/art/walk-hop-talk.png">
+<link rel="preload" as="image" href="assets/example/art/walk-land.png">
+<link rel="preload" as="image" href="assets/example/art/walk-land-talk.png">
+<link rel="preload" as="image" href="assets/example/art/walk-step.png">
+<link rel="preload" as="image" href="assets/example/art/walk-step-talk.png">
+<link rel="preload" as="image" href="assets/example/art/youmind.png">
+<style>
+@font-face { font-family:"Paper Sans"; src:url("assets/fonts/NotoSansTC.ttf"); font-style:normal; font-weight:100 900; font-display:block }
+* { box-sizing:border-box }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#fbf7ec; font-family:"Paper Sans",sans-serif }
+.stage { width:1080px; height:1920px; position:relative; overflow:hidden; isolation:isolate }
+.screen { position:absolute; display:block; z-index:1; max-width:none; max-height:none }
+.ink { position:absolute; inset:0; z-index:2; pointer-events:none; width:1080px; height:1920px }
+</style>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/stage.js"></script>
+<script src="assets/build/plan.js"></script>
+</head>
+<body>
+<div id="paper-stage" class="stage" data-composition-id="paper-stage" data-width="1080" data-height="1920" data-start="0" data-duration="58.4">
+  <video id="media-link" class="screen clip" src="assets/example/screen/link-article.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="3.1" data-duration="3.7" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-capture" class="screen clip" src="assets/example/screen/capture.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="6.8" data-duration="2.5" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-flash" class="screen clip" src="assets/example/screen/flash.mp4" style="left:-18.6207px;top:-39.3103px;width:1117.2414px;height:1986.2069px" data-start="9.3" data-duration="3.5" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-outline" class="screen clip" src="assets/example/screen/outline.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="12.8" data-duration="3.6" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-style" class="screen clip" src="assets/example/screen/style.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="16.4" data-duration="4" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-eleven" class="screen clip" src="assets/example/screen/eleven.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="20.4" data-duration="3.7" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-buried" class="screen clip" src="assets/example/screen/eleven.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="24.1" data-duration="2.1" data-media-start="3.8" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <video id="media-realize" class="screen clip" src="assets/example/screen/same-chat.mp4" style="left:-18.6207px;top:-26.8966px;width:1117.2414px;height:1986.2069px" data-start="42.7" data-duration="6.5" data-media-start="0" data-track-index="1" preload="auto" muted playsinline data-layout-allow-overflow></video>
+  <canvas id="ink" class="ink clip" width="1080" height="1920" data-start="0" data-duration="58.4" data-track-index="2" data-layout-allow-overflow></canvas>
+  <audio id="mix" class="clip" src="assets/build/mix.wav" data-start="0" data-duration="58.4" data-track-index="3" data-volume="1" preload="auto"></audio>
+</div>
+<script>
+const plan = window.paperStagePlan;
+const context = document.querySelector('#ink').getContext('2d');
+const images = {};
+const clock = { time: 0 };
+let lastFrame = -1;
+function drawAt(force = false) {
+  const frame = Math.min(plan.frames - 1, Math.floor((clock.time + 0.00001) * plan.paperFps));
+  if (!force && frame === lastFrame) return;
+  lastFrame = frame;
+  const time = frame / plan.paperFps;
+  const scene = plan.scenes.findLast(shot => shot.start <= time + 0.00001);
+  PaperStage.draw(context, scene, time - scene.start, plan, images);
+}
+const timeline = gsap.timeline({ paused: true });
+timeline.to(clock, {time: plan.duration, duration: plan.duration, ease: 'none', onUpdate: drawAt}, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines['paper-stage'] = timeline;
+window.__paperStageReady = Promise.all([
+  document.fonts.load('760 65px "Paper Sans"'),
+  ...Object.entries(plan.art).map(([name, source]) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => { images[name] = image; resolve(); };
+    image.onerror = () => reject(new Error('Could not load ' + source));
+    image.src = source;
+  }))
+]).then(() => drawAt(true));
+drawAt(true);
+</script>
+</body>
+</html>

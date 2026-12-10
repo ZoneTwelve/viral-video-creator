@@ -1,0 +1,127 @@
+[
+ {
+  "text": "su",
+  "start": 0.0,
+  "end": 0.12
+ },
+ {
+  "text": "ta",
+  "start": 0.12,
+  "end": 0.24
+ },
+ {
+  "text": "i",
+  "start": 0.24,
+  "end": 0.36
+ },
+ {
+  "text": "ru",
+  "start": 0.36,
+  "end": 0.48
+ },
+ {
+  "text": "ma",
+  "start": 0.48,
+  "end": 0.6
+ },
+ {
+  "text": "de",
+  "start": 0.6,
+  "end": 0.72
+ },
+ {
+  "text": "ki",
+  "start": 0.72,
+  "end": 0.84
+ },
+ {
+  "text": "i",
+  "start": 0.84,
+  "end": 0.96
+ },
+ {
+  "text": "te",
+  "start": 0.96,
+  "end": 1.04
+ },
+ {
+  "text": "ku",
+  "start": 1.04,
+  "end": 1.16
+ },
+ {
+  "text": "ru",
+  "start": 1.16,
+  "end": 1.28
+ },
+ {
+  "text": "shi",
+  "start": 1.28,
+  "end": 1.6
+ },
+ {
+  "text": "ko",
+  "start": 1.76,
+  "end": 1.867
+ },
+ {
+  "text": "chi",
+  "start": 1.973,
+  "end": 2.08
+ },
+ {
+  "text": "ha",
+  "start": 2.08,
+  "end": 2.16
+ },
+ {
+  "text": "ra",
+  "start": 2.16,
+  "end": 2.293
+ },
+ {
+  "text": "ku",
+  "start": 2.293,
+  "end": 2.427
+ },
+ {
+  "text": "shi",
+  "start": 2.427,
+  "end": 2.56
+ },
+ {
+  "text": "ta",
+  "start": 2.56,
+  "end": 2.68
+ },
+ {
+  "text": "i",
+  "start": 2.68,
+  "end": 2.8
+ },
+ {
+  "text": "da",
+  "start": 2.8,
+  "end": 2.92
+ },
+ {
+  "text": "ke",
+  "start": 2.92,
+  "end": 3.04
+ },
+ {
+  "text": "na",
+  "start": 3.04,
+  "end": 3.12
+ },
+ {
+  "text": "no",
+  "start": 3.12,
+  "end": 3.28
+ },
+ {
+  "text": "ni",
+  "start": 3.28,
+  "end": 3.6
+ }
+]

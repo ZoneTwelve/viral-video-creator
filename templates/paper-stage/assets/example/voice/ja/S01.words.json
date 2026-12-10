@@ -1,0 +1,77 @@
+[
+ {
+  "text": "ne",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "e",
+  "start": 0.16,
+  "end": 0.32
+ },
+ {
+  "text": "yu",
+  "start": 0.32,
+  "end": 0.453
+ },
+ {
+  "text": "ma",
+  "start": 0.587,
+  "end": 0.72
+ },
+ {
+  "text": "i",
+  "start": 0.72,
+  "end": 0.853
+ },
+ {
+  "text": "do",
+  "start": 0.987,
+  "end": 1.12
+ },
+ {
+  "text": "ni",
+  "start": 1.12,
+  "end": 1.2
+ },
+ {
+  "text": "mo",
+  "start": 1.2,
+  "end": 1.333
+ },
+ {
+  "text": "ku",
+  "start": 1.467,
+  "end": 1.6
+ },
+ {
+  "text": "ga",
+  "start": 1.6,
+  "end": 1.76
+ },
+ {
+  "text": "a",
+  "start": 1.76,
+  "end": 1.88
+ },
+ {
+  "text": "ru",
+  "start": 1.88,
+  "end": 2.0
+ },
+ {
+  "text": "da",
+  "start": 2.0,
+  "end": 2.16
+ },
+ {
+  "text": "ke",
+  "start": 2.16,
+  "end": 2.4
+ },
+ {
+  "text": "do",
+  "start": 2.4,
+  "end": 2.64
+ }
+]

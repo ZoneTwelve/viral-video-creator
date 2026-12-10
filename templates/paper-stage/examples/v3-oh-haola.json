@@ -1,0 +1,2470 @@
+{
+  "language": "zh-TW",
+  "font": "assets/fonts/NotoSansTC.ttf",
+  "theme": {
+    "paper": "#fbf7ec",
+    "captionPaper": "#fffaf0",
+    "ink": "#1c312e",
+    "accent": "#f6d267",
+    "label": ""
+  },
+  "art": {
+    "count": "assets/example/art/count.png",
+    "count-talk": "assets/example/art/count-talk.png",
+    "cross": "assets/example/art/cross.png",
+    "cross-talk": "assets/example/art/cross-talk.png",
+    "deflate": "assets/example/art/deflate.png",
+    "deflate-talk": "assets/example/art/deflate-talk.png",
+    "desk-blink": "assets/example/art/desk-blink.png",
+    "desk-brow": "assets/example/art/desk-brow.png",
+    "desk-down": "assets/example/art/desk-down.png",
+    "desk-down-talk": "assets/example/art/desk-down-talk.png",
+    "desk-ready": "assets/example/art/desk-ready.png",
+    "desk-turn": "assets/example/art/desk-turn.png",
+    "duck": "assets/example/art/duck.png",
+    "duck-talk": "assets/example/art/duck-talk.png",
+    "facepalm": "assets/example/art/facepalm.png",
+    "facepalm-talk": "assets/example/art/facepalm-talk.png",
+    "file-gold": "assets/example/art/file-gold.png",
+    "file-neutral": "assets/example/art/file-neutral.png",
+    "flat": "assets/example/art/flat.png",
+    "flat-talk": "assets/example/art/flat-talk.png",
+    "flick": "assets/example/art/flick.png",
+    "flick-talk": "assets/example/art/flick-talk.png",
+    "mouth-open": "assets/example/art/mouth-open.png",
+    "mouth-round": "assets/example/art/mouth-round.png",
+    "mouth-small": "assets/example/art/mouth-small.png",
+    "name-paper": "assets/example/art/name-paper.png",
+    "paper": "assets/example/art/paper.webp",
+    "peek-left": "assets/example/art/peek-left.png",
+    "peek-left-talk": "assets/example/art/peek-left-talk.png",
+    "peek-top": "assets/example/art/peek-top.png",
+    "peek-top-talk": "assets/example/art/peek-top-talk.png",
+    "point-left": "assets/example/art/point-left.png",
+    "point-left-talk": "assets/example/art/point-left-talk.png",
+    "point-right": "assets/example/art/point-right.png",
+    "point-right-talk": "assets/example/art/point-right-talk.png",
+    "push": "assets/example/art/push.png",
+    "push-talk": "assets/example/art/push-talk.png",
+    "real-frame": "assets/example/art/real-frame.png",
+    "spark": "assets/example/art/spark.png",
+    "squint": "assets/example/art/squint.png",
+    "squint-talk": "assets/example/art/squint-talk.png",
+    "stomp": "assets/example/art/stomp.png",
+    "stomp-talk": "assets/example/art/stomp-talk.png",
+    "thought": "assets/example/art/thought.png",
+    "throw-up": "assets/example/art/throw-up.png",
+    "throw-up-talk": "assets/example/art/throw-up-talk.png",
+    "walk-hop": "assets/example/art/walk-hop.png",
+    "walk-hop-talk": "assets/example/art/walk-hop-talk.png",
+    "walk-land": "assets/example/art/walk-land.png",
+    "walk-land-talk": "assets/example/art/walk-land-talk.png",
+    "walk-step": "assets/example/art/walk-step.png",
+    "walk-step-talk": "assets/example/art/walk-step-talk.png",
+    "youmind": "assets/example/art/youmind.png"
+  },
+  "mouthCels": [
+    "mouth-small",
+    "mouth-open",
+    "mouth-round"
+  ],
+  "poses": {
+    "stomp": {
+      "art": "stomp",
+      "talk": "stomp-talk",
+      "mouth": [
+        0.30657,
+        0.32919,
+        0.06837,
+        0.02717,
+        0
+      ],
+      "headFraction": 0.368
+    },
+    "throw-up": {
+      "art": "throw-up",
+      "talk": "throw-up-talk",
+      "mouth": [
+        0.42063,
+        0.22717,
+        0.06,
+        0.02396,
+        20
+      ],
+      "headFraction": 0.28651
+    },
+    "point-left": {
+      "art": "point-left",
+      "talk": "point-left-talk",
+      "mouth": [
+        0.36837,
+        0.31011,
+        0.04677,
+        0.02893,
+        6
+      ],
+      "headFraction": 0.33716
+    },
+    "point-right": {
+      "art": "point-right",
+      "talk": "point-right-talk",
+      "mouth": [
+        0.49803,
+        0.30165,
+        0.05519,
+        0.02917,
+        -6
+      ],
+      "headFraction": 0.34003
+    },
+    "cross": {
+      "art": "cross",
+      "talk": "cross-talk",
+      "mouth": [
+        0.51537,
+        0.239,
+        0.08773,
+        0.02426,
+        -18
+      ],
+      "headFraction": 0.28273
+    },
+    "facepalm": {
+      "art": "facepalm",
+      "talk": "facepalm-talk",
+      "mouth": [
+        0.3694,
+        0.33765,
+        0.07184,
+        0.02807,
+        -10
+      ],
+      "headFraction": 0.38479
+    },
+    "push": {
+      "art": "push",
+      "talk": "push-talk",
+      "mouth": [
+        0.32557,
+        0.3105,
+        0.05098,
+        0.02744,
+        -3
+      ],
+      "headFraction": 0.31979
+    },
+    "duck": {
+      "art": "duck",
+      "talk": "duck-talk",
+      "mouth": [
+        0.4383,
+        0.37873,
+        0.05432,
+        0.03544,
+        12
+      ],
+      "headFraction": 0.41309
+    },
+    "flat": {
+      "art": "flat",
+      "talk": "flat-talk",
+      "mouth": [
+        0.27301,
+        0.86467,
+        0.03867,
+        0.06198,
+        3
+      ],
+      "headFraction": 0.85015
+    },
+    "peek-left": {
+      "art": "peek-left",
+      "talk": "peek-left-talk",
+      "mouth": [
+        0.57095,
+        0.60919,
+        0.12434,
+        0.06025,
+        18
+      ],
+      "headFraction": 0.71973
+    },
+    "peek-top": {
+      "art": "peek-top",
+      "talk": "peek-top-talk",
+      "mouth": [
+        0.43928,
+        0.74628,
+        0.05853,
+        0.04737,
+        0
+      ],
+      "headFraction": 0.76643
+    },
+    "count": {
+      "art": "count",
+      "talk": "count-talk",
+      "mouth": [
+        0.49077,
+        0.20727,
+        0.07345,
+        0.02083,
+        6
+      ],
+      "headFraction": 0.2428
+    },
+    "flick": {
+      "art": "flick",
+      "talk": "flick-talk",
+      "mouth": [
+        0.39859,
+        0.20217,
+        0.06595,
+        0.021,
+        -14
+      ],
+      "headFraction": 0.24471
+    },
+    "squint": {
+      "art": "squint",
+      "talk": "squint-talk",
+      "mouth": [
+        0.80571,
+        0.29861,
+        0.04047,
+        0.02008,
+        -3
+      ],
+      "headFraction": 0.32486
+    },
+    "deflate": {
+      "art": "deflate",
+      "talk": "deflate-talk",
+      "mouth": [
+        0.34963,
+        0.26618,
+        0.08444,
+        0.01697,
+        -10
+      ],
+      "headFraction": 0.27462
+    },
+    "walk-step": {
+      "art": "walk-step",
+      "talk": "walk-step-talk",
+      "mouth": [
+        0.5967,
+        0.22792,
+        0.07069,
+        0.02231,
+        -3
+      ],
+      "headFraction": 0.26003
+    },
+    "walk-hop": {
+      "art": "walk-hop",
+      "talk": "walk-hop-talk",
+      "mouth": [
+        0.65768,
+        0.20607,
+        0.09338,
+        0.02157,
+        -4
+      ],
+      "headFraction": 0.2514
+    },
+    "walk-land": {
+      "art": "walk-land",
+      "talk": "walk-land-talk",
+      "mouth": [
+        0.67068,
+        0.22514,
+        0.07263,
+        0.02306,
+        -5
+      ],
+      "headFraction": 0.26871
+    },
+    "desk-down": {
+      "art": "desk-down",
+      "talk": "desk-down-talk",
+      "mouth": [
+        0.59701,
+        0.44287,
+        0.03867,
+        0.0348,
+        5
+      ],
+      "headFraction": 0.50432
+    },
+    "desk-blink": {
+      "art": "desk-blink"
+    },
+    "desk-turn": {
+      "art": "desk-turn"
+    },
+    "desk-ready": {
+      "art": "desk-ready"
+    },
+    "desk-brow": {
+      "art": "desk-brow"
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "mode": "plain",
+      "figure": {
+        "pose": "stomp",
+        "x": 522,
+        "y": 1740,
+        "h": 1149,
+        "headH": 423,
+        "motion": [
+          {
+            "at": 0,
+            "x": -35,
+            "y": -84,
+            "rotation": -4,
+            "scale": 0.97
+          },
+          {
+            "at": 0.274,
+            "x": -30,
+            "y": -49,
+            "rotation": -4,
+            "scale": 1.02
+          },
+          {
+            "at": 0.5421,
+            "x": 14,
+            "y": 27,
+            "rotation": 4,
+            "scale": 1
+          },
+          {
+            "at": 0.6538,
+            "x": -13,
+            "y": -10,
+            "rotation": -2,
+            "scale": 1.02
+          },
+          {
+            "at": 0.8102,
+            "x": 0,
+            "y": 11,
+            "rotation": 0.5,
+            "scale": 1
+          },
+          {
+            "at": 1.6814,
+            "x": 0,
+            "y": 11,
+            "rotation": 0.5,
+            "scale": 1
+          },
+          {
+            "at": 1.9048,
+            "x": 12,
+            "y": -74,
+            "rotation": -3,
+            "scale": 1.045
+          },
+          {
+            "at": 2.2399,
+            "x": 0,
+            "y": -7,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 2.7537,
+            "x": 0,
+            "y": 3,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 1.8266,
+            "pose": "throw-up",
+            "x": 540,
+            "y": 1755,
+            "headH": 368
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.14,
+          "text": "欸，我要抱怨 *YouMind*"
+        }
+      ],
+      "props": [
+        {
+          "art": "spark",
+          "x": 776,
+          "y": 1514,
+          "w": 156,
+          "motion": [
+            {
+              "at": 0,
+              "x": -12,
+              "y": -16,
+              "rotation": -20,
+              "scale": 0.3
+            },
+            {
+              "at": 0.201,
+              "x": 12,
+              "y": 14,
+              "rotation": -12,
+              "scale": 1.08
+            },
+            {
+              "at": 0.4579,
+              "x": 30,
+              "y": 25,
+              "rotation": -16,
+              "scale": 0.79
+            }
+          ],
+          "rotation": 44,
+          "from": 0.4416,
+          "until": 1.1341
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.5421,
+          "kind": "thump",
+          "gain": 0.66
+        },
+        {
+          "at": 1.849,
+          "kind": "flick",
+          "gain": 0.72
+        }
+      ],
+      "tail": 0.23,
+      "previewAt": 0.9107,
+      "background": "paper",
+      "say": "欸，我要抱怨 YouMind。",
+      "voice": {
+        "src": "assets/example/voice/hook.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/hook.words.json"
+      },
+      "seconds": 3.1
+    },
+    {
+      "id": "link",
+      "mode": "product",
+      "figure": {
+        "pose": "walk-step",
+        "x": 470,
+        "y": 1482,
+        "h": 638,
+        "headH": 166,
+        "motion": [
+          {
+            "at": 0,
+            "x": -373,
+            "y": 90,
+            "rotation": -8,
+            "scale": 0.98
+          },
+          {
+            "at": 0.1711,
+            "x": -215,
+            "y": -9,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 0.3568,
+            "x": -126,
+            "y": 6,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.6232,
+            "x": 20,
+            "y": -25,
+            "rotation": -4,
+            "scale": 1.02
+          },
+          {
+            "at": 0.833,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.2689,
+            "x": 3,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.4492,
+            "x": 23,
+            "y": -13,
+            "rotation": 4,
+            "scale": 1.02
+          },
+          {
+            "at": 1.7058,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 0.1227,
+            "pose": "walk-hop",
+            "x": 470,
+            "y": 1482,
+            "headH": 166
+          },
+          {
+            "at": 0.3003,
+            "pose": "walk-land",
+            "x": 470,
+            "y": 1482,
+            "headH": 166
+          },
+          {
+            "at": 0.4617,
+            "pose": "point-right",
+            "x": 531,
+            "y": 1510,
+            "headH": 192
+          },
+          {
+            "at": 1.4196,
+            "pose": "point-left",
+            "x": 757,
+            "y": 1557,
+            "headH": 183
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.11,
+          "text": "貼個 *YouTube 連結*"
+        },
+        {
+          "at": 1.39,
+          "text": "它就自己*寫成文章*"
+        }
+      ],
+      "pageTurn": 0.22,
+      "tail": 0.14,
+      "previewAt": 2.1302,
+      "captionY": 1535,
+      "labelAt": [
+        60,
+        205
+      ],
+      "sound": [
+        {
+          "at": 0.4859,
+          "kind": "tap",
+          "gain": 0.55
+        },
+        {
+          "at": 1.4196,
+          "kind": "flick",
+          "gain": 0.55
+        }
+      ],
+      "media": {
+        "src": "assets/example/screen/v2-link-article.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ]
+      },
+      "say": "貼個 YouTube 連結，它就自己寫成文章。",
+      "voice": {
+        "src": "assets/example/voice/v2-link.wav",
+        "delay": 0.12,
+        "gain": 0.8923,
+        "words": "assets/example/voice/v2-link.words.json"
+      },
+      "seconds": 2.9
+    },
+    {
+      "id": "capture",
+      "mode": "product",
+      "figure": {
+        "pose": "push",
+        "x": 750,
+        "y": 1501,
+        "h": 660,
+        "headH": 211,
+        "motion": [
+          {
+            "at": 0,
+            "x": 59,
+            "y": 1,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.3162,
+            "x": 53,
+            "y": 2,
+            "rotation": 1,
+            "scale": 1
+          },
+          {
+            "at": 0.6841,
+            "x": -61,
+            "y": 10,
+            "rotation": -7,
+            "scale": 1.015
+          },
+          {
+            "at": 1.0402,
+            "x": -106,
+            "y": 11,
+            "rotation": -3,
+            "scale": 0.986
+          },
+          {
+            "at": 1.4912,
+            "x": -43,
+            "y": 0,
+            "rotation": 1,
+            "scale": 1
+          },
+          {
+            "at": 1.9066,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.15,
+          "text": "還跑進影片*幫我截圖*"
+        }
+      ],
+      "previewAt": 0.7316,
+      "labelAt": [
+        60,
+        193
+      ],
+      "props": [
+        {
+          "art": "real-frame",
+          "x": 354,
+          "y": 1158,
+          "w": 415,
+          "motion": [
+            {
+              "at": 0,
+              "x": 25,
+              "y": 5,
+              "rotation": 2,
+              "scale": 0.86
+            },
+            {
+              "at": 0.4348,
+              "x": 30,
+              "y": 8,
+              "rotation": -5,
+              "scale": 1
+            },
+            {
+              "at": 0.7553,
+              "x": -51,
+              "y": -26,
+              "rotation": -12,
+              "scale": 1
+            },
+            {
+              "at": 1.1351,
+              "x": -230,
+              "y": -156,
+              "rotation": -31,
+              "scale": 0.94
+            },
+            {
+              "at": 1.4793,
+              "x": -554,
+              "y": -310,
+              "rotation": -51,
+              "scale": 0.9
+            }
+          ],
+          "rotation": -5,
+          "border": 13,
+          "behind": true
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.6722,
+          "kind": "flick",
+          "gain": 1.05
+        }
+      ],
+      "tail": 0.12,
+      "media": {
+        "src": "assets/example/screen/capture.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ]
+      },
+      "say": "還跑進影片幫我截圖。",
+      "voice": {
+        "src": "assets/example/voice/capture.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/capture.words.json"
+      },
+      "seconds": 2.5
+    },
+    {
+      "id": "flash",
+      "mode": "product",
+      "figure": {
+        "pose": "squint",
+        "x": 728,
+        "y": 1515,
+        "h": 591,
+        "headH": 192,
+        "motion": [
+          {
+            "at": 0,
+            "x": 77,
+            "y": 20,
+            "rotation": 5,
+            "scale": 1
+          },
+          {
+            "at": 0.7415,
+            "x": -21,
+            "y": -13,
+            "rotation": -3,
+            "scale": 1.05
+          },
+          {
+            "at": 1.1477,
+            "x": 7,
+            "y": -1,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.8568,
+            "x": 0,
+            "y": 13,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 2.1649,
+            "x": -48,
+            "y": 30,
+            "rotation": -8,
+            "scale": 1
+          },
+          {
+            "at": 2.5187,
+            "x": 10,
+            "y": 0,
+            "rotation": 3,
+            "scale": 1
+          },
+          {
+            "at": 2.9066,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 2.1307,
+            "pose": "facepalm",
+            "x": 714,
+            "y": 1521,
+            "headH": 178
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.36,
+          "text": "它還*提醒我*"
+        },
+        {
+          "at": 1.64,
+          "text": "螢幕可能會*閃一下*"
+        }
+      ],
+      "captionY": 1548,
+      "previewAt": 2.4844,
+      "labelAt": [
+        60,
+        179
+      ],
+      "props": [
+        {
+          "art": "spark",
+          "x": 827,
+          "y": 1001,
+          "w": 174,
+          "motion": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotation": -7,
+              "scale": 0.44
+            },
+            {
+              "at": 0.2168,
+              "x": 7,
+              "y": -25,
+              "rotation": 3,
+              "scale": 1.05
+            },
+            {
+              "at": 0.5478,
+              "x": 18,
+              "y": -36,
+              "rotation": 10,
+              "scale": 0.87
+            },
+            {
+              "at": 0.8216,
+              "x": 25,
+              "y": -50,
+              "rotation": 15,
+              "scale": 0.45
+            }
+          ],
+          "rotation": 15,
+          "from": 1.8682,
+          "until": 2.8496
+        }
+      ],
+      "sound": [
+        {
+          "at": 2.1421,
+          "kind": "tap",
+          "gain": 0.55
+        }
+      ],
+      "tail": 0.15,
+      "media": {
+        "src": "assets/example/screen/flash.mp4",
+        "crop": [
+          18,
+          38,
+          1044,
+          1856
+        ]
+      },
+      "say": "它還提醒我，螢幕可能會閃一下。",
+      "voice": {
+        "src": "assets/example/voice/flash.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/flash.words.json"
+      },
+      "seconds": 3.5
+    },
+    {
+      "id": "outline",
+      "mode": "product",
+      "figure": {
+        "pose": "peek-left",
+        "x": 53,
+        "y": 1176,
+        "h": 239,
+        "headH": 172,
+        "motion": [
+          {
+            "at": 0,
+            "x": -121,
+            "y": 9,
+            "rotation": -6,
+            "scale": 0.92
+          },
+          {
+            "at": 0.627,
+            "x": 23,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.8687,
+            "x": -8,
+            "y": 0,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 1.2474,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.6778,
+            "x": 23,
+            "y": 3,
+            "rotation": 1,
+            "scale": 1
+          },
+          {
+            "at": 1.9266,
+            "x": -94,
+            "y": -18,
+            "rotation": -5,
+            "scale": 1.04
+          },
+          {
+            "at": 2.3223,
+            "x": -52,
+            "y": -8,
+            "rotation": -3,
+            "scale": 1.01
+          },
+          {
+            "at": 3.012,
+            "x": -10,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 1.5939,
+            "pose": "point-left",
+            "x": 843,
+            "y": 1771,
+            "headH": 177
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.49,
+          "text": "叫它做*簡報*"
+        },
+        {
+          "at": 1.61,
+          "text": "它先問我*大綱對不對*"
+        }
+      ],
+      "captionY": 1164,
+      "pageTurn": 0.25,
+      "previewAt": 2.4467,
+      "sound": [
+        {
+          "at": 1.757,
+          "kind": "tap",
+          "gain": 0.72
+        }
+      ],
+      "tail": 0.14,
+      "media": {
+        "src": "assets/example/screen/outline.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ]
+      },
+      "say": "叫它做簡報，它先問我大綱對不對。",
+      "voice": {
+        "src": "assets/example/voice/outline.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/outline.words.json"
+      },
+      "seconds": 3.6
+    },
+    {
+      "id": "style",
+      "mode": "product",
+      "figure": {
+        "pose": "throw-up",
+        "x": 723,
+        "y": 1684,
+        "h": 614,
+        "headH": 176,
+        "motion": [
+          {
+            "at": 0,
+            "x": 50,
+            "y": 48,
+            "rotation": 6,
+            "scale": 0.94
+          },
+          {
+            "at": 0.2948,
+            "x": 3,
+            "y": -26,
+            "rotation": -7,
+            "scale": 1.04
+          },
+          {
+            "at": 0.7613,
+            "x": 0,
+            "y": 0,
+            "rotation": 1,
+            "scale": 1
+          },
+          {
+            "at": 1.3791,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.6829,
+            "x": 12,
+            "y": -8,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 2.1768,
+            "x": 28,
+            "y": 3,
+            "rotation": -2,
+            "scale": 0.98
+          },
+          {
+            "at": 2.7414,
+            "x": 41,
+            "y": 6,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 1.5858,
+            "pose": "cross",
+            "x": 766,
+            "y": 1740,
+            "headH": 188
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.2,
+          "text": "*還問我風格*"
+        },
+        {
+          "at": 1.48,
+          "text": "我只是想*省點力*嘛！"
+        }
+      ],
+      "captionY": 1540,
+      "previewAt": 1.19,
+      "props": [
+        {
+          "art": "spark",
+          "x": 900,
+          "y": 997,
+          "w": 115,
+          "motion": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "rotation": 7,
+              "scale": 0.44
+            },
+            {
+              "at": 0.2521,
+              "x": 18,
+              "y": -42,
+              "rotation": 19,
+              "scale": 1
+            },
+            {
+              "at": 0.7691,
+              "x": 21,
+              "y": -45,
+              "rotation": 12,
+              "scale": 0.92
+            }
+          ],
+          "from": 0.3327,
+          "until": 1.4422
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.6605,
+          "kind": "tap",
+          "gain": 0.4
+        }
+      ],
+      "tail": 0.21,
+      "media": {
+        "src": "assets/example/screen/style.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ]
+      },
+      "say": "還問我風格。我只是想省點力嘛！",
+      "voice": {
+        "src": "assets/example/voice/v2-style.wav",
+        "delay": 0.12,
+        "gain": 1.0617,
+        "words": "assets/example/voice/v2-style.words.json"
+      },
+      "seconds": 3.2
+    },
+    {
+      "id": "eleven",
+      "mode": "product",
+      "figure": {
+        "pose": "throw-up",
+        "x": 744,
+        "y": 1584,
+        "h": 632,
+        "headH": 181,
+        "motion": [
+          {
+            "at": 0,
+            "x": 97,
+            "y": 49,
+            "rotation": 7,
+            "scale": 0.94
+          },
+          {
+            "at": 0.77,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.23,
+            "x": -43,
+            "y": 4,
+            "rotation": -3,
+            "scale": 1
+          },
+          {
+            "at": 1.84,
+            "x": 0,
+            "y": -27,
+            "rotation": 3,
+            "scale": 1.02
+          },
+          {
+            "at": 2.1995,
+            "x": 5,
+            "y": 13,
+            "rotation": -7,
+            "scale": 1.02
+          },
+          {
+            "at": 2.539,
+            "x": -3,
+            "y": 7,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 3.0648,
+            "x": 7,
+            "y": 2,
+            "rotation": 1,
+            "scale": 1
+          },
+          {
+            "at": 3.3495,
+            "x": 0,
+            "y": 10,
+            "rotation": -2,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 2.101,
+            "pose": "duck",
+            "x": 735,
+            "y": 1545,
+            "headH": 183
+          },
+          {
+            "at": 3.3276,
+            "pose": "flat",
+            "x": 727,
+            "y": 1498,
+            "headH": 161
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.58,
+          "text": "叫它配個*旁白*"
+        },
+        {
+          "at": 1.86,
+          "text": "它給我排了*十一個音檔*"
+        }
+      ],
+      "pageTurn": 0.2,
+      "captionY": 1550,
+      "previewAt": 2.8457,
+      "fallingFiles": {
+        "art": [
+          "file-gold",
+          "file-neutral"
+        ],
+        "count": 11,
+        "x": 690,
+        "y": 1371,
+        "w": 222,
+        "gap": 0.1083,
+        "from": 1.73
+      },
+      "sound": [
+        {
+          "at": 2.0681,
+          "kind": "flick",
+          "gain": 1
+        },
+        {
+          "at": 2.4624,
+          "kind": "tap",
+          "gain": 0.59
+        },
+        {
+          "at": 2.7362,
+          "kind": "tap",
+          "gain": 0.66
+        },
+        {
+          "at": 3.0757,
+          "kind": "tap",
+          "gain": 0.77
+        },
+        {
+          "at": 3.3495,
+          "kind": "thump",
+          "gain": 0.79
+        }
+      ],
+      "tail": 0.12,
+      "media": {
+        "src": "assets/example/screen/eleven.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ]
+      },
+      "say": "叫它配個旁白，它給我排了十一個音檔。",
+      "voice": {
+        "src": "assets/example/voice/eleven.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/eleven.words.json"
+      },
+      "seconds": 3.7
+    },
+    {
+      "id": "buried",
+      "mode": "product",
+      "figure": {
+        "pose": "flat",
+        "x": 727,
+        "y": 1498,
+        "h": 189,
+        "headH": 161,
+        "motion": [
+          {
+            "at": 0,
+            "x": 0,
+            "y": 11,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 0.2899,
+            "x": 62,
+            "y": -29,
+            "rotation": 5,
+            "scale": 1.04
+          },
+          {
+            "at": 0.5844,
+            "x": 13,
+            "y": 0,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 0.9878,
+            "x": -9,
+            "y": -15,
+            "rotation": -5,
+            "scale": 1
+          },
+          {
+            "at": 1.3585,
+            "x": 13,
+            "y": 4,
+            "rotation": 4,
+            "scale": 1.03
+          },
+          {
+            "at": 1.8601,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 0.4753,
+            "pose": "peek-top",
+            "x": 845,
+            "y": 1306,
+            "headH": 172
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.17,
+          "text": "誰要*一個一個聽*啦"
+        }
+      ],
+      "fallingFiles": {
+        "art": [
+          "file-gold",
+          "file-neutral"
+        ],
+        "count": 11,
+        "x": 690,
+        "y": 1371,
+        "w": 222,
+        "gap": 0.1,
+        "from": -3
+      },
+      "previewAt": 1.0205,
+      "captionY": 1550,
+      "sound": [
+        {
+          "at": 0.5298,
+          "kind": "flick",
+          "gain": 0.7
+        }
+      ],
+      "tail": 0.22,
+      "media": {
+        "src": "assets/example/screen/eleven.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ],
+        "at": 3.8
+      },
+      "say": "誰要一個一個聽啦。",
+      "voice": {
+        "src": "assets/example/voice/buried.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/buried.words.json"
+      },
+      "seconds": 2.1
+    },
+    {
+      "id": "switch",
+      "mode": "plain",
+      "figure": {
+        "pose": "walk-step",
+        "x": 378,
+        "y": 1761,
+        "h": 1211,
+        "headH": 315,
+        "motion": [
+          {
+            "at": 0,
+            "x": -314,
+            "y": 51,
+            "rotation": -4,
+            "scale": 0.97
+          },
+          {
+            "at": 0.7808,
+            "x": -243,
+            "y": -16,
+            "rotation": -1,
+            "scale": 1.02
+          },
+          {
+            "at": 0.9575,
+            "x": -145,
+            "y": 6,
+            "rotation": 1,
+            "scale": 1
+          },
+          {
+            "at": 1.1959,
+            "x": -23,
+            "y": 2,
+            "rotation": 3,
+            "scale": 1
+          },
+          {
+            "at": 1.3726,
+            "x": 66,
+            "y": -26,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 1.5668,
+            "x": 111,
+            "y": -8,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 1.7524,
+            "x": 120,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 0.7102,
+            "pose": "walk-hop",
+            "x": 378,
+            "y": 1761,
+            "headH": 315
+          },
+          {
+            "at": 0.9044,
+            "pose": "walk-land",
+            "x": 378,
+            "y": 1761,
+            "headH": 315
+          },
+          {
+            "at": 1.0987,
+            "pose": "walk-step",
+            "x": 378,
+            "y": 1761,
+            "headH": 315
+          },
+          {
+            "at": 1.2401,
+            "pose": "walk-hop",
+            "x": 378,
+            "y": 1761,
+            "headH": 315
+          },
+          {
+            "at": 1.4344,
+            "pose": "walk-land",
+            "x": 378,
+            "y": 1761,
+            "headH": 315
+          },
+          {
+            "at": 1.6287,
+            "pose": "flick",
+            "x": 494,
+            "y": 1804,
+            "headH": 304
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.11,
+          "text": "好，我*換別家*"
+        }
+      ],
+      "pageTurn": 0.28,
+      "props": [
+        {
+          "art": "name-paper",
+          "x": 824,
+          "y": 774,
+          "w": 238,
+          "motion": [
+            {
+              "at": 0,
+              "x": -91,
+              "y": 74,
+              "rotation": -17,
+              "scale": 0.92
+            },
+            {
+              "at": 0.1413,
+              "x": 0,
+              "y": -13,
+              "rotation": 12,
+              "scale": 1.03
+            },
+            {
+              "at": 0.2649,
+              "x": 89,
+              "y": -60,
+              "rotation": 29,
+              "scale": 1
+            },
+            {
+              "at": 0.5741,
+              "x": 283,
+              "y": -135,
+              "rotation": 30,
+              "scale": 0.86
+            }
+          ],
+          "rotation": 9,
+          "h": 103,
+          "from": 1.7524
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.9575,
+          "kind": "tap",
+          "gain": 0.47
+        },
+        {
+          "at": 1.3195,
+          "kind": "tap",
+          "gain": 0.42
+        },
+        {
+          "at": 1.8054,
+          "kind": "flick",
+          "gain": 0.72
+        }
+      ],
+      "tail": 0.13,
+      "previewAt": 1.876,
+      "background": "paper",
+      "say": "好，我換別家。",
+      "voice": {
+        "src": "assets/example/voice/v2-switch.wav",
+        "delay": 0.12,
+        "gain": 1.0556,
+        "words": "assets/example/voice/v2-switch.words.json"
+      },
+      "seconds": 2.3
+    },
+    {
+      "id": "chat",
+      "mode": "plain",
+      "figure": {
+        "pose": "count",
+        "x": 426,
+        "y": 1793,
+        "h": 1590,
+        "headH": 386,
+        "motion": [
+          {
+            "at": 0,
+            "x": -55,
+            "y": 40,
+            "rotation": -5,
+            "scale": 0.93
+          },
+          {
+            "at": 0.8917,
+            "x": 13,
+            "y": -10,
+            "rotation": 2,
+            "scale": 1.02
+          },
+          {
+            "at": 1.1124,
+            "x": -26,
+            "y": 2,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 1.409,
+            "x": 12,
+            "y": -8,
+            "rotation": 3,
+            "scale": 1
+          },
+          {
+            "at": 1.6986,
+            "x": 0,
+            "y": 4,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.9885,
+            "x": -25,
+            "y": 78,
+            "rotation": -5,
+            "scale": 1.035
+          },
+          {
+            "at": 2.2504,
+            "x": 4,
+            "y": 0,
+            "rotation": 3,
+            "scale": 1
+          },
+          {
+            "at": 2.8227,
+            "x": 20,
+            "y": 14,
+            "rotation": -2,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 1.9193,
+            "pose": "facepalm",
+            "x": 493,
+            "y": 1683,
+            "headH": 409
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.74,
+          "text": "*ChatGPT*、*Claude*"
+        },
+        {
+          "at": 1.94,
+          "text": "我要的是影片裡\n*那張原圖*欸"
+        }
+      ],
+      "props": [
+        {
+          "art": "name-paper",
+          "x": 354,
+          "y": 453,
+          "w": 375,
+          "motion": [
+            {
+              "at": 0,
+              "x": -490,
+              "y": -440,
+              "rotation": 18,
+              "scale": 0.96
+            },
+            {
+              "at": 0.2379,
+              "x": 0,
+              "y": 12,
+              "rotation": -6,
+              "scale": 1
+            },
+            {
+              "at": 0.3276,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            },
+            {
+              "at": 0.5483,
+              "x": 0,
+              "y": 20,
+              "rotation": -4,
+              "scale": 1
+            },
+            {
+              "at": 0.7138,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            }
+          ],
+          "text": "ChatGPT",
+          "fontSize": 63,
+          "rotation": -8,
+          "h": 155,
+          "from": 0.6262
+        },
+        {
+          "art": "name-paper",
+          "x": 754,
+          "y": 557,
+          "w": 324,
+          "motion": [
+            {
+              "at": 0,
+              "x": 230,
+              "y": -440,
+              "rotation": 18,
+              "scale": 0.96
+            },
+            {
+              "at": 0.1379,
+              "x": 0,
+              "y": 12,
+              "rotation": -6,
+              "scale": 1
+            },
+            {
+              "at": 0.2275,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            },
+            {
+              "at": 0.4482,
+              "x": 0,
+              "y": 11,
+              "rotation": -4,
+              "scale": 1
+            },
+            {
+              "at": 0.6138,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            }
+          ],
+          "text": "Claude",
+          "fontSize": 63,
+          "rotation": 8,
+          "h": 155,
+          "from": 1.2228
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.8641,
+          "kind": "tap",
+          "gain": 0.65
+        },
+        {
+          "at": 1.3538,
+          "kind": "tap",
+          "gain": 0.56
+        },
+        {
+          "at": 1.9788,
+          "kind": "thump",
+          "gain": 0.35
+        }
+      ],
+      "tail": 0.2,
+      "previewAt": 2.3862,
+      "background": "paper",
+      "say": "ChatGPT、Claude，我要的是影片裡那張原圖欸。",
+      "voice": {
+        "src": "assets/example/voice/chat.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/chat.words.json"
+      },
+      "seconds": 4.2
+    },
+    {
+      "id": "higgs",
+      "mode": "plain",
+      "figure": {
+        "pose": "point-right",
+        "x": 494,
+        "y": 1732,
+        "h": 953,
+        "headH": 324,
+        "motion": [
+          {
+            "at": 0,
+            "x": -97,
+            "y": 32,
+            "rotation": -6,
+            "scale": 0.96
+          },
+          {
+            "at": 0.9158,
+            "x": 17,
+            "y": -10,
+            "rotation": 0,
+            "scale": 1.04
+          },
+          {
+            "at": 1.3815,
+            "x": 0,
+            "y": -11,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 1.9153,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 2.6291,
+            "x": -14,
+            "y": 14,
+            "rotation": 5,
+            "scale": 1
+          },
+          {
+            "at": 2.8609,
+            "x": -23,
+            "y": -30,
+            "rotation": -3,
+            "scale": 1.03
+          },
+          {
+            "at": 3.3155,
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 2.6559,
+            "pose": "throw-up",
+            "x": 480,
+            "y": 1757,
+            "headH": 324
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.7,
+          "text": "*Higgsfield* 很會拍片"
+        },
+        {
+          "at": 2.54,
+          "text": "可是，我的*簡報*呢？"
+        }
+      ],
+      "props": [
+        {
+          "art": "name-paper",
+          "x": 712,
+          "y": 623,
+          "w": 419,
+          "motion": [
+            {
+              "at": 0,
+              "x": 370,
+              "y": -280,
+              "rotation": 18,
+              "scale": 0.96
+            },
+            {
+              "at": 0.3546,
+              "x": 0,
+              "y": 12,
+              "rotation": -6,
+              "scale": 1
+            },
+            {
+              "at": 0.5022,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            },
+            {
+              "at": 0.8657,
+              "x": 0,
+              "y": 38,
+              "rotation": -4,
+              "scale": 1
+            },
+            {
+              "at": 1.1383,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            }
+          ],
+          "text": "Higgsfield",
+          "fontSize": 70,
+          "rotation": 7,
+          "h": 155,
+          "from": 0.5385
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.8931,
+          "kind": "tap",
+          "gain": 0.7
+        },
+        {
+          "at": 2.6826,
+          "kind": "flick",
+          "gain": 0.52
+        }
+      ],
+      "tail": 0.16,
+      "previewAt": 1.6654,
+      "background": "paper",
+      "say": "Higgsfield 很會拍片。可是，我的簡報呢？",
+      "voice": {
+        "src": "assets/example/voice/higgs.wav",
+        "delay": 0.12,
+        "gain": 1,
+        "words": "assets/example/voice/higgs.words.json"
+      },
+      "seconds": 4.1
+    },
+    {
+      "id": "manus",
+      "mode": "plain",
+      "figure": {
+        "pose": "cross",
+        "x": 492,
+        "y": 1765,
+        "h": 1238,
+        "headH": 350,
+        "motion": [
+          {
+            "at": 0,
+            "x": -92,
+            "y": 36,
+            "rotation": -6,
+            "scale": 0.95
+          },
+          {
+            "at": 0.4039,
+            "x": 0,
+            "y": -9,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 1.0129,
+            "x": -9,
+            "y": 1,
+            "rotation": -3,
+            "scale": 1
+          },
+          {
+            "at": 1.5283,
+            "x": -3,
+            "y": 6,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.868,
+            "x": 6,
+            "y": -32,
+            "rotation": -10,
+            "scale": 1.05
+          },
+          {
+            "at": 2.1978,
+            "x": -19,
+            "y": -17,
+            "rotation": 6,
+            "scale": 1.03
+          },
+          {
+            "at": 2.6107,
+            "x": 8,
+            "y": -8,
+            "rotation": 2,
+            "scale": 1
+          },
+          {
+            "at": 3.2197,
+            "x": 0,
+            "y": 9,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 3.8364,
+            "x": 5,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 1.868,
+            "pose": "flick",
+            "x": 461,
+            "y": 1790,
+            "headH": 318
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.11,
+          "text": "*Manus* 也會做影片"
+        },
+        {
+          "at": 1.95,
+          "text": "要拉*時間軸*"
+        },
+        {
+          "at": 3.23,
+          "text": "得開*桌面版*"
+        }
+      ],
+      "props": [
+        {
+          "art": "name-paper",
+          "x": 842,
+          "y": 618,
+          "w": 349,
+          "motion": [
+            {
+              "at": 0,
+              "x": -62,
+              "y": -310,
+              "rotation": -20,
+              "scale": 0.92
+            },
+            {
+              "at": 0.4155,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            },
+            {
+              "at": 1.704,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scale": 1
+            },
+            {
+              "at": 1.868,
+              "x": -69,
+              "y": 291,
+              "rotation": -5,
+              "scale": 1
+            },
+            {
+              "at": 2.1048,
+              "x": 89,
+              "y": -172,
+              "rotation": 18,
+              "scale": 1.07
+            },
+            {
+              "at": 2.4455,
+              "x": 280,
+              "y": -372,
+              "rotation": 48,
+              "scale": 0.85
+            },
+            {
+              "at": 2.7552,
+              "x": 533,
+              "y": -461,
+              "rotation": 61,
+              "scale": 0.71
+            }
+          ],
+          "rotation": -5,
+          "h": 142,
+          "text": "Manus",
+          "fontSize": 72,
+          "behind": true
+        }
+      ],
+      "sound": [
+        {
+          "at": 0.439,
+          "kind": "tap",
+          "gain": 0.68
+        },
+        {
+          "at": 1.9603,
+          "kind": "flick",
+          "gain": 1
+        }
+      ],
+      "tail": 0.21,
+      "previewAt": 1.6688,
+      "background": "paper",
+      "say": "Manus 也會做影片。要拉時間軸，得開桌面版。",
+      "voice": {
+        "src": "assets/example/voice/v2-manus.wav",
+        "delay": 0.12,
+        "gain": 0.9594,
+        "words": "assets/example/voice/v2-manus.words.json"
+      },
+      "seconds": 4.6
+    },
+    {
+      "id": "wait",
+      "mode": "plain",
+      "figure": {
+        "pose": "deflate",
+        "x": 540,
+        "y": 1773,
+        "h": 1362,
+        "headH": 374,
+        "motion": [
+          {
+            "at": 0,
+            "x": 6,
+            "y": -54,
+            "rotation": 6,
+            "scale": 1.03
+          },
+          {
+            "at": 0.5877,
+            "x": -17,
+            "y": 30,
+            "rotation": -4,
+            "scale": 0.97
+          },
+          {
+            "at": 0.8022,
+            "x": 0,
+            "y": 4,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 1.1336,
+            "x": 1,
+            "y": 7,
+            "rotation": -3,
+            "scale": 0.98
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.21,
+          "text": "……等一下"
+        }
+      ],
+      "tail": 0.56,
+      "previewAt": 0.8672,
+      "props": [
+        {
+          "art": "thought",
+          "x": 752,
+          "y": 685,
+          "w": 197,
+          "motion": [
+            {
+              "at": 0,
+              "x": -17,
+              "y": 39,
+              "rotation": -5,
+              "scale": 0.63
+            },
+            {
+              "at": 0.2145,
+              "x": 0,
+              "y": 0,
+              "rotation": 4,
+              "scale": 1
+            },
+            {
+              "at": 0.4159,
+              "x": -4,
+              "y": 2,
+              "rotation": -1,
+              "scale": 1
+            }
+          ],
+          "from": 0.6332
+        }
+      ],
+      "background": "paper",
+      "say": "等一下。",
+      "voice": {
+        "src": "assets/example/voice/v2-wait.wav",
+        "delay": 0.22,
+        "gain": 0.7244,
+        "words": "assets/example/voice/v2-wait.words.json"
+      },
+      "seconds": 1.4
+    },
+    {
+      "id": "realize",
+      "mode": "product",
+      "figure": {
+        "pose": "squint",
+        "x": 686,
+        "y": 1639,
+        "h": 597,
+        "headH": 194,
+        "motion": [
+          {
+            "at": 0,
+            "x": 112,
+            "y": 74,
+            "rotation": 12,
+            "scale": 0.91
+          },
+          {
+            "at": 0.58,
+            "x": -30,
+            "y": -22,
+            "rotation": -4,
+            "scale": 1.04
+          },
+          {
+            "at": 0.9719,
+            "x": -12,
+            "y": -8,
+            "rotation": -2,
+            "scale": 1
+          },
+          {
+            "at": 1.5648,
+            "x": 0,
+            "y": 7,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 1.7286,
+            "x": 17,
+            "y": -1,
+            "rotation": 3,
+            "scale": 1
+          },
+          {
+            "at": 2.2722,
+            "x": -10,
+            "y": -6,
+            "rotation": -4,
+            "scale": 1.015
+          },
+          {
+            "at": 2.5669,
+            "x": 12,
+            "y": 0,
+            "rotation": 0,
+            "scale": 1
+          },
+          {
+            "at": 3.0967,
+            "x": -22,
+            "y": -6,
+            "rotation": 1,
+            "scale": 1.015
+          },
+          {
+            "at": 3.6683,
+            "x": 25,
+            "y": 9,
+            "rotation": -4,
+            "scale": 1.01
+          },
+          {
+            "at": 4.1146,
+            "x": 0,
+            "y": 2,
+            "rotation": 0,
+            "scale": 1
+          }
+        ],
+        "frames": [
+          {
+            "at": 1.6499,
+            "pose": "point-right",
+            "x": 421,
+            "y": 1654,
+            "headH": 166
+          },
+          {
+            "at": 2.5669,
+            "pose": "point-right",
+            "x": 318,
+            "y": 1680,
+            "headH": 183
+          },
+          {
+            "at": 3.7779,
+            "pose": "cross",
+            "x": 217,
+            "y": 1650,
+            "headH": 191
+          }
+        ]
+      },
+      "captions": [
+        {
+          "at": 0.1,
+          "text": "所以我從*一條連結*"
+        },
+        {
+          "at": 1.46,
+          "text": "做到*有旁白的影片*"
+        },
+        {
+          "at": 2.58,
+          "text": "根本沒離開過\n*那個對話框*？"
+        }
+      ],
+      "captionY": 1476,
+      "tail": 0.28,
+      "pageTurn": 0.23,
+      "sound": [
+        {
+          "at": 1.6237,
+          "kind": "flick",
+          "gain": 0.4
+        },
+        {
+          "at": 2.5603,
+          "kind": "flick",
+          "gain": 0.44
+        }
+      ],
+      "previewAt": 3.3551,
+      "media": {
+        "src": "assets/example/screen/v2-same-chat.mp4",
+        "crop": [
+          18,
+          26,
+          1044,
+          1856
+        ]
+      },
+      "say": "所以我從一條連結做到有旁白的影片，根本沒離開過那個對話框？",
+      "voice": {
+        "src": "assets/example/voice/v2-realize.wav",
+        "delay": 0.14,
+        "gain": 0.8928,
+        "words": "assets/example/voice/v2-realize.words.json"
+      },
+      "seconds": 4.6
+    },
+    {
+      "id": "fine",
+      "mode": "plain",
+      "figure": {
+        "pose": "desk-down",
+        "x": 462,
+        "y": 1549,
+        "h": 1020
+      },
+      "captions": [
+        {
+          "at": 0.29,
+          "text": "喔，好啦"
+        }
+      ],
+      "tail": 0.38,
+      "captionY": 1658,
+      "captionSize": 65,
+      "previewAt": 0.53,
+      "background": "paper",
+      "say": "喔，好辣。",
+      "voice": {
+        "src": "assets/example/voice/v3-fine.wav",
+        "delay": 0.21,
+        "gain": 0.8396,
+        "words": "assets/example/voice/v3-fine.words.json"
+      },
+      "seconds": 1.5
+    },
+    {
+      "id": "the-look",
+      "mode": "plain",
+      "figure": {
+        "pose": "desk-down",
+        "x": 462,
+        "y": 1549,
+        "h": 1020,
+        "frames": [
+          {
+            "at": 0.99,
+            "pose": "desk-blink"
+          },
+          {
+            "at": 1.18,
+            "pose": "desk-turn"
+          },
+          {
+            "at": 1.56,
+            "pose": "desk-ready"
+          },
+          {
+            "at": 2.19,
+            "pose": "desk-brow"
+          }
+        ]
+      },
+      "captions": [],
+      "seconds": 5,
+      "previewAt": 3.63,
+      "background": "paper"
+    }
+  ],
+  "endCard": {
+    "name": "YouMind",
+    "url": "youmind.com",
+    "logo": "youmind",
+    "background": "paper",
+    "seconds": 2.2
+  }
+}

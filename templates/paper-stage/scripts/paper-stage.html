@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width={{WIDTH}},height={{HEIGHT}},initial-scale=1">
+<title>Paper Stage</title>
+{{PRELOAD}}
+<style>
+@font-face { font-family:"Paper Sans"; src:url("{{FONT}}"); font-style:normal; font-weight:100 900; font-display:block }
+* { box-sizing:border-box }
+html,body { margin:0; width:{{WIDTH}}px; height:{{HEIGHT}}px; overflow:hidden; background:{{PAPER}}; font-family:"Paper Sans",sans-serif }
+.stage { width:{{WIDTH}}px; height:{{HEIGHT}}px; position:relative; overflow:hidden; isolation:isolate }
+.screen { position:absolute; display:block; z-index:1; max-width:none; max-height:none }
+.ink { position:absolute; inset:0; z-index:2; pointer-events:none; width:{{WIDTH}}px; height:{{HEIGHT}}px }
+</style>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/stage.js"></script>
+<script src="assets/build/plan.js"></script>
+</head>
+<body>
+<div id="paper-stage" class="stage" data-composition-id="paper-stage" data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-start="0" data-duration="{{DURATION}}">
+{{VIDEOS}}
+  <canvas id="ink" class="ink clip" width="{{WIDTH}}" height="{{HEIGHT}}" data-start="0" data-duration="{{DURATION}}" data-track-index="2" data-layout-allow-overflow></canvas>
+  <audio id="mix" class="clip" src="assets/build/mix.wav" data-start="0" data-duration="{{DURATION}}" data-track-index="3" data-volume="1" preload="auto"></audio>
+</div>
+<script>
+const plan = window.paperStagePlan;
+const context = document.querySelector('#ink').getContext('2d');
+const images = {};
+const clock = { time: 0 };
+let lastFrame = -1;
+function drawAt(force = false) {
+  const frame = Math.min(plan.frames - 1, Math.floor((clock.time + 0.00001) * plan.paperFps));
+  if (!force && frame === lastFrame) return;
+  lastFrame = frame;
+  const time = frame / plan.paperFps;
+  const scene = plan.scenes.findLast(shot => shot.start <= time + 0.00001);
+  PaperStage.draw(context, scene, time - scene.start, plan, images);
+}
+const timeline = gsap.timeline({ paused: true });
+timeline.to(clock, {time: plan.duration, duration: plan.duration, ease: 'none', onUpdate: drawAt}, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines['paper-stage'] = timeline;
+window.__paperStageReady = Promise.all([
+  document.fonts.load('760 65px "Paper Sans"'),
+  ...Object.entries(plan.art).map(([name, source]) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => { images[name] = image; resolve(); };
+    image.onerror = () => reject(new Error('Could not load ' + source));
+    image.src = source;
+  }))
+]).then(() => drawAt(true));
+drawAt(true);
+</script>
+</body>
+</html>
