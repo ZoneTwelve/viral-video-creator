@@ -1,0 +1,45 @@
+{
+  "language": "zh-CN",
+  "colors": {
+    "dark": "#141414",
+    "light": "#F7F7F7",
+    "accent": "#214FFD"
+  },
+  "brand": "YouMind",
+  "logo": {
+    "wordmark": "assets/brand/youmind-logo.svg"
+  },
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1
+  },
+  "before": {
+    "hook": [
+      "做一份 PPT",
+      "还在这样"
+    ],
+    "pains": [
+      "翻十个标签页",
+      "复制粘贴",
+      "找不到出处",
+      "调格式",
+      "改到半夜",
+      "再来一遍"
+    ]
+  },
+  "drop": {
+    "line": "换个做法。"
+  },
+  "shots": [
+    { "title": "基于资料提问", "caption": "回答带着出处", "image": "assets/sample/card-02.jpg" },
+    { "title": "选中就改", "caption": "批注直接改进文稿", "image": "assets/sample/card-04.jpg" },
+    { "title": "打开连接器", "caption": "社交媒体", "image": "assets/sample/card-07.jpg" },
+    { "title": "按周排程", "caption": "到点自己跑", "image": "assets/sample/card-08.jpg" },
+    { "title": "成稿归档", "caption": "文档和幻灯片", "image": "assets/sample/card-09.jpg" },
+    { "title": "定稿 PPT", "caption": "直接能讲", "image": "assets/sample/card-10.jpg" }
+  ],
+  "sign": {
+    "tagline": "为学习和创作而生的 AI 工作室",
+    "url": "youmind.com"
+  }
+}

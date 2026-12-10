@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Beat drop</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/vendor/noto-sans-sc/noto-sans-sc.css">
+  <style>
+    @font-face { font-family: 'Reel'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --dark: #141414; --light: #F7F7F7; --blue: #214FFD; --f: 'Reel', 'Noto Sans SC', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--dark); }
+    #beat-drop { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--dark); font-family: var(--f); font-weight: 600; letter-spacing: -.04em; }
+    .dark { --ground: var(--dark); --ink: var(--light); --soft: #8B8893; --dot: var(--blue); }
+    .light { --ground: var(--light); --ink: var(--dark); --soft: #77747F; --dot: var(--blue); }
+    .accent { --ground: var(--blue); --ink: #FFFFFF; --soft: rgba(255, 255, 255, .82); --dot: #FFFFFF; }
+    .scene, .layer { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); }
+    .layer { opacity: 0; }
+    #title { opacity: 1; }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .sq { display: inline-block; width: .17em; height: .17em; margin-left: .05em; background: var(--dot); }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+    .t { white-space: nowrap; line-height: 1.1; }
+
+    /* Before the drop: a hook and a pile of small troubles, in greys. */
+    #mess { position: absolute; inset: 0; }
+    .hook { position: absolute; left: 120px; top: 260px; }
+    .hook .t { opacity: 0; transform-origin: 0 50%; }
+    #hook-dot { opacity: 0; }
+    .tag { position: absolute; padding: .32em .56em; border-radius: 14px; white-space: nowrap; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; opacity: 0; }
+    .g0 { background: #2B2A31; color: #D9D6DE; } .g1 { background: #D9D6DE; color: #141414; } .g2 { background: transparent; color: #A9A6B1; box-shadow: inset 0 0 0 3px #55525C; }
+    #dot { position: absolute; left: 512px; top: 932px; width: 56px; height: 56px; background: var(--blue); opacity: 0; }
+
+    .title-mark { position: absolute; left: 0; right: 0; top: 800px; display: grid; place-items: center; }
+    .title-mark .name { font-weight: 800; }
+    .title-line { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; font-size: 56px; font-weight: 500; letter-spacing: -.03em; color: var(--soft); opacity: 0; }
+    #flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
+
+    .no { position: absolute; left: 124px; top: 250px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--soft); }
+    .no b { color: var(--ink); font-weight: 600; }
+    .head { position: absolute; left: 120px; top: 320px; }
+    .card { position: absolute; left: 60px; top: 640px; width: 960px; height: 640px; border-radius: 20px; overflow: hidden; background: #FFFFFF; color: #0D0B10; box-shadow: 0 0 0 2px rgba(120, 116, 128, .22); }
+    .card .pic { width: 100%; height: 100%; background: center / cover no-repeat; }
+    .skel { height: 100%; padding: 40px 44px; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 40px; margin-bottom: 30px; }
+    .skel i { display: block; height: 18px; margin-bottom: 20px; border-radius: 9px; background: #E4E1EA; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--blue) 22%, #FFFFFF); }
+    .cap { position: absolute; left: 120px; top: 1360px; font-size: 60px; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; color: var(--soft); opacity: 0; }
+    .steps { position: absolute; left: 120px; top: 1600px; display: flex; gap: 14px; }
+    .steps i { width: 26px; height: 26px; background: var(--soft); opacity: .35; }
+    .steps i.on { background: var(--blue); opacity: 1; }
+
+    .sign { position: absolute; left: 120px; top: 820px; display: flex; align-items: flex-end; gap: 22px; }
+    .sign .name { font-weight: 800; }
+    #sign-dot { width: 56px; height: 56px; margin-bottom: 14px; background: var(--blue); opacity: 0; }
+    .sign-tag { position: absolute; left: 124px; top: 990px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; opacity: 0; }
+    .sign-tag small { display: block; font-size: 40px; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <div id="beat-drop" data-composition-id="beat-drop" data-start="0" data-duration="9.4" data-width="1080" data-height="1920">
+<div id="before" class="clip scene dark" data-start="0" data-duration="4.086" data-track-index="1"><span id="mess"><span class="hook"><span class="t" id="hook0" style="font-size:150px">做一份 PPT</span><span class="t" id="hook1" style="font-size:150px">还在这样<i class="sq" id="hook-dot"></i></span></span><span class="tag g0" id="pain0" style="left:120px;top:900px;font-size:64px">翻十个标签页</span><span class="tag g1" id="pain1" style="left:470px;top:1010px;font-size:64px">复制粘贴</span><span class="tag g2" id="pain2" style="left:170px;top:1130px;font-size:64px">找不到出处</span><span class="tag g0" id="pain3" style="left:500px;top:1245px;font-size:64px">调格式</span><span class="tag g1" id="pain4" style="left:130px;top:1360px;font-size:64px">改到半夜</span><span class="tag g2" id="pain5" style="left:440px;top:1475px;font-size:64px">再来一遍</span></span><span id="dot"></span></div>
+<div id="after" class="clip scene accent" data-start="4.086" data-duration="5.314" data-track-index="1"><span class="layer accent" id="title"><span class="title-mark"><span id="title-mark" class="logo" style="width:760px;height:129px;-webkit-mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;);mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;)"></span></span><span class="title-line" id="title-line">换个做法。</span><span id="flash"></span></span><span class="layer light" id="shot0"><span class="no"><b>01</b> / 06</span><span class="t head" style="font-size:144px">基于资料提问<i class="sq"></i></span><span class="card"><span class="pic" style="background-image:url(&quot;assets/sample/card-02.jpg&quot;)"></span></span><span class="cap" id="shot0-cap">回答带着出处</span><span class="steps"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="layer dark" id="shot1"><span class="no"><b>02</b> / 06</span><span class="t head" style="font-size:150px">选中就改<i class="sq"></i></span><span class="card"><span class="pic" style="background-image:url(&quot;assets/sample/card-04.jpg&quot;)"></span></span><span class="cap" id="shot1-cap">批注直接改进文稿</span><span class="steps"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span></span><span class="layer light" id="shot2"><span class="no"><b>03</b> / 06</span><span class="t head" style="font-size:150px">打开连接器<i class="sq"></i></span><span class="card"><span class="pic" style="background-image:url(&quot;assets/sample/card-07.jpg&quot;)"></span></span><span class="cap" id="shot2-cap">社交媒体</span><span class="steps"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span></span><span class="layer dark" id="shot3"><span class="no"><b>04</b> / 06</span><span class="t head" style="font-size:150px">按周排程<i class="sq"></i></span><span class="card"><span class="pic" style="background-image:url(&quot;assets/sample/card-08.jpg&quot;)"></span></span><span class="cap" id="shot3-cap">到点自己跑</span><span class="steps"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span></span><span class="layer light" id="shot4"><span class="no"><b>05</b> / 06</span><span class="t head" style="font-size:150px">成稿归档<i class="sq"></i></span><span class="card"><span class="pic" style="background-image:url(&quot;assets/sample/card-09.jpg&quot;)"></span></span><span class="cap" id="shot4-cap">文档和幻灯片</span><span class="steps"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></span></span><span class="layer dark" id="shot5"><span class="no"><b>06</b> / 06</span><span class="t head" style="font-size:150px">定稿 PPT<i class="sq"></i></span><span class="card"><span class="pic" style="background-image:url(&quot;assets/sample/card-10.jpg&quot;)"></span></span><span class="cap" id="shot5-cap">直接能讲</span><span class="steps"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></span><span class="layer dark" id="sign"><span class="sign"><span id="sign-mark" class="logo" style="width:640px;height:108px;-webkit-mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;);mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;)"></span><span id="sign-dot"></span></span><span class="sign-tag" id="sign-tag">为学习和创作而生的 AI 工作室<small>youmind.com</small></span></span></div>
+<audio id="music" class="clip" src="assets/sample/music.m4a" data-start="0" data-duration="9.4" data-track-index="5" data-volume="1" preload="auto"></audio>
+  </div>
+  <script>
+    var plan = {"duration":9.4,"steps":[{"sel":"#hook0","t":0.136,"to":{"opacity":1,"scale":1,"filter":"blur(0px)"},"d":0.2,"from":{"opacity":0,"scale":0.86,"filter":"blur(14px)"}},{"sel":"#hook1","t":0.602,"to":{"opacity":1,"scale":1,"filter":"blur(0px)"},"d":0.2,"from":{"opacity":0,"scale":0.86,"filter":"blur(14px)"}},{"sel":"#hook-dot","t":1.069,"to":{"opacity":1}},{"sel":"#pain0","t":1.769,"to":{"opacity":1,"scale":1,"rotation":-4},"d":0.14,"from":{"opacity":0,"scale":1.5,"rotation":-12},"ease":"back.out(2)"},{"sel":"#pain1","t":2.002,"to":{"opacity":1,"scale":1,"rotation":3},"d":0.14,"from":{"opacity":0,"scale":1.5,"rotation":9},"ease":"back.out(2)"},{"sel":"#pain2","t":2.236,"to":{"opacity":1,"scale":1,"rotation":2},"d":0.14,"from":{"opacity":0,"scale":1.5,"rotation":6},"ease":"back.out(2)"},{"sel":"#pain3","t":2.469,"to":{"opacity":1,"scale":1,"rotation":-3},"d":0.14,"from":{"opacity":0,"scale":1.5,"rotation":-9},"ease":"back.out(2)"},{"sel":"#pain4","t":2.702,"to":{"opacity":1,"scale":1,"rotation":-2},"d":0.14,"from":{"opacity":0,"scale":1.5,"rotation":-6},"ease":"back.out(2)"},{"sel":"#pain5","t":2.936,"to":{"opacity":1,"scale":1,"rotation":4},"d":0.14,"from":{"opacity":0,"scale":1.5,"rotation":12},"ease":"back.out(2)"},{"sel":"#mess","t":3.389,"to":{"rotation":-2,"scale":0.96},"d":0.12},{"sel":"#mess","t":3.621,"to":{"rotation":2.5,"scale":0.9},"d":0.12},{"sel":"#mess","t":3.854,"to":{"scale":0,"opacity":0},"d":0.1},{"sel":"#dot","t":3.954,"to":{"opacity":1}},{"sel":"#flash","t":4.086,"to":{"opacity":0},"d":0.22,"from":{"opacity":1},"ease":"power1.out"},{"sel":"#title-mark","t":4.086,"to":{"scale":1,"filter":"blur(0px)"},"d":0.3,"from":{"scale":2.6,"filter":"blur(30px)"}},{"sel":"#title-line","t":4.319,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#shot0","t":4.551,"to":{"opacity":1}},{"sel":"#shot0","t":4.551,"to":{"x":0},"d":0.16,"from":{"x":1080}},{"sel":"#title","t":4.551,"to":{"x":-1080},"d":0.16},{"sel":"#title","t":4.771,"to":{"opacity":0}},{"sel":"#shot0-cap","t":4.784,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#shot0 .card","t":5.016,"to":{"scale":1},"d":0.18,"from":{"scale":1.06}},{"sel":"#shot1","t":5.481,"to":{"opacity":1}},{"sel":"#shot1","t":5.481,"to":{"clipPath":"circle(75% at 50% 50%)"},"d":0.2,"from":{"clipPath":"circle(0% at 50% 50%)"},"ease":"power2.out"},{"sel":"#shot0","t":5.701,"to":{"opacity":0}},{"sel":"#shot1-cap","t":5.714,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#shot1 .card","t":5.946,"to":{"scale":1},"d":0.18,"from":{"scale":1.06}},{"sel":"#shot2","t":6.411,"to":{"opacity":1}},{"sel":"#shot2","t":6.411,"to":{"y":0},"d":0.16,"from":{"y":1920}},{"sel":"#shot1","t":6.631,"to":{"opacity":0}},{"sel":"#shot2-cap","t":6.644,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#shot3","t":6.876,"to":{"opacity":1}},{"sel":"#shot3","t":6.876,"to":{"clipPath":"inset(0% 0% 0% 0%)"},"d":0.16,"from":{"clipPath":"inset(50% 0% 50% 0%)"}},{"sel":"#shot2","t":7.096,"to":{"opacity":0}},{"sel":"#shot3-cap","t":7.109,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#shot4","t":7.341,"to":{"opacity":1}},{"sel":"#shot4 .card","t":7.341,"to":{"scale":1},"d":0.18,"from":{"scale":1.18}},{"sel":"#shot3","t":7.561,"to":{"opacity":0}},{"sel":"#shot4-cap","t":7.574,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#shot5","t":7.806,"to":{"opacity":1}},{"sel":"#shot5","t":7.806,"to":{"clipPath":"inset(0% 0% 0% 0%)"},"d":0.16,"from":{"clipPath":"inset(0% 100% 0% 0%)"}},{"sel":"#shot4","t":8.026,"to":{"opacity":0}},{"sel":"#shot5-cap","t":8.039,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#sign","t":8.271,"to":{"opacity":1}},{"sel":"#sign","t":8.271,"to":{"clipPath":"circle(75% at 50% 50%)"},"d":0.2,"from":{"clipPath":"circle(0% at 50% 50%)"},"ease":"power2.out"},{"sel":"#shot5","t":8.491,"to":{"opacity":0}},{"sel":"#sign-tag","t":8.736,"to":{"opacity":1,"y":0},"d":0.16,"from":{"opacity":0,"y":16}},{"sel":"#sign-dot","t":9.202,"to":{"opacity":1,"scale":1},"d":0.14,"from":{"opacity":0,"scale":0},"ease":"back.out(3)"}]};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#beat-drop', { opacity: 1 }, plan.duration);
+    window.__timelines['beat-drop'] = tl;
+  </script>
+</body>
+</html>

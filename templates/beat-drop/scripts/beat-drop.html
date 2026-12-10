@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Beat drop</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/vendor/noto-sans-sc/noto-sans-sc.css">
+  <style>
+    @font-face { font-family: 'Reel'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --dark: {{DARK}}; --light: {{LIGHT}}; --blue: {{BLUE}}; --f: 'Reel', 'Noto Sans SC', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--dark); }
+    #beat-drop { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--dark); font-family: var(--f); font-weight: 600; letter-spacing: -.04em; }
+    .dark { --ground: var(--dark); --ink: var(--light); --soft: #8B8893; --dot: var(--blue); }
+    .light { --ground: var(--light); --ink: var(--dark); --soft: #77747F; --dot: var(--blue); }
+    .accent { --ground: var(--blue); --ink: #FFFFFF; --soft: rgba(255, 255, 255, .82); --dot: #FFFFFF; }
+    .scene, .layer { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); }
+    .layer { opacity: 0; }
+    #title { opacity: 1; }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .sq { display: inline-block; width: .17em; height: .17em; margin-left: .05em; background: var(--dot); }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+    .t { white-space: nowrap; line-height: 1.1; }
+
+    /* Before the drop: a hook and a pile of small troubles, in greys. */
+    #mess { position: absolute; inset: 0; }
+    .hook { position: absolute; left: 120px; top: 260px; }
+    .hook .t { opacity: 0; transform-origin: 0 50%; }
+    #hook-dot { opacity: 0; }
+    .tag { position: absolute; padding: .32em .56em; border-radius: 14px; white-space: nowrap; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; opacity: 0; }
+    .g0 { background: #2B2A31; color: #D9D6DE; } .g1 { background: #D9D6DE; color: #141414; } .g2 { background: transparent; color: #A9A6B1; box-shadow: inset 0 0 0 3px #55525C; }
+    #dot { position: absolute; left: 512px; top: 932px; width: 56px; height: 56px; background: var(--blue); opacity: 0; }
+
+    .title-mark { position: absolute; left: 0; right: 0; top: 800px; display: grid; place-items: center; }
+    .title-mark .name { font-weight: 800; }
+    .title-line { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; font-size: 56px; font-weight: 500; letter-spacing: -.03em; color: var(--soft); opacity: 0; }
+    #flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
+
+    .no { position: absolute; left: 124px; top: 250px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--soft); }
+    .no b { color: var(--ink); font-weight: 600; }
+    .head { position: absolute; left: 120px; top: 320px; }
+    .card { position: absolute; left: 60px; top: 640px; width: 960px; height: 640px; border-radius: 20px; overflow: hidden; background: #FFFFFF; color: #0D0B10; box-shadow: 0 0 0 2px rgba(120, 116, 128, .22); }
+    .card .pic { width: 100%; height: 100%; background: center / cover no-repeat; }
+    .skel { height: 100%; padding: 40px 44px; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 40px; margin-bottom: 30px; }
+    .skel i { display: block; height: 18px; margin-bottom: 20px; border-radius: 9px; background: #E4E1EA; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--blue) 22%, #FFFFFF); }
+    .cap { position: absolute; left: 120px; top: 1360px; font-size: 60px; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; color: var(--soft); opacity: 0; }
+    .steps { position: absolute; left: 120px; top: 1600px; display: flex; gap: 14px; }
+    .steps i { width: 26px; height: 26px; background: var(--soft); opacity: .35; }
+    .steps i.on { background: var(--blue); opacity: 1; }
+
+    .sign { position: absolute; left: 120px; top: 820px; display: flex; align-items: flex-end; gap: 22px; }
+    .sign .name { font-weight: 800; }
+    #sign-dot { width: 56px; height: 56px; margin-bottom: 14px; background: var(--blue); opacity: 0; }
+    .sign-tag { position: absolute; left: 124px; top: 990px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; opacity: 0; }
+    .sign-tag small { display: block; font-size: 40px; color: var(--soft); }
+  </style>
+</head>
+<body>
+  <div id="beat-drop" data-composition-id="beat-drop" data-start="0" data-duration="{{DURATION}}" data-width="1080" data-height="1920">
+{{SCENES}}
+{{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#beat-drop', { opacity: 1 }, plan.duration);
+    window.__timelines['beat-drop'] = tl;
+  </script>
+</body>
+</html>
