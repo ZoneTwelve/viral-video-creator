@@ -1,0 +1,49 @@
+{
+  "language": "zh-CN",
+  "colors": {
+    "dark": "#141414",
+    "light": "#F7F7F7",
+    "accent": "#214FFD"
+  },
+  "brand": "YouMind",
+  "logo": {
+    "wordmark": "assets/brand/youmind-logo.svg",
+    "mark": "assets/brand/youmind-mark.svg"
+  },
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1
+  },
+  "labels": {
+    "before": "以前",
+    "after": "现在"
+  },
+  "hook": ["存了。", "又存。", "找不到。"],
+  "mess": [
+    { "name": "网页", "icon": "web" },
+    { "name": "PDF", "icon": "pdf" },
+    { "name": "YouTube", "icon": "youtube" },
+    { "name": "笔记", "icon": "note" }
+  ],
+  "pile": ["研究笔记", "会议记录", "读到一半的 PDF", "收藏的视频"],
+  "say": ["每次要用，", "都从头找。"],
+  "search": {
+    "query": "上次那篇文章",
+    "results": ["新建文件夹 (3)", "未命名文档", "final_v2.pdf", "final_v3_最终版.pdf", "稍后阅读", "截图 11-03"]
+  },
+  "pause": "如果只要一个地方呢？",
+  "rise": ["存。", "问。", "写。"],
+  "reveal": {
+    "image": "assets/sample/card-01.jpg",
+    "line": "资料都在同一个地方。"
+  },
+  "features": [
+    { "title": "随手保存一切", "image": "assets/sample/card-07.jpg" },
+    { "title": "基于你的资料提问", "image": "assets/sample/card-02.jpg" },
+    { "title": "直接写成文档和 PPT", "image": "assets/sample/card-09.jpg" }
+  ],
+  "sign": {
+    "tagline": "为学习和创作而生的 AI 工作室",
+    "url": "youmind.com"
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Glow up</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/vendor/noto-sans-sc/noto-sans-sc.css">
+  <style>
+    @font-face { font-family: 'Glow'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --dark: #141414; --light: #F7F7F7; --blue: #214FFD; --f: 'Glow', 'Noto Sans SC', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--light); }
+    #glow-up { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--light); font-family: var(--f); font-weight: 600; letter-spacing: -.04em; }
+    /* Before the drop: the light ground, dark type. After it: the dark ground. The sign-off: the accent. */
+    .scene { position: absolute; inset: 0; overflow: hidden; --ground: var(--light); --ink: var(--dark); --soft: #8A8792; background: var(--ground); color: var(--ink); }
+    .scene.dark { --ground: var(--dark); --ink: var(--light); --soft: #8B8893; }
+    .scene.blue { --ground: var(--blue); --ink: #FFFFFF; --soft: rgba(255, 255, 255, .7); }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .scene .sq { display: inline-block; width: .17em; height: .17em; margin-left: .05em; background: var(--blue); }
+    .t { white-space: nowrap; line-height: 1.06; }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+    .ico { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16); display: inline-grid; place-items: center; flex: none; border-radius: 22%; color: #FFFFFF; font-style: normal; font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+    .pic { width: 100%; height: 100%; background: center / cover no-repeat; }
+    .skel { height: 100%; padding: 34px 38px; background: #FFFFFF; color: #141414; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 36px; margin-bottom: 24px; white-space: nowrap; }
+    .skel i { display: block; height: 18px; margin-bottom: 18px; border-radius: 9px; background: #E4E1EA; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--blue) 22%, #FFFFFF); }
+
+    /* The label in the top-left corner: BEFORE until the drop, AFTER (with the mark) from it. */
+    /* Text stays inside the social safe areas (TikTok, Reels, Shorts): x 120–888 above y 840, x 120–780 below, y 288–1248. */
+    .tag { position: absolute; left: 120px; top: 300px; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 600; letter-spacing: -.01em; color: var(--soft); }
+    .tag .sq { width: 20px; height: 20px; margin: 0; }
+    .tag .logo { color: var(--ink); }
+    .tag small { margin-left: 18px; font-size: 30px; font-weight: 500; }
+    .tag.wait { opacity: 0; }
+
+    .hook { position: absolute; left: 120px; top: 500px; }
+    .hook .t { opacity: 0; transform-origin: left center; }
+
+    .drop { position: absolute; width: 240px; }
+    .tile { position: relative; display: grid; justify-items: center; gap: 22px; opacity: 0; }
+    .tile b { font-size: 40px; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; }
+    .ring { position: absolute; left: -16px; top: -16px; width: 272px; height: 272px; border: 9px solid var(--blue); border-radius: 26%; opacity: 0; }
+
+    .win { position: absolute; width: 640px; height: 440px; border-radius: 20px; overflow: hidden; background: #FFFFFF; color: #141414; opacity: 0; box-shadow: 0 30px 64px rgba(20, 20, 20, .16), 0 0 0 2px rgba(20, 20, 20, .06); }
+    .win .bar { height: 58px; display: flex; align-items: center; gap: 11px; padding: 0 22px; background: #ECECEF; }
+    .win .bar i { width: 15px; height: 15px; flex: none; border-radius: 50%; background: #C9C7CE; }
+    .win .bar b { margin-left: 12px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+    .win .body { position: absolute; left: 0; right: 0; top: 58px; bottom: 0; }
+
+    .say { position: absolute; left: 120px; top: 600px; }
+    .say .t { opacity: 0; }
+
+    .field { position: absolute; left: 120px; top: 390px; width: 760px; height: 120px; border-radius: 60px; display: flex; align-items: center; gap: 28px; padding: 0 46px; background: #FFFFFF; color: #141414; font-weight: 500; letter-spacing: -.02em; box-shadow: 0 0 0 3px rgba(20, 20, 20, .08), 0 20px 40px rgba(20, 20, 20, .06); }
+    .mag { position: relative; flex: none; width: 44px; height: 44px; border: 7px solid #141414; border-radius: 50%; }
+    .mag::after { content: ''; position: absolute; right: -14px; bottom: -16px; width: 8px; height: 22px; border-radius: 4px; background: #141414; transform: rotate(-45deg); }
+    .q { white-space: nowrap; }
+    .res { position: absolute; left: 120px; top: 550px; width: 760px; height: 640px; padding: 48px 52px; border-radius: 30px; background: #FFFFFF; color: #141414; opacity: 0; box-shadow: 0 30px 60px rgba(20, 20, 20, .12), 0 0 0 2px rgba(20, 20, 20, .05); }
+    .res small { display: block; margin-bottom: 22px; font-size: 30px; font-weight: 500; letter-spacing: 0; color: #8A8792; }
+    .res b { display: block; margin-bottom: 44px; line-height: 1.15; white-space: nowrap; letter-spacing: -.03em; }
+    .res i { display: block; height: 20px; margin-bottom: 24px; border-radius: 10px; background: #ECEAF0; }
+    .res i:nth-of-type(3n) { width: 58%; } .res i:nth-of-type(4n) { width: 80%; }
+    .dim { position: absolute; inset: 0; background: var(--ground); opacity: 0; }
+
+    .ask { position: absolute; left: 120px; top: 780px; }
+    .rise { position: absolute; left: 120px; top: 390px; }
+    .rise .t { opacity: 0; transform-origin: left center; }
+
+    .mark { position: absolute; left: 0; right: 0; top: 400px; display: flex; justify-content: center; }
+    .name { color: var(--ink); }
+    .shot { position: absolute; left: 120px; top: 540px; width: 840px; height: 546px; border-radius: 24px; overflow: hidden; background: #FFFFFF; color: #141414; box-shadow: 0 40px 80px rgba(0, 0, 0, .45); }
+    .shot .skel { padding: 40px 44px; } .shot .skel b { font-size: 42px; margin-bottom: 28px; }
+    /* The freeze: an accent keyline round the picture and the caption's full stop, there for exactly the frozen beats. */
+    .key { position: absolute; inset: 0; border-radius: 24px; box-shadow: inset 0 0 0 11px var(--blue); opacity: 0; }
+    .stamp .sq, .title .sq { opacity: 0; }
+    .ghost { position: absolute; left: 60px; top: 1300px; white-space: nowrap; font-size: 260px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 3px var(--soft); opacity: .5; }
+    .stamp { position: absolute; left: 120px; top: 1130px; }
+    .title { position: absolute; left: 120px; top: 400px; }
+
+    .lock { position: absolute; left: 120px; top: 600px; transform-origin: left center; }
+    .sign-line { margin-top: 44px; font-size: 44px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+    .sign-url { position: absolute; left: 120px; top: 850px; font-size: 40px; font-weight: 500; letter-spacing: -.01em; color: var(--soft); opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="glow-up" data-composition-id="glow-up" data-start="0" data-duration="17.855" data-width="1080" data-height="1920">
+<div id="s0" class="clip scene light" data-start="0" data-duration="1.436" data-track-index="1"><span class="tag wait" id="s0-tag"><i class="sq"></i><span>以前</span></span><span class="hook"><span id="s0-l0" class="t" style="font-size:204px">存了<i class="sq"></i></span><span id="s0-l1" class="t" style="font-size:204px">又存<i class="sq"></i></span><span id="s0-l2" class="t" style="font-size:204px">找不到<i class="sq"></i></span></span></div>
+<div id="s1" class="clip scene light" data-start="1.436" data-duration="1.334" data-track-index="1"><span class="tag" id="s1-tag"><i class="sq"></i><span>以前</span></span><span class="drop" style="left:130px;top:420px;transform:rotate(-7deg)"><span class="tile" id="s1-m0"><span class="ring" id="s1-m0r"></span><i class="ico" style="width:240px;height:240px;font-size:62px;background:#2F6BFF">www</i><b>网页</b></span></span><span class="drop" style="left:480px;top:490px;transform:rotate(6deg)"><span class="tile" id="s1-m1"><span class="ring" id="s1-m1r"></span><i class="ico" style="width:240px;height:240px;font-size:62px;background:#E5352B">PDF</i><b>PDF</b></span></span><span class="drop" style="left:150px;top:850px;transform:rotate(5deg)"><span class="tile" id="s1-m2"><span class="ring" id="s1-m2r"></span><i class="ico" style="width:240px;height:240px;font-size:120px;background:#E62117">▶</i><b>YouTube</b></span></span><span class="drop" style="left:470px;top:910px;transform:rotate(-4deg)"><span class="tile" id="s1-m3"><span class="ring" id="s1-m3r"></span><i class="ico" style="width:240px;height:240px;font-size:120px;background:#F2A900">✎</i><b>笔记</b></span></span></div>
+<div id="s2" class="clip scene light" data-start="2.77" data-duration="1.335" data-track-index="1"><span class="tag" id="s2-tag"><i class="sq"></i><span>以前</span></span><span class="win" id="s2-w0" style="left:120px;top:390px"><span class="bar"><i></i><i></i><i></i><b>研究笔记</b></span><span class="body"><span class="skel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span><span class="win" id="s2-w1" style="left:170px;top:515px"><span class="bar"><i></i><i></i><i></i><b>会议记录</b></span><span class="body"><span class="skel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span><span class="win" id="s2-w2" style="left:220px;top:640px"><span class="bar"><i></i><i></i><i></i><b>读到一半的 PDF</b></span><span class="body"><span class="skel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span><span class="win" id="s2-w3" style="left:270px;top:765px"><span class="bar"><i></i><i></i><i></i><b>收藏的视频</b></span><span class="body"><span class="skel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></div>
+<div id="s3" class="clip scene light" data-start="4.105" data-duration="1.335" data-track-index="1"><span class="tag" id="s3-tag"><i class="sq"></i><span>以前</span></span><span class="say"><span id="s3-l0" class="t" style="font-size:131px">每次要用，</span><span id="s3-l1" class="t" style="font-size:131px">都从头找<i class="sq"></i></span></span></div>
+<div id="s4" class="clip scene light" data-start="5.44" data-duration="2.669" data-track-index="1"><span class="tag" id="s4-tag"><i class="sq"></i><span>以前</span></span><span class="field"><i class="mag"></i><span class="q" style="font-size:48px">上次那篇文章</span></span><span class="res" id="s4-r0"><small>01 / 06</small><b style="font-size:60px">新建文件夹 (3)</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="res" id="s4-r1"><small>02 / 06</small><b style="font-size:60px">未命名文档</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="res" id="s4-r2"><small>03 / 06</small><b style="font-size:60px">final_v2.pdf</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="res" id="s4-r3"><small>04 / 06</small><b style="font-size:60px">final_v3_最终版.pdf</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="res" id="s4-r4"><small>05 / 06</small><b style="font-size:60px">稍后阅读</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="res" id="s4-r5"><small>06 / 06</small><b style="font-size:60px">截图 11-03</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dim" id="s4-dim"></span></div>
+<div id="s5" class="clip scene light" data-start="8.109" data-duration="1.335" data-track-index="1"><span class="ask"><span class="t" style="font-size:65px">如果只要一个地方呢？</span></span></div>
+<div id="s6" class="clip scene light" data-start="9.444" data-duration="1.335" data-track-index="1"><span class="tag" id="s6-tag"><i class="sq"></i><span>以前</span></span><span class="rise" id="s6-rise"><span id="s6-w0" class="t" style="font-size:260px">存<i class="sq"></i></span><span id="s6-w1" class="t" style="font-size:260px">问<i class="sq"></i></span><span id="s6-w2" class="t" style="font-size:260px">写<i class="sq"></i></span></span></div>
+<div id="s7" class="clip scene dark" data-start="10.779" data-duration="1.335" data-track-index="1"><span class="tag" id="s7-tag"><span class="logo" style="width:40px;height:24px;-webkit-mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;);mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;)"></span><span>现在</span></span><span class="mark"><span class="logo" id="s7-wm" style="width:543px;height:92px;-webkit-mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;);mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;)"></span></span><span class="ghost" id="s7-ghost" data-layout-ignore aria-hidden="true">YouMind   YouMind   YouMind   </span><span class="shot" id="s7-shot"><span class="pic" style="background-image:url(&quot;assets/sample/card-01.jpg&quot;)"></span><span class="key" id="s7-key"></span></span><span class="stamp"><span class="t" style="font-size:56px">资料都在同一个地方<i class="sq" id="s7-dot"></i></span></span></div>
+<div id="s8" class="clip scene dark" data-start="12.114" data-duration="1.334" data-track-index="1"><span class="tag" id="s8-tag"><span class="logo" style="width:40px;height:24px;-webkit-mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;);mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;)"></span><span>现在</span><small>01 / 03</small></span><span class="title"><span class="t" style="font-size:96px">随手保存一切<i class="sq" id="s8-dot"></i></span></span><span class="ghost" id="s8-ghost" data-layout-ignore aria-hidden="true">随手保存一切   随手保存一切   随手保存一切   </span><span class="shot" id="s8-shot"><span class="pic" style="background-image:url(&quot;assets/sample/card-07.jpg&quot;)"></span><span class="key" id="s8-key"></span></span></div>
+<div id="s9" class="clip scene dark" data-start="13.448" data-duration="1.335" data-track-index="1"><span class="tag" id="s9-tag"><span class="logo" style="width:40px;height:24px;-webkit-mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;);mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;)"></span><span>现在</span><small>02 / 03</small></span><span class="title"><span class="t" style="font-size:92px">基于你的资料提问<i class="sq" id="s9-dot"></i></span></span><span class="ghost" id="s9-ghost" data-layout-ignore aria-hidden="true">基于你的资料提问   基于你的资料提问   基于你的资料提问   </span><span class="shot" id="s9-shot"><span class="pic" style="background-image:url(&quot;assets/sample/card-02.jpg&quot;)"></span><span class="key" id="s9-key"></span></span></div>
+<div id="s10" class="clip scene dark" data-start="14.783" data-duration="1.335" data-track-index="1"><span class="tag" id="s10-tag"><span class="logo" style="width:40px;height:24px;-webkit-mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;);mask-image:url(&quot;assets/brand/youmind-mark.svg&quot;)"></span><span>现在</span><small>03 / 03</small></span><span class="title"><span class="t" style="font-size:80px">直接写成文档和 PPT<i class="sq" id="s10-dot"></i></span></span><span class="ghost" id="s10-ghost" data-layout-ignore aria-hidden="true">直接写成文档和 PPT   直接写成文档和 PPT   直接写成文档和 PPT   </span><span class="shot" id="s10-shot"><span class="pic" style="background-image:url(&quot;assets/sample/card-09.jpg&quot;)"></span><span class="key" id="s10-key"></span></span></div>
+<div id="s11" class="clip scene blue" data-start="16.118" data-duration="1.737" data-track-index="1"><span class="ghost" id="s11-ghost" data-layout-ignore aria-hidden="true">YouMind   YouMind   YouMind   </span><span class="lock" id="s11-lock"><span class="sign"><span class="logo" id="s11-wm" style="width:649px;height:110px;-webkit-mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;);mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;)"></span></span><span class="sign-line">为学习和创作而生的 AI 工作室</span></span><span class="sign-url" id="s11-url">youmind.com</span></div>
+<audio id="music" class="clip" src="assets/sample/music.m4a" data-start="0" data-duration="17.855" data-track-index="5" data-volume="1" preload="auto"></audio>
+  </div>
+  <script>
+    var plan = {"duration":17.855,"steps":[{"sel":"#s0-tag","t":0.102,"to":{"opacity":1}},{"sel":"#s0-l0","t":0.436,"to":{"opacity":1}},{"sel":"#s0-l0","t":0.436,"to":{"scale":1},"d":0.08,"from":{"scale":1.14},"ease":"power2.out"},{"sel":"#s0-l0","t":0.436,"to":{"color":"#214FFD"}},{"sel":"#s0-l0","t":0.602,"to":{"color":"#141414"}},{"sel":"#s0-l1","t":0.769,"to":{"opacity":1}},{"sel":"#s0-l1","t":0.769,"to":{"scale":1},"d":0.08,"from":{"scale":1.14},"ease":"power2.out"},{"sel":"#s0-l1","t":0.769,"to":{"color":"#214FFD"}},{"sel":"#s0-l1","t":0.936,"to":{"color":"#141414"}},{"sel":"#s0-l2","t":1.102,"to":{"opacity":1}},{"sel":"#s0-l2","t":1.102,"to":{"scale":1},"d":0.08,"from":{"scale":1.14},"ease":"power2.out"},{"sel":"#s0-l2","t":1.102,"to":{"color":"#214FFD"}},{"sel":"#s0-l2","t":1.269,"to":{"color":"#141414"}},{"sel":"#s1-m0","t":1.436,"to":{"opacity":1}},{"sel":"#s1-m0","t":1.436,"to":{"scale":1},"d":0.08,"from":{"scale":1.25},"ease":"power2.out"},{"sel":"#s1-m0r","t":1.436,"to":{"opacity":1}},{"sel":"#s1-m0r","t":1.602,"to":{"opacity":0}},{"sel":"#s1-m1","t":1.769,"to":{"opacity":1}},{"sel":"#s1-m1","t":1.769,"to":{"scale":1},"d":0.08,"from":{"scale":1.25},"ease":"power2.out"},{"sel":"#s1-m1r","t":1.769,"to":{"opacity":1}},{"sel":"#s1-m1r","t":1.936,"to":{"opacity":0}},{"sel":"#s1-m2","t":2.103,"to":{"opacity":1}},{"sel":"#s1-m2","t":2.103,"to":{"scale":1},"d":0.08,"from":{"scale":1.25},"ease":"power2.out"},{"sel":"#s1-m2r","t":2.103,"to":{"opacity":1}},{"sel":"#s1-m2r","t":2.27,"to":{"opacity":0}},{"sel":"#s1-m3","t":2.436,"to":{"opacity":1}},{"sel":"#s1-m3","t":2.436,"to":{"scale":1},"d":0.08,"from":{"scale":1.25},"ease":"power2.out"},{"sel":"#s1-m3r","t":2.436,"to":{"opacity":1}},{"sel":"#s1-m3r","t":2.603,"to":{"opacity":0}},{"sel":"#s2-w0","t":2.77,"to":{"opacity":1}},{"sel":"#s2-w0","t":2.77,"to":{"y":0},"d":0.1,"from":{"y":90},"ease":"power3.out"},{"sel":"#s2-w1","t":3.104,"to":{"opacity":1}},{"sel":"#s2-w1","t":3.104,"to":{"y":0},"d":0.1,"from":{"y":90},"ease":"power3.out"},{"sel":"#s2-w2","t":3.437,"to":{"opacity":1}},{"sel":"#s2-w2","t":3.437,"to":{"y":0},"d":0.1,"from":{"y":90},"ease":"power3.out"},{"sel":"#s2-w3","t":3.771,"to":{"opacity":1}},{"sel":"#s2-w3","t":3.771,"to":{"y":0},"d":0.1,"from":{"y":90},"ease":"power3.out"},{"sel":"#s3-l0","t":4.105,"to":{"opacity":1}},{"sel":"#s3-l0","t":4.105,"to":{"y":0},"d":0.1,"from":{"y":40},"ease":"power3.out"},{"sel":"#s3-l1","t":4.439,"to":{"opacity":1}},{"sel":"#s3-l1","t":4.439,"to":{"y":0},"d":0.1,"from":{"y":40},"ease":"power3.out"},{"sel":"#s4-r0","t":5.44,"to":{"opacity":1}},{"sel":"#s4-r0","t":5.44,"to":{"scale":1},"d":0.06,"from":{"scale":0.96},"ease":"power2.out"},{"sel":"#s4-r0","t":5.773,"to":{"opacity":0}},{"sel":"#s4-r1","t":5.773,"to":{"opacity":1}},{"sel":"#s4-r1","t":5.773,"to":{"scale":1},"d":0.06,"from":{"scale":0.96},"ease":"power2.out"},{"sel":"#s4-r1","t":6.107,"to":{"opacity":0}},{"sel":"#s4-r2","t":6.107,"to":{"opacity":1}},{"sel":"#s4-r2","t":6.107,"to":{"scale":1},"d":0.06,"from":{"scale":0.96},"ease":"power2.out"},{"sel":"#s4-r2","t":6.441,"to":{"opacity":0}},{"sel":"#s4-r3","t":6.441,"to":{"opacity":1}},{"sel":"#s4-r3","t":6.441,"to":{"scale":1},"d":0.06,"from":{"scale":0.96},"ease":"power2.out"},{"sel":"#s4-r3","t":6.774,"to":{"opacity":0}},{"sel":"#s4-r4","t":6.774,"to":{"opacity":1}},{"sel":"#s4-r4","t":6.774,"to":{"scale":1},"d":0.06,"from":{"scale":0.96},"ease":"power2.out"},{"sel":"#s4-r4","t":7.108,"to":{"opacity":0}},{"sel":"#s4-r5","t":7.108,"to":{"opacity":1}},{"sel":"#s4-r5","t":7.108,"to":{"scale":1},"d":0.06,"from":{"scale":0.96},"ease":"power2.out"},{"sel":"#s4-dim","t":7.442,"to":{"opacity":0.62}},{"sel":"#s6-w0","t":9.444,"to":{"opacity":1}},{"sel":"#s6-w0","t":9.444,"to":{"scale":1},"d":0.06,"from":{"scale":1.2},"ease":"power2.out"},{"sel":"#s6-w1","t":9.778,"to":{"opacity":1}},{"sel":"#s6-w1","t":9.778,"to":{"scale":1},"d":0.06,"from":{"scale":1.2},"ease":"power2.out"},{"sel":"#s6-w2","t":10.111,"to":{"opacity":1}},{"sel":"#s6-w2","t":10.111,"to":{"scale":1},"d":0.06,"from":{"scale":1.2},"ease":"power2.out"},{"sel":"#s6-rise","t":10.445,"to":{"opacity":0}},{"sel":"#s6-tag","t":10.445,"to":{"opacity":0}},{"sel":"#s7-shot","t":10.779,"to":{"scale":1},"d":0.667,"from":{"scale":1.08},"ease":"none"},{"sel":"#s7-ghost","t":10.779,"to":{"x":-340},"d":0.667,"from":{"x":0},"ease":"none"},{"sel":"#s7-key","t":11.446,"to":{"opacity":1}},{"sel":"#s7-dot","t":11.446,"to":{"opacity":1}},{"sel":"#s8-shot","t":12.114,"to":{"scale":1},"d":0.667,"from":{"scale":0.88},"ease":"none"},{"sel":"#s8-ghost","t":12.114,"to":{"x":-380},"d":0.667,"from":{"x":-40},"ease":"none"},{"sel":"#s8-key","t":12.781,"to":{"opacity":1}},{"sel":"#s8-dot","t":12.781,"to":{"opacity":1}},{"sel":"#s9-shot","t":13.448,"to":{"x":0},"d":0.668,"from":{"x":200},"ease":"none"},{"sel":"#s9-ghost","t":13.448,"to":{"x":-380},"d":0.668,"from":{"x":-40},"ease":"none"},{"sel":"#s9-key","t":14.116,"to":{"opacity":1}},{"sel":"#s9-dot","t":14.116,"to":{"opacity":1}},{"sel":"#s10-shot","t":14.783,"to":{"y":0},"d":0.668,"from":{"y":170},"ease":"none"},{"sel":"#s10-ghost","t":14.783,"to":{"x":-380},"d":0.668,"from":{"x":-40},"ease":"none"},{"sel":"#s10-key","t":15.451,"to":{"opacity":1}},{"sel":"#s10-dot","t":15.451,"to":{"opacity":1}},{"sel":"#s11-lock","t":16.118,"to":{"scale":1},"d":0.667,"from":{"scale":0.88},"ease":"none"},{"sel":"#s11-ghost","t":16.118,"to":{"x":-340},"d":0.667,"from":{"x":0},"ease":"none"},{"sel":"#s11-url","t":16.785,"to":{"opacity":1}}]};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#glow-up', { opacity: 1 }, plan.duration);
+    window.__timelines['glow-up'] = tl;
+  </script>
+</body>
+</html>
