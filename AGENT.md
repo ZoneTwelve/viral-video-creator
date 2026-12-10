@@ -10,6 +10,21 @@ The repo has nine templates. Pick one from the user's material, or ask once if i
 - **feature-launch:** a music-only landscape (1920×1080) feature launch: hook over real covers, a black title card, the product home screen turning a connector on, five query → result demos, a question grid and a toggle end card. See "Feature Launch" near the end.
 - **prompt-anthem:** a calm landscape (1920×1080) brand film for an AI tool: "You. Just you.", self-typing prompts, results blooming out of a dot field, screen recordings in floating windows. See "Prompt Anthem" near the end.
 - **edit-swarm:** a 4:5 (1080×1350, 60 fps) editing-desk short: eighteen named cursors drag clips in, type the caption, ride a 9:16 reframe box and poke every panel while the footage hard-cuts and the camera punches in, then a dive into the output phone and a YouMind end card. See "Edit Swarm" near the end.
+- **selling-film:** a music-only landscape (1920×1080) selling-points film: heavy silver type on black, one phrase per beat, each claim followed by the product window that proves it. Made from text only. See "Selling Film" near the end.
+- **pulse-reel:** a music-only portrait (1080×1920) brand reel on two flat grounds with one accent colour: a big figure, typed lines, three runs of one picture per beat (names, cards, doubling squares), a list, a wall and a logo sign-off that wipes back to the start. Made from text only. Fields and the scene-by-scene analysis are in `templates/pulse-reel/README.md` and `BREAKDOWN.md`; preview on `--port 3037`.
+- **glow-prompt:** a music-only landscape (1920×1080, 30 fps) AI-assistant product film, 14.9 s, drawn entirely from text: on a dotted light ground a light bar folds into the logo and the wordmark types out, a cut to dark for one particle letter, then an interface that types a request, takes a dropped file and flips in a result card, and the wordmark signs off. The sample music is the reference's own audio: replace it with a licensed track cut to the same shape before publishing. Fields are in `templates/glow-prompt/README.md`; the scene-by-scene analysis is in `idea/45-glow-prompt-models/BREAKDOWN.md`; preview on `--port 3048`.
+- **ui-cards:** a portrait (1080×1920) UI-card explainer spoken to camera. The person is an empty slot (full width below, an inset window or full screen); a talking-head clip fills it and its voice replaces the TTS. On a dark ground, a terminal typing hook, then app lists, settings forms, checklists, an inbox, an email review card, a timeline and a timer card rebuilt in HTML, one after another, with TTS narration force-aligned so the cuts land on words. Its app icons and 3D characters are third-party placeholders. Fields are in `templates/ui-cards/README.md`, the look in `DESIGN.md`; preview on `--port 3047`.
+- **screen-share:** a landscape (1920×1080) screen-share film: the whole frame is one browser window holding product screens rebuilt in HTML (no original recording UI), a round camera bubble holds the presenter in a corner, and captions and on-screen actions follow force-aligned word times. Its default `template.json` points at `idea/22-slop-miami/config.json`, which is not in git, so a clone cannot build it yet. Fields are in `templates/screen-share/README.md`; preview on `--port 3041`.
+- **paper-panels:** a portrait (1080×1920) paper-puppet storyboard, always split: a product panel on top, a caption band in the middle, a puppet stage below, then an end card. One scene per voiceover line; mouth shapes and caption cuts follow force-aligned word times, and the character is a set of named poses loaded from one folder. Rendered in Python, no browser. Fields are in `templates/paper-panels/README.md` and `BREAKDOWN.md`.
+- **paper-stage:** a portrait (1080×1920) paper-puppet short: expression shots on a white or handmade-paper ground, product shots filled by real screen recordings with the character standing in them. Puppets, props and mouth shapes change at 10 fps; the recordings and the film run at 30 fps. The sample's poses, props, voiceover and recordings are in `assets/example/`. Fields are in `templates/paper-stage/README.md` and `BREAKDOWN.md`; preview on `--port 3039`.
+- **photo-cutout:** a portrait (1080×1920) photo cut-out short: real photos cut along their outline with a white paper edge and a shadow jump in, tilt and push the frame away a few frames a second, while product screen recordings play smoothly on a paper card. Its default `template.json` reads material from `idea/15-claude-cutout`, which is not in git, so a clone cannot build it yet. Fields are in `templates/photo-cutout/README.md` and `BREAKDOWN.md`; preview on `--port 3041`.
+- **beat-drop:** a music-only portrait (1080×1920) flat product-transition short, 9.4 s, cut to one measured track: before the drop a hook and a pile of pain tags land on the voice, the silence is one still accent square, the drop is a white flash onto the wordmark, then 3–8 product shots share eight kicks with a flat transition each (push, iris, rise, split, punch, wipe, drop) and the brand signs off. Made from text only; the timing is fixed in the build. Fields and the audio timing map are in `templates/beat-drop/README.md` and `BREAKDOWN.md`; preview on `--port 3042`.
+- **glow-up:** a music-only portrait (1080×1920) before → after product short, 17.9 s, cut to one measured track: stop-start type and tiles on a light ground, a freeze and an empty frame where the beat stops, a hard cut to the product on the drop, then every bar moves for two beats and freezes for two. Made from text only; the timing is fixed to the sample track. Fields and the audio timing map are in `templates/glow-up/README.md` and `BREAKDOWN.md`; preview on `--port 3043`.
+- **stutter-drop:** a music-timed portrait (1080×1920) flat film, 9.8 s, cut to one measured track. The sample asks 「你的簡報還長這樣嗎？」: dated slides on the riff hits from the first second, a dead-still hold when the drums drop out, more on the stutter stabs with an empty frame in every silence, then "With YouMind" over seven modern slides, one a tick. Its slides are third-party placeholders (`assets/sample/SOURCES.md`). Takes riff and stab pictures, 5–7 drop cards (`fit: whole` for slides) or text only; the timing is fixed in the build. Fields and the audio analysis are in `templates/stutter-drop/README.md` and `BREAKDOWN.md`; preview on `--port 3044`.
+- **polish-reveal:** a music-timed portrait (1080×1920) flat film, 17 s, cut to one measured track (a pulseless drone that breaks off into silence, then a drop). The sample says 「換個配色／救不了你的簡報」: dated slides scroll under the hook while the tone holds, a full-frame close-up on the low note, a "Before" slide that freezes and drains of colour through the 2.1 s silence, then on the drop a white frame and "Try this" over the YouMind wordmark a quarter of the way down, seven modern slides changing on the claps, ending on the lockup alone. Its slides are third-party placeholders (`assets/sample/SOURCES.md`). Takes 2–4 deck slides, a close-up picture or word, a before slide, 5–7 drop slides or text only; the timing is fixed in the build. Fields and the audio analysis are in `templates/polish-reveal/README.md` and `BREAKDOWN.md`; preview on `--port 3045`.
+- **totem-save:** a sound-timed portrait (1080×1920) CSS-3D draft film, 12.1 s, cut to the measured events of one reference clip (a motorbike "Totem of Undying" meme: engine and a totem whoosh, no beat). A faceless box mannequin sprints across a grey blockout studio at a 2003-style slide (blue gradient, yellow serif title, rainbow WordArt, clip art), freezes mid-dive on the throttle cut, smashes through its face and falls through its inside onto its back wall as the sound dies; the YouMind mark bursts up as the totem, the slide's pieces turn new on its three thumps, and back in the studio the new slide flies together as he lands. Both slides are drawn from the same config text (or replaced by pictures); the timing is fixed in the build. Fields and the timing map are in `templates/totem-save/README.md` and `BREAKDOWN.md`; preview on `--port 3046`.
+
+In these five, a change shows on the first 30 fps frame that starts at least 10 ms after its tick, and each pause in the track is a still or empty frame. The sample music in each is the reference reel's own audio: replace it with a licensed track cut to the same shape before publishing.
 
 **Any video with a generated person** (a character from `characters/`, e.g. `stream-clip`) follows
 [characters/AGENT.md](characters/AGENT.md) first: the character is locked (role, style, tone, sheet, voice, test take,
@@ -627,6 +642,55 @@ Fields are in `templates/edit-swarm/README.md`; the scene-by-scene source analys
   - the outro line fits on one line.
 
 **Final:** `pnpm render:edit-swarm`.
+
+## Selling Film (`templates/selling-film`)
+
+A **landscape** (1920×1080) film of a product's selling points. No voice and no people: heavy type that lands one phrase
+per beat, and white product windows that prove each claim. Built from an ordered list of `scenes`,
+each with a `kind` and `seconds`:
+
+| Kind | What it shows |
+| --- | --- |
+| `icon` | the app icon as a slowly turning tile |
+| `word` | one word filling the frame; several replace each other, one per beat |
+| `build` | a phrase that grows piece by piece, then shrinks over one huge word. With one part: a line and a verdict under it |
+| `stack` | lines landing one after another; `size: "small"` is left-aligned fine print |
+| `screen` | a product window: `board`, `chat`, `doc` (`write` or `edit`), `menu`, `prompt`, `result`, or `media` (a screenshot or recording) |
+| `wall` | a tilted wall of things made |
+| `orbit` | the mark in a labelled tile with platform icons circling it |
+| `schedule` | a task card over a week axis that steps along |
+| `formats` | a word, format tiles popping in, a count line |
+| `slides` | the top-level `slides` on a ring |
+| `stat` | a label and one big figure |
+| `inline` | lines of type with slide thumbnails set into them (`{2}` is slide 2) |
+| `end` | logo and URL |
+
+`theme` is `flat` by default (a dark and a light ground, flat type, one accent colour in `colors`; a scene takes `"ground": "light"`); `chrome` is the reference's black, silver and violet look.
+
+Fields are in `templates/selling-film/README.md`; the scene-by-scene source analysis is in `BREAKDOWN.md`.
+
+**Ask for:**
+1. the selling points, in order, each as a short claim (required);
+2. what the product shows for each claim: the text on screen, or screenshots and recordings (required). **Never invent numbers**; the sample's (49%, 20%, 11 formats, 3分52秒) come from the reference and must be replaced or removed;
+3. a music track (recommended; without one the film is silent);
+4. images for the wall and the slides (optional; text cards are drawn otherwise).
+
+**Build it (no user input):**
+1. Copy the files into `templates/selling-film/assets/inputs/`.
+2. Keep the reference pattern: `icon` → name → what it is → for each selling point a type scene, then the `screen` that proves it → one long `prompt` demo → `result` → verdicts → `slides` → `stat` → `inline` slogan → `end`.
+3. Split each claim into two to four short `parts` and one `big` word. Use `style: "accent"` for at most three chapter words.
+4. Keep type scenes at 0.8–1.5 s and product scenes at 1.1–3.7 s. With music, put the cuts on its beats.
+5. Run `pnpm build:selling-film`, or `node templates/selling-film/scripts/build.mjs --config <file>` for another config.
+
+**Preview:**
+- **Stills:** `hyperframes snapshot templates/selling-film --at <times>`, one per scene, late in the scene (the build's `metadata.scenes` has the times). Add `--against <reference.mp4>` to see each beside the reference.
+- **Live player:** `--port 3036`.
+- **Check that:**
+  - the replacement text in a `doc` edit does not run into the next block;
+  - a long `prompt` fits on one line;
+  - `wall` titles fit their cards.
+
+**Render:** `pnpm render:selling-film` → `templates/selling-film/renders/selling-film.mp4`.
 
 ## Manual SAM2 (face not detected, wrong mask, person size)
 

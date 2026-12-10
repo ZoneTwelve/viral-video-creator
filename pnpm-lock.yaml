@@ -12,6 +12,18 @@ importers:
         specifier: 0.0.7
         version: 0.0.7
 
+  templates/beat-drop:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
   templates/edit-swarm:
     dependencies:
       gsap:
@@ -66,6 +78,27 @@ importers:
         specifier: 0.9.98
         version: 0.9.98
 
+  templates/glow-prompt:
+    dependencies:
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/glow-up:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
   templates/launch-teaser:
     dependencies:
       gsap:
@@ -86,6 +119,44 @@ importers:
 
   templates/notes-diff:
     dependencies:
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/paper-panels: {}
+
+  templates/paper-stage:
+    dependencies:
+      '@napi-rs/canvas':
+        specifier: 1.2.1
+        version: 1.2.1
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/photo-cutout:
+    dependencies:
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/polish-reveal:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      '@fontsource/noto-sans-tc':
+        specifier: 5.2.8
+        version: 5.2.8
       gsap:
         specifier: 3.14.2
         version: 3.14.2
@@ -120,8 +191,41 @@ importers:
         specifier: 0.9.98
         version: 0.9.98
 
+  templates/pulse-reel:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
   templates/quickcut-tutorial:
     dependencies:
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/screen-share:
+    dependencies:
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/selling-film:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
       gsap:
         specifier: 3.14.2
         version: 3.14.2
@@ -147,6 +251,21 @@ importers:
         specifier: 0.9.98
         version: 0.9.98
 
+  templates/stutter-drop:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      '@fontsource/noto-sans-tc':
+        specifier: 5.2.8
+        version: 5.2.8
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
   templates/swap-list:
     dependencies:
       gsap:
@@ -157,6 +276,36 @@ importers:
         version: 0.9.98
 
   templates/switch-ad:
+    dependencies:
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/totem-save:
+    dependencies:
+      '@fontsource/noto-sans-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      '@fontsource/noto-sans-tc':
+        specifier: 5.2.8
+        version: 5.2.8
+      '@fontsource/noto-serif-sc':
+        specifier: 5.2.8
+        version: 5.2.8
+      '@fontsource/noto-serif-tc':
+        specifier: 5.2.8
+        version: 5.2.8
+      gsap:
+        specifier: 3.14.2
+        version: 3.14.2
+      hyperframes:
+        specifier: 0.9.98
+        version: 0.9.98
+
+  templates/ui-cards:
     dependencies:
       gsap:
         specifier: 3.14.2
@@ -326,6 +475,18 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource/noto-sans-sc@5.2.8':
+    resolution: {integrity: sha512-8T8HxIS3uAMCfaQawKRH/6yYZ1oRnJZB/CrGwfxGgJa+zAOBgx2lqZMiTY/WbQpLGlPRqX4zHXJYI09CI2q6tA==}
+
+  '@fontsource/noto-sans-tc@5.2.8':
+    resolution: {integrity: sha512-YGeoh/XCBJm9iSUuyDIpw0pd7I+XiO7HI3Tq+38j4fuIjykURHhUDRtjkIFkEzjg8BKZ6MNdyyXHXor1fdoGQg==}
+
+  '@fontsource/noto-serif-sc@5.2.8':
+    resolution: {integrity: sha512-C7fAr+d1GjOAw1qIbntsnqbA3l5dkdzcmNNgeCXLC8QZ7VNubL7MTrX8UcYKHceX4mI//z8gGtXbOeeQrB6P7g==}
+
+  '@fontsource/noto-serif-tc@5.2.8':
+    resolution: {integrity: sha512-GVduDMy/WyWd9MhITJcEJIb1ThsyfWRXTormNAOwgBsPsuguAvjfk5PJAj0mu0U9NK6s9DrB2acwKfRR3dO69g==}
+
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
     engines: {node: '>=20'}
@@ -477,6 +638,76 @@ packages:
     engines: {node: '>=20.9.0'}
     cpu: [x64]
     os: [win32]
+
+  '@napi-rs/canvas-android-arm64@1.2.1':
+    resolution: {integrity: sha512-CtM+0Xieqc8jMyIm6sPLbnvDut4/BmSAP+HQnbbwPcw3ZG+bY1NhwndtpOzAPcNbIPyWuiShSF99/Ja7vYeXbw==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [android]
+
+  '@napi-rs/canvas-darwin-arm64@1.2.1':
+    resolution: {integrity: sha512-DazlaWwTa1xIdROpA8e95ttU4yNedl6brXbqBm+upoQ/1WIpmDu4zwanYp6ftGIbrjMld/OjJK15kFrDPWLoEQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@napi-rs/canvas-darwin-x64@1.2.1':
+    resolution: {integrity: sha512-XU9zFjeRusfeP49/Dk4CNqvMzxOiBtrl6Qoyndp2Wxk0LhJxgiUhhSMGLIripipZZKfKJOo1h/k8FswMVk0PuA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
+    resolution: {integrity: sha512-24R1MI8ZcWSrqU5rD+hRelWsoExMc4Bo8vRbIIge4f5X97P4pvrPMIMV0e5szSyU9y5aF8gA+CCXwWWRwFthYg==}
+    engines: {node: '>= 10'}
+    cpu: [arm]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
+    resolution: {integrity: sha512-2pxxAlQ3wTYxqZnuqXhQbE4sTvLC1/dYkuPpudggCgvQXRb6KYm6K01UAL2kWqpkTqFmy6kHfIjLJ/86vQhOnQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
+    resolution: {integrity: sha512-+Ksk8ilbmbA4oMu+BfOL/WZMeDY0Z40TblthqS8Ssr6K7MFXh9707O1H3uJcVx3H7plXWsDuycGai20FBRO0sg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
+    resolution: {integrity: sha512-B7Y0cljUn/kTmDiSJ7q94axEvQMJLoJZX8FDf8+JdvAkQiUR2tHnDomGIxtHsvXGmzf3UE736YdtvNLEfCDjdg==}
+    engines: {node: '>= 10'}
+    cpu: [riscv64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
+    resolution: {integrity: sha512-1/7y8Yx589PcQE8Xuvc0ZLRwEsjA1FonfV+ZWUS4s+pwI6Aa5i+VHUhAv+pR1692A+mIjuaH5FpH89+CFK0Nng==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+
+  '@napi-rs/canvas-linux-x64-musl@1.2.1':
+    resolution: {integrity: sha512-fiO90vFdt9Kq3v+sPHSczzbpRi2CTMx6NQdfD31zfJFeouXVR8EeiGyHpXuV5wwE6ui7IQLmVTHq7Uz3V0xq/w==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+
+  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
+    resolution: {integrity: sha512-COZrzxhGGpWwP+3xMtppDz3J7ycLKsIZfClKxAmJRZFR5sVmiujy+ShnMyzmQtzTzpFInxkzQ35maAxYjR88kA==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
+    resolution: {integrity: sha512-oPzPLrFlox/NAcqVVT8mHaXF0FsQ2XXX3nWy/l5yV/NksxBf9V/nnCes+O5fz+xzzwDNVjL5EOk7+siz5HmfCA==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [win32]
+
+  '@napi-rs/canvas@1.2.1':
+    resolution: {integrity: sha512-dTFJYKi4eE9Yr9FlLi7hN/Q+15VVmpnA1HrKkTzGQuWiVw5MWBL2reLXAaXUMENmzKxtlqYCtCp1NIeQqx+uEA==}
+    engines: {node: '>= 10'}
 
   '@puppeteer/browsers@3.3.0':
     resolution: {integrity: sha512-ZiOVHQ5KmsinwZJMwRc/a3xsGHbi9dRuAyf2gq4i9J5vRaI4r7SSIaJUniF1JVClG+qNoVdtBBWfL08N9Oib6g==}
@@ -862,6 +1093,14 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@fontsource/noto-sans-sc@5.2.8': {}
+
+  '@fontsource/noto-sans-tc@5.2.8': {}
+
+  '@fontsource/noto-serif-sc@5.2.8': {}
+
+  '@fontsource/noto-serif-tc@5.2.8': {}
+
   '@hono/node-server@2.1.11(hono@4.13.22)':
     dependencies:
       hono: 4.13.22
@@ -972,6 +1211,53 @@ snapshots:
 
   '@img/sharp-win32-x64@0.35.5':
     optional: true
+
+  '@napi-rs/canvas-android-arm64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-darwin-arm64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-darwin-x64@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-linux-x64-musl@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
+    optional: true
+
+  '@napi-rs/canvas@1.2.1':
+    optionalDependencies:
+      '@napi-rs/canvas-android-arm64': 1.2.1
+      '@napi-rs/canvas-darwin-arm64': 1.2.1
+      '@napi-rs/canvas-darwin-x64': 1.2.1
+      '@napi-rs/canvas-linux-arm-gnueabihf': 1.2.1
+      '@napi-rs/canvas-linux-arm64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-arm64-musl': 1.2.1
+      '@napi-rs/canvas-linux-riscv64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-x64-gnu': 1.2.1
+      '@napi-rs/canvas-linux-x64-musl': 1.2.1
+      '@napi-rs/canvas-win32-arm64-msvc': 1.2.1
+      '@napi-rs/canvas-win32-x64-msvc': 1.2.1
 
   '@puppeteer/browsers@3.3.0(yauzl@3.4.0)':
     dependencies:

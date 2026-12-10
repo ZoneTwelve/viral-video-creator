@@ -25,6 +25,19 @@
 | [line-lesson](templates/line-lesson/README.md) | 無人臉知識講解：黑底白色發光線條，先出題讓觀眾猜、揭曉答案、點出觀念名稱，再用曲線、彈跳球跑道、步驟清單講道理，結尾是品牌與聯絡方式，只要文字 |
 | [structure-behind](templates/structure-behind/README.md) | 直式知識圖解：「XX 背後的結構」，上方視窗逐張播放階段卡片，下方剪輯時間軸的方塊隨播放頭亮起，主題與階段可換，結尾是品牌與聯絡方式，只要文字 |
 | [switch-ad](templates/switch-ad/README.md) | 「我唔再用 X 喇」對比口播廣告：自拍人物講痛點，上下分割示範 YouMind，結尾卡；人物是留空的插槽，片段生成後放進去即可 |
+| [selling-film](templates/selling-film/README.md) | 橫式產品賣點片：黑底銀色大字一拍一句，每個賣點後接 HTML 重建的產品視窗，成果牆、平台環繞、週次排程、格式圖示，只要文字 |
+| [pulse-reel](templates/pulse-reel/README.md) | 直式品牌節奏短片：兩種純色底加一個強調色，大數字開場、逐字自我介紹、名稱／卡片／方格三段一拍一張的快閃、累加清單、成果牆、Logo 收尾並轉場回開頭，只要文字 |
+| [paper-panels](templates/paper-panels/README.md) | 紙片人分鏡：上方產品面板、中間字幕帶、下方紙片人舞台的分割版面；一句旁白一幕，嘴型和字幕切點照強制對齊的逐字時間，人物是一組可抽換的命名姿勢；Python 直接算圖，不需要瀏覽器 |
+| [beat-drop](templates/beat-drop/README.md) | 直式平面產品轉場短片，照一首音樂的人聲、停頓和 drop 剪：drop 前鉤子與痛點標籤隨人聲堆疊、靜音時只剩一個不動的方塊，drop 白閃出品牌，之後每個 kick 換一張產品畫面（推移、圓形展開、上升、對開、推近、橫掃、落下），品牌收尾，只要文字 |
+| [glow-up](templates/glow-up/README.md) | 直式「以前 → 現在」產品對比短片：照參考音樂的斷音、停拍和 drop 剪，前半淺色底一拍一個字／圖示／視窗，停拍時定格、留白，drop 硬切到產品畫面，之後每小節動兩拍、定格兩拍，只要文字 |
+| [stutter-drop](templates/stutter-drop/README.md) | 直式 9.8 秒平面短片，畫面完全掛在一首音樂的拍點上：範例「你的簡報還長這樣嗎？」第一秒起醜簡報一拍一張、鼓聲抽掉時整面停住、斷續重音閃醜簡報且每段靜音都是空白，drop 時 With YouMind 加 7 張漂亮簡報一拍一張；圖可換成自己的，也可以只用文字（範例投影片是第三方佔位圖） |
+| [polish-reveal](templates/polish-reveal/README.md) | 直式 17 秒平面短片，照一首「沒拍子的長音 → 斷掉靜止 → drop」的歌說改之前／改之後：範例「換個配色，救不了你的簡報」醜簡報在長音裡等速捲過、低音進來切滿版特寫、Before 那張在聲音消失時凍住褪灰，drop 落地白閃一格、上方 Try this＋YouMind 字標、下面 7 張漂亮簡報跟著拍手換，最後只留 Try this／YouMind；圖可換成自己的，也可以只用文字（範例投影片是第三方佔位圖） |
+| [totem-save](templates/totem-save/README.md) | 直式 12.1 秒 CSS 3D 草稿風短片，照參考片（機車不死圖騰迷因）的聲音事件剪：方塊人偶在灰色 3D 攝影棚衝向一張 2003 年風格醜簡報，收油門時半空定格，撞穿簡報掉進裡面，聲音一斷就拍在背牆上定格；YouMind 標誌像不死圖騰一樣旋轉升起救活他，簡報元件隨三下悶響翻面變新，切回攝影棚新簡報組好、人偶超級英雄落地；兩張簡報從同一組文字畫出來，也可換成自己的圖，只要文字 |
+| [paper-stage](templates/paper-stage/README.md) | 直式紙片人短片：表情鏡頭用白底或手作紙背景，產品鏡頭由真實錄影鋪滿畫布，角色直接站在畫面裡；紙片、道具、嘴型按 10 fps 換格，錄影維持流暢 |
+| [photo-cutout](templates/photo-cutout/README.md) | 直式照片剪紙短片：真實照片沿輪廓剪下、帶白色紙邊和影子，像紙偶一樣一格一格跳進畫面、歪頭、把畫面推走，產品螢幕錄影貼在紙卡上流暢播放 |
+| [screen-share](templates/screen-share/README.md) | 橫式螢幕分享實況：整個畫面是一個瀏覽器視窗，裡面是 HTML 重建的產品畫面，角落鏡頭圈放主講人，字幕和畫面動作對齊逐字時間 |
+| [ui-cards](templates/ui-cards/README.md) | 直式 UI 卡片口播講解：人物是留空的插槽（下方滿寬、內嵌小窗、全畫面三種版面），放入一支口播影片就會填上並改用它的聲音；深色底，終端打字鉤子加橘色反白，HTML 重建的 App 清單、設定表單、步驟清單、收件匣、寄信審核卡、時間軸與計時卡一張接一張，等寬小字幕，TTS 旁白經強制對齊、換場落在字上，只要文字（App 圖示與 3D 角色是第三方佔位圖） |
+| [glow-prompt](templates/glow-prompt/README.md) | 橫式 14.9 秒 AI 助理產品片，沒有旁白也沒有人物：淺色點陣底一道光條收成品牌標誌、字標逐字打出，切暗場變粒子大字，再進介面逐字打出需求、拖入檔案、結果卡翻面，最後字標簽名收尾，只要文字（配樂暫用參考片原音） |
 
 ```text
 viral-video-creator/
