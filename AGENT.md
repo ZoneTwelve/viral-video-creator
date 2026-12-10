@@ -674,6 +674,7 @@ the template. The ProRes file is about 30 MB per second; `pnpm clean:editorial-e
 | `tools/sam2/` | SAM2 Core ML person cutout. |
 | `pnpm youmind` | YouMind CLI (`@youmind-ai/cli`) for AI video and audio generation (Seedance, ElevenLabs, …). There is no direct endpoint for them: run `pnpm youmind call createChat --message "<what to generate, naming the model>"`, read the result with `listMessages --chatId`, then `download --id` for the CDN URL. Needs `YOUMIND_API_KEY`. |
 | `scripts/setup.mjs` | Installs and checks every dependency. |
+| `BREAK_DOWN_VIRAL.md` | How to break a reference video down scene by scene into a `BREAKDOWN.md` (cuts checked frame by frame, a screenshot per scene, measured onsets and colours) before a build agent remakes it, and how to check the remake against it. Examples: `idea/45-glow-prompt-models/BREAKDOWN.md`, `idea/42-luka-one-folder-remake/BREAKDOWN.md`. |
 
 ## Cleaning up
 
