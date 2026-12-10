@@ -1,0 +1,12 @@
+Brand logo files in this folder are the companies' own marks, copied unchanged from the npm package
+@lobehub/icons-static-svg 1.107.0 (https://www.npmjs.com/package/@lobehub/icons-static-svg), by way of
+idea/45-glow-prompt-models/logos/. The trademarks belong to their owners (Google Gemini, Anthropic Claude, OpenAI,
+xAI Grok, ByteDance, Alibaba); they are used here to show each brand's own mark in an internal preview film.
+
+gemini-color.svg     Google Gemini sparkle (colour)                     preset neon
+claude-color.svg     Anthropic Claude mark (#D97757)                    preset opus
+openai.svg           OpenAI blossom (one colour: tinted black/white)    preset astra
+grok.svg             xAI Grok mark (one colour: tinted black/white)     preset grok
+bytedance-color.svg  ByteDance logo (colour)                            preset seedance
+alibaba-color.svg    Alibaba logo (#FF6003)                             (kept; no longer used by a preset)
+happywan.svg: official HappyWan brand mark (happywan.cn), supplied by the user 2026-12-10.   preset happywan

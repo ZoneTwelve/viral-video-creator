@@ -1,0 +1,13 @@
+{
+  "preset": "neon",
+  "language": "en",
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1
+  },
+  "greeting": "Hi Alex",
+  "question": "Where should we start?",
+  "prompt": "Help me organize this Document",
+  "upload": { "label": "Upload Document" },
+  "analyzing": "Analyzing"
+}
