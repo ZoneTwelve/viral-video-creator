@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Stutter drop</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="{{CJK_CSS}}">
+  <style>
+    @font-face { font-family: 'Drop'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --ground: {{GROUND}}; --ink: {{INK}}; --accent: {{ACCENT}}; --f: 'Drop', '{{CJK_FAMILY}}', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #stutter-drop { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--f); font-weight: 800; letter-spacing: -.035em; }
+    .scene { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .scene em { font-style: normal; color: var(--accent); }
+    .t { white-space: nowrap; line-height: 1.12; }
+    .lines { text-align: center; }
+    /* Words live in the band every platform leaves clear above its action rail: 288–840 px down, centred. */
+    .band { position: absolute; left: 0; right: 0; top: 288px; height: 552px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .fill { position: absolute; inset: 0; transform-origin: 50% 40%; }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; margin: 0 auto; }
+
+    /* Riff: the hook, a grey flash of the ground on the strong hits, flat grey bands on the others. */
+    .flash { position: absolute; inset: 0; background: color-mix(in srgb, var(--ink) 26%, var(--ground)); opacity: 0; }
+    .bars { position: absolute; inset: 0; opacity: 0; }
+    .bars i { position: absolute; left: 0; width: 100%; }
+    /* With riff pictures: the hook as a compact block at the top of the band, the picture in the zone under it. */
+    .head { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    .later, .rp { opacity: 0; }
+    .rp { position: absolute; } .rp.on { opacity: 1; }
+    .rp > span { width: 100%; height: 100%; }
+
+    /* Stutter: one stab at a time, its word over a square crop; an echo is the same stab, dim and a little smaller. */
+    .stab { position: absolute; inset: 0; opacity: 0; }
+    .pile { position: absolute; left: 0; right: 0; top: 288px; height: 960px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+    .crop { width: 720px; height: 720px; flex: none; border-radius: 24px; overflow: hidden; background: #FFFFFF; }
+    .crop .pic { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; transform: scale(1.4); }
+    /* A whole picture (a slide) in a frame of its own shape. */
+    .shot { flex: none; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+    .shot .pic { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; }
+    .dim { opacity: .3; transform: scale(.94); }
+
+    /* Drop: the lines and the brand in the clear band, the product picture under them. */
+    .top { opacity: 0; }
+    .top .t { line-height: 1.08; }
+    .sig { margin-top: 26px; }
+    .sig small { display: block; margin-top: 8px; font-size: 30px; font-weight: 500; letter-spacing: -.01em; color: color-mix(in srgb, var(--ink) 62%, var(--ground)); }
+    .card { position: absolute; left: 160px; top: 868px; width: 760px; height: 494px; opacity: 0; }
+    .card .in { width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #FFFFFF; }
+    .card .pic { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; }
+    .skel { height: 100%; padding: 34px 38px; color: #141414; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 38px; margin-bottom: 24px; }
+    .skel i { display: block; height: 16px; margin-bottom: 16px; border-radius: 8px; background: #E4E2E6; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--accent) 24%, #FFFFFF); }
+    .wash { position: absolute; inset: 0; opacity: 0; }
+    .wash.white { background: var(--ink); }
+    .wash.burst { background: radial-gradient(circle at 50% 58%, #FFFFFF 0%, rgba(255, 255, 255, .85) 22%, rgba(255, 255, 255, 0) 70%); }
+    .wash.accent { background: radial-gradient(circle at 50% 58%, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 34%, transparent 76%); }
+  </style>
+</head>
+<body>
+  <div id="stutter-drop" data-composition-id="stutter-drop" data-start="0" data-duration="{{DURATION}}" data-width="1080" data-height="1920">
+{{SCENES}}
+{{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#stutter-drop', { opacity: 1 }, plan.duration);
+    window.__timelines['stutter-drop'] = tl;
+  </script>
+</body>
+</html>

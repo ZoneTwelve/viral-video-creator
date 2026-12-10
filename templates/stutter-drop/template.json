@@ -1,0 +1,45 @@
+{
+  "language": "zh-TW",
+  "colors": {
+    "ground": "#141414",
+    "ink": "#F7F7F7",
+    "accent": "#EC0004"
+  },
+  "brand": "YouMind",
+  "logo": {
+    "wordmark": "assets/brand/youmind-logo.svg"
+  },
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1
+  },
+  "url": "youmind.com",
+  "hook": ["你的簡報", "*還長這樣嗎？*"],
+  "riff": [
+    { "image": "assets/sample/ugly-01.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-02.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-03.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-04.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-05.jpg", "fit": "whole" }
+  ],
+  "stabs": [
+    { "image": "assets/sample/ugly-06.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-07.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-08.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-09.jpg", "fit": "whole" },
+    { "image": "assets/sample/ugly-10.jpg", "fit": "whole" }
+  ],
+  "drop": {
+    "lines": ["With"],
+    "logo": 96,
+    "cards": [
+      { "image": "assets/sample/good-A.jpg", "fit": "whole" },
+      { "image": "assets/sample/good-B.jpg", "fit": "whole" },
+      { "image": "assets/sample/good-C.jpg", "fit": "whole" },
+      { "image": "assets/sample/good-D.jpg", "fit": "whole" },
+      { "image": "assets/sample/good-E.jpg", "fit": "whole" },
+      { "image": "assets/sample/good-F.jpg", "fit": "whole" },
+      { "image": "assets/sample/good-G.jpg", "fit": "whole" }
+    ]
+  }
+}

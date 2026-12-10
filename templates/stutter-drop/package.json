@@ -1,0 +1,22 @@
+{
+  "name": "@viral-video-creator/stutter-drop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node --test scripts/build.test.mjs",
+    "check": "node scripts/build.mjs && hyperframes lint . && hyperframes check .",
+    "preview": "node scripts/build.mjs && hyperframes preview . --port 3044",
+    "render": "node scripts/build.mjs && hyperframes render . --output renders/stutter-drop.mp4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "5.2.8",
+    "@fontsource/noto-sans-tc": "5.2.8",
+    "gsap": "3.14.2",
+    "hyperframes": "0.9.98"
+  }
+}
