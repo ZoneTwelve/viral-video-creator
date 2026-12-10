@@ -1,0 +1,244 @@
+{
+  "voice": {
+    "engine": "tts",
+    "refAudio": "assets/inputs/voice/en-us-male-tech-creator.wav",
+    "refText": "With its own browser, you can take over at any time. And if you're already on OpenAI Dots, OpenDots gives you a whole team of specialist bots, with each one doing its own job. And this is what's happening in open source right now.",
+    "language": "english",
+    "seed": 21,
+    "rate": 190,
+    "tempo": 1,
+    "gap": 0.15,
+    "volume": 1
+  },
+  "person": { "video": "", "faceFocus": 0.42, "character": "" },
+  "music": { "file": "", "volume": 0.35, "bed": true },
+  "sfx": true,
+  "colors": { "ground": "#F3EADD", "accent": "#EF7B63", "ok": "#8FD3A8" },
+  "scenes": [
+    {
+      "kind": "clones",
+      "person": "wide",
+      "captions": false,
+      "say": [
+        "What happens when every big AI lab launches an always-on agent?",
+        "Open source rebuilds all four in two weeks and hands you all of them for free."
+      ],
+      "apps": [
+        { "icon": "assets/generated/grok-bot.png", "name": "Grok Bot", "by": "xAI", "clone": { "icon": "assets/generated/open-bot.png", "name": "OpenBot", "note": "Open source", "later": "8 days later" } },
+        { "icon": "assets/generated/muse.png", "name": "Muse", "by": "Meta", "clone": { "icon": "assets/generated/open-muse.png", "name": "OpenMuse", "note": "Open source", "later": "14 days later" } },
+        { "icon": "assets/generated/dots.png", "name": "dots", "by": "OpenAI", "clone": { "icon": "assets/generated/open-dots.png", "name": "OpenDots", "note": "Open source", "later": "2 days later" } },
+        { "icon": "assets/generated/claude-duet.png", "name": "Claude Duet", "by": "Anthropic", "clone": { "icon": "assets/generated/open-duet.png", "name": "OpenDuet", "note": "Open source", "later": "6 days later" } }
+      ],
+      "badge": "Always on",
+      "free": "Free",
+      "terminal": [
+        { "at": 0, "lines": ["Every big", { "text": "{AI lab}", "big": true }] },
+        { "at": "1", "lines": [{ "text": "{Open source}", "big": true }, "rebuilds all four"] },
+        { "at": "1:two", "lines": [{ "text": "in {2 weeks}", "big": true }] },
+        { "at": "1:hands", "lines": ["hands you all of them", { "text": "for FREE", "big": true }] }
+      ],
+      "cues": { "clones": "1:rebuilds", "later": "1:weeks", "free": "1:free" }
+    },
+    {
+      "kind": "connect",
+      "person": { "layout": "wide", "changes": [{ "at": "1", "layout": "inset" }] },
+      "say": [
+        "They do the same job as the real ones,",
+        "and they're even better because you can plug in any model you want,",
+        "even free and open source ones."
+      ],
+      "pairs": [
+        [{ "icon": "assets/generated/claude-duet.png", "name": "Claude Duet" }, { "icon": "assets/generated/open-duet.png", "name": "OpenDuet" }],
+        [{ "icon": "assets/generated/grok-bot.png", "name": "Grok Bot" }, { "icon": "assets/generated/open-bot.png", "name": "OpenBot" }],
+        [{ "icon": "assets/generated/muse.png", "name": "Muse" }, { "icon": "assets/generated/open-muse.png", "name": "OpenMuse" }],
+        [{ "icon": "assets/generated/dots.png", "name": "dots" }, { "icon": "assets/generated/open-dots.png", "name": "OpenDots" }]
+      ],
+      "brand": { "icon": "assets/generated/open-bot.png", "name": "OpenBot" },
+      "title": "Connect your AI",
+      "providers": [
+        { "icon": "assets/generated/openai.png", "name": "OpenAI" },
+        { "icon": "assets/generated/anthropic.png", "name": "Anthropic" },
+        { "icon": "assets/generated/gemini.png", "name": "Google Gemini" },
+        { "icon": "assets/generated/xai.png", "name": "xAI" },
+        { "icon": "assets/generated/unbiased.png", "name": "Unbiased AI" },
+        { "icon": "assets/generated/cloud.png", "name": "Any OpenAI-compatible endpoint" }
+      ],
+      "pick": 5,
+      "note": "Azure, Bedrock, Mistral, DeepSeek, {Ollama}, vLLM or your own.",
+      "fields": [
+        { "label": "Base URL", "value": "http://localhost:11434/v1" },
+        { "label": "Model name", "value": "qwen3.6" }
+      ],
+      "cues": { "card": "1", "pick": "2" }
+    },
+    {
+      "kind": "phones",
+      "person": { "layout": "zoom", "hints": [{ "at": "0:open", "text": "Point up at the phones" }] },
+      "say": ["Here's the open version of {Claude Duet}."],
+      "phones": [
+        { "icon": "assets/generated/claude-duet.png", "name": "Claude Duet", "date": "Monday, October 26", "greeting": "Good morning, Maya.", "section": "Your brief", "rows": ["3 meetings today", "Reply to Priya", "Lease renewal due Friday"] },
+        { "icon": "assets/generated/open-duet.png", "name": "OpenDuet", "date": "Monday, October 26", "greeting": "Afternoon, Maya.", "section": "Needs you", "rows": ["Move Thursday's call to 10?", "Sign the lease renewal", "5 emails can wait"] }
+      ],
+      "cues": { "second": "0:version" }
+    },
+    {
+      "kind": "steps",
+      "person": "none",
+      "say": ["Just copy the repo and install it,", "then just sign in,", "point it at any model you already use,", "and start it."],
+      "steps": [
+        { "label": "Copy", "at": "0:copy", "widget": { "type": "repo", "icon": "assets/generated/open-duet.png", "name": "OpenDuet", "tag": "Public", "done": "Copied", "button": "Code" } },
+        { "label": "Install", "at": "0:install", "widget": { "type": "icon", "icon": "assets/generated/open-duet.png" } },
+        { "label": "Sign in", "at": "1:sign", "widget": { "type": "pill", "text": "Signed in" } },
+        { "label": "Any model", "at": "2:model", "widget": { "type": "icons", "icons": ["assets/generated/openai.png", "assets/generated/anthropic.png", "assets/generated/gemini.png", "assets/generated/xai.png"], "pick": 1 } },
+        { "label": "Start", "at": "3:start", "widget": { "type": "app", "date": "Monday, October 26", "title": "Afternoon, Maya.", "section": "Needs you" } }
+      ]
+    },
+    {
+      "kind": "inbox",
+      "person": { "layout": "wide", "changes": [{ "at": "1:sorted", "layout": "inset" }] },
+      "say": ["Then I connected it to my inbox,", "and it sorted everything into what needs me and what can wait."],
+      "mascot": "assets/generated/open-duet.png",
+      "title": "Connect your apps",
+      "app": { "icon": "assets/generated/gmail-calendar.png", "label": "Gmail and Google Calendar", "done": "Connected" },
+      "emails": [
+        { "from": "Newsletter", "subject": "This week in design" },
+        { "from": "Priya", "subject": "Can we move Thursday's call to 10?" },
+        { "from": "Bank", "subject": "Your statement is ready" },
+        { "from": "Dentist", "subject": "Checkup reminder for next month" },
+        { "from": "Landlord", "subject": "Lease renewal: sign by Friday" },
+        { "from": "Gym", "subject": "New class times" },
+        { "from": "Delivery", "subject": "Your parcel is on its way" }
+      ],
+      "needs": {
+        "label": "Needs you",
+        "items": [
+          { "title": "Priya · Move Thursday's call to 10?", "note": "Wants an answer today", "action": "Start" },
+          { "title": "Landlord · Lease renewal by Friday", "note": "Needs your signature this week", "action": "Start" }
+        ]
+      },
+      "later": { "label": "Can wait", "title": "5 emails can wait", "note": "Newsletter, Bank, Dentist, Gym, Delivery" },
+      "cues": { "list": "1", "sort": "1:everything" }
+    },
+    {
+      "kind": "approve",
+      "person": "inset",
+      "say": ["Then it wrote the replies,", "but it won't send a single one until I {hit yes}."],
+      "mascot": "assets/generated/open-duet.png",
+      "title": "Send email",
+      "meta": "Gmail · Priya",
+      "fields": [{ "label": "To", "value": "Priya" }, { "label": "Subject", "value": "Re: Thursday's call" }],
+      "body": ["Hi Priya,", "Thursday at 10 works.", "See you then."],
+      "refuse": "Refuse",
+      "allow": "Allow once",
+      "always": "Always allow",
+      "sent": "Sent",
+      "cues": { "click": "1:yes" }
+    },
+    {
+      "kind": "twins",
+      "person": { "layout": "inset", "changes": [{ "at": 0.05, "layout": "wide" }], "hints": [{ "at": "1:open", "text": "Point up at the clone icons" }] },
+      "say": ["And if you're already using one of the big ones,", "just connect it to its open source twin and sign into your account."],
+      "apps": [
+        { "icon": "assets/generated/claude-duet.png", "name": "Claude Duet" },
+        { "icon": "assets/generated/grok-bot.png", "name": "Grok Bot" },
+        { "icon": "assets/generated/muse.png", "name": "Muse" },
+        { "icon": "assets/generated/dots.png", "name": "dots" }
+      ],
+      "clones": [
+        { "icon": "assets/generated/open-duet.png", "name": "OpenDuet" },
+        { "icon": "assets/generated/open-bot.png", "name": "OpenBot" },
+        { "icon": "assets/generated/open-muse.png", "name": "OpenMuse" },
+        { "icon": "assets/generated/open-dots.png", "name": "OpenDots" }
+      ],
+      "signin": {
+        "brand": "CopilotKit",
+        "title": "Continue to CopilotKit",
+        "buttons": [{ "icon": "assets/generated/github.png", "name": "GitHub" }, { "icon": "assets/generated/gemini.png", "name": "Google" }]
+      },
+      "cues": { "clones": "1", "signin": "1:sign", "click": "1:account" }
+    },
+    {
+      "kind": "monitor",
+      "person": "none",
+      "say": ["If you're already using Grok Bot,", "OpenBot gives every bot its own computer,", "where Grok Bot makes all of them share one."],
+      "from": { "icon": "assets/generated/grok-bot.png", "name": "Grok Bot" },
+      "screen": "assets/generated/shared-screen.png",
+      "to": { "icon": "assets/generated/open-bot.png", "name": "OpenBot" },
+      "check": { "title": "Isolated", "note": "A computer of its own, instead of sharing yours." },
+      "orbs": ["#4A7BD8", "#B455D6", "#1FA6A0", "#E8674F"],
+      "cues": { "to": "1", "check": "1:every", "orbs": "1:computer", "back": "2" }
+    },
+    {
+      "kind": "swap",
+      "person": "wide",
+      "say": ["If you're already using Meta's Muse,", "OpenMuse is your personal one.", "With its own browser,", "you can take over at any time."],
+      "from": { "icon": "assets/generated/muse.png", "name": "Muse" },
+      "to": { "icon": "assets/generated/open-muse.png", "name": "OpenMuse" },
+      "browser": { "title": "Browser", "status": "Reading the page…", "url": "news.ycombinator.com", "bar": "Hacker News", "action": "Take control" },
+      "cues": { "to": "1", "browser": "2", "page": "3", "click": "3:over" }
+    },
+    {
+      "kind": "team",
+      "person": { "layout": "wide", "changes": [{ "at": "0:already", "layout": "inset" }], "hints": [{ "at": "0:dots", "text": "Point up at the logo" }] },
+      "say": ["And if you're already on OpenAI Dots,", "OpenDots gives you a whole team of specialist bots,", "with each one doing its own job."],
+      "logo": "assets/generated/dots-logo.png",
+      "brand": "OpenDots",
+      "bots": [
+        { "image": "assets/generated/bot-1.png", "status": "Opening website", "color": "#9B7CF0" },
+        { "image": "assets/generated/bot-2.png", "status": "Reading page", "color": "#3B7BF0" },
+        { "image": "assets/generated/bot-3.png", "status": "Saving file", "color": "#5FC79A" },
+        { "image": "assets/generated/bot-4.png", "status": "Running terminal", "color": "#F08A4B" }
+      ],
+      "cues": { "team": "1", "status": "2" }
+    },
+    {
+      "kind": "terminal",
+      "person": "full",
+      "captions": false,
+      "say": ["And this is what's happening in open source right now."],
+      "glow": "#7A1E1E",
+      "terminal": [
+        { "at": "0:what's", "lines": ["what's happening in", { "text": "{open source}", "big": true }, "right now"] }
+      ]
+    },
+    {
+      "kind": "timeline",
+      "person": { "layout": "wide", "hints": [{ "at": "1:sourced", "text": "Point up at the last row" }] },
+      "say": ["A big lab will launch something,", "and within two weeks, it's already open sourced."],
+      "span": "2 weeks",
+      "max": 14,
+      "rows": [
+        { "date": "11 Aug", "icon": "assets/generated/grok-bot.png", "clone": "assets/generated/open-bot.png", "days": 8 },
+        { "date": "8 Sep", "icon": "assets/generated/muse.png", "clone": "assets/generated/open-muse.png", "days": 14 },
+        { "date": "29 Sep", "icon": "assets/generated/dots.png", "clone": "assets/generated/open-dots.png", "days": 2 },
+        { "date": "21 Oct", "icon": "assets/generated/claude-duet.png", "clone": "assets/generated/open-duet.png", "days": 6 }
+      ],
+      "focus": 3,
+      "cues": { "bars": "1", "focus": "1:sourced" }
+    },
+    {
+      "kind": "clock",
+      "person": { "layout": "wide", "changes": [{ "at": "0:claude", "layout": "inset" }] },
+      "say": ["With Claude Duet,", "they open sourced the repo within 34 minutes of it going live."],
+      "post": { "icon": "assets/generated/claude-mark.png", "name": "Claude", "handle": "@claudeai", "product": "Claude Duet", "productIcon": "assets/generated/claude-duet.png", "time": "19:09 UTC · Oct 21, 2026" },
+      "count": 34,
+      "unit": "min",
+      "repo": { "icon": "assets/generated/github.png", "owner": "CopilotKit", "name": "OpenDuet", "time": "Created 19:43 UTC · Oct 21, 2026" },
+      "cues": { "count": "1:repo", "repo": "1:going" }
+    },
+    {
+      "kind": "cta",
+      "person": { "layout": "inset", "changes": [{ "at": 0.05, "layout": "wide" }], "hints": [{ "at": "1:four", "text": "Point up at the links" }] },
+      "say": ["Just comment {Open},", "and I'll send you all four links with my exact setup."],
+      "terminal": [{ "at": 0, "lines": [{ "text": "comment {\"OPEN\"}", "big": true }] }],
+      "links": [
+        { "icon": "assets/generated/open-duet.png", "owner": "CopilotKit", "name": "OpenDuet" },
+        { "icon": "assets/generated/open-bot.png", "owner": "CopilotKit", "name": "OpenBot" },
+        { "icon": "assets/generated/open-muse.png", "owner": "CopilotKit", "name": "openmuse" },
+        { "icon": "assets/generated/open-dots.png", "owner": "CopilotKit", "name": "OpenDots" }
+      ],
+      "button": "Setup guide",
+      "cues": { "links": "1:four" }
+    }
+  ]
+}

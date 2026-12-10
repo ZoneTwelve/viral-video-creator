@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"01a25b63-8958-7783-a9af-11b8cb437723"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll use the built-in image generator to create one square image from your prompt."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"DONE"}}
+{"type":"turn.completed","usage":{"input_tokens":48677,"cached_input_tokens":38656,"cache_write_input_tokens":0,"output_tokens":429,"reasoning_output_tokens":0}}
+
+--- stderr ---
+Reading additional input from stdin...

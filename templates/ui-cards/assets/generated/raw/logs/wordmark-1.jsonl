@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"01a25b65-cd98-7822-972a-275f9675f55a"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll use the attached image as the style reference for a single landscape generation."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"DONE"}}
+{"type":"turn.completed","usage":{"input_tokens":52380,"cached_input_tokens":40448,"cache_write_input_tokens":0,"output_tokens":381,"reasoning_output_tokens":0}}
+
+--- stderr ---
+Reading additional input from stdin...
