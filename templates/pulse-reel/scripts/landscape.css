@@ -1,0 +1,52 @@
+
+    /* Landscape (format: landscape, 1920×1080). Added after the portrait rules, so each line here replaces one of them.
+       Type stands at mid-height on the left; a picture and its words stand side by side instead of one above the other. */
+    .hdr { left: 120px; top: 84px; }
+    .hdr b { font-size: 84px; }
+    .hdr.side { top: 0; bottom: 0; width: 480px; display: flex; flex-direction: column; justify-content: center; }
+    .hdr.side b { line-height: 1.16; }
+    .brand { top: 84px; }
+    .stat { top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+    .stat .lab { font-size: 52px; }
+    .blot { left: 850px; top: 390px; }
+    .hello { left: 120px; top: 0; bottom: 0; display: flex; align-items: center; }
+    .lines { left: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+
+    .roll-item, .roll-item.with-photo { top: 0; height: 1080px; }
+    .badge-row { display: flex; align-items: center; gap: 80px; }
+    .roll-item .photo { width: 560px; height: 560px; flex: none; border-radius: 40px; }
+    .idx { left: 120px; top: 950px; font-size: 30px; }
+    .tile { left: 795px; top: 375px; }
+
+    .card { width: 1120px; height: 729px; }
+    .solo { left: 690px; top: 175px; }
+    .strip { top: 175px; }
+    /* The strip slides inside a window right of the header and fades out at the window's left edge. */
+    .strip-win { position: absolute; left: 600px; right: 0; top: 0; bottom: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px); mask-image: linear-gradient(90deg, transparent, #000 90px); }
+    .strip-win.lone { left: 0; -webkit-mask-image: none; mask-image: none; }
+    .lone.card, .lone .card { width: 1380px; height: 898px; }
+    .lone.solo { left: 270px; top: 91px; }
+    .lone .strip { top: 91px; }
+
+    .tally { left: 120px; top: 340px; }
+    .duo { left: 120px; top: 450px; width: 1680px; column-gap: 80px; }
+    .duo-cell { display: flex; align-items: center; gap: 36px; }
+    .duo-n { margin-top: 60px; }
+    .pair { left: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+    .pair small { font-size: 52px; margin-bottom: 10px; }
+    .state { left: 0; top: 0; width: 1920px; height: 1080px; }
+    .state small { font-size: 52px; }
+    .big-row { position: absolute; left: 120px; top: 0; bottom: 0; margin: 0; }
+    .done { position: absolute; left: 1380px; top: 370px; }
+
+    /* The wall fills the right of the frame at full height; its lines stand beside it. */
+    .wall-top, video.wall-video { left: 906px; width: 1014px; height: 1080px; }
+    video.full-video { width: 1920px; height: 1080px; }
+    .under { left: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+
+    .sign { left: 0; right: 0; top: 360px; display: flex; justify-content: center; }
+    .sign-tag { left: 0; right: 0; top: 580px; text-align: center; transform-origin: 50% 50%; font-size: 46px; }
+    .sign-tag small { font-size: 46px; }
+    .sign.left { left: 120px; right: auto; }
+    .sign-tag.left { left: 124px; right: auto; text-align: left; transform-origin: 0 50%; }
+    #wipe { top: -1080px; width: 1920px; height: 1080px; }

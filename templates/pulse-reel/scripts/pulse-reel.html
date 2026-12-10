@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width={{W}},initial-scale=1">
+  <title>Pulse reel</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/vendor/noto-sans-sc/noto-sans-sc.css">
+  <style>
+    @font-face { font-family: 'Reel'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --dark: {{DARK}}; --light: {{LIGHT}}; --blue: {{BLUE}}; --f: {{FONTS}}; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--dark); }
+    #pulse-reel { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--dark); font-family: var(--f); font-weight: 600; letter-spacing: -.04em; }
+    .scene { position: absolute; inset: 0; overflow: hidden; --ground: var(--dark); --ink: var(--light); --soft: #8B8893; --square: #D9D6DE; background: var(--ground); color: var(--ink); }
+    .scene.light { --ground: var(--light); --ink: var(--dark); --soft: #77747F; --square: #C9C5D0; }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .scene .sq { display: inline-block; width: .17em; height: .17em; margin-left: .05em; background: var(--blue); }
+    .ico { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16); display: inline-grid; place-items: center; flex: none; border-radius: 22%; color: #FFFFFF; font-style: normal; font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+    .badge-row { display: grid; justify-items: center; gap: 40px; }
+    .big-row { display: flex; align-items: center; gap: 30px; margin-top: 10px; }
+    .state small .ico { vertical-align: -.16em; margin-right: 14px; }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+    .brand .logo { margin: 0 auto; }
+    .word { position: relative; } .glyph { position: absolute; inset: 0; opacity: 0; }
+    .t { white-space: nowrap; line-height: 1.06; }
+    .t span { display: inline; }
+    /* A line that pops in whole on its beat (scaled from its left edge). */
+    .t.pop { opacity: 0; transform-origin: 0 60%; }
+
+    /* The small two-line header that stays in the top-left corner of a chapter. */
+    .hdr { position: absolute; left: 120px; top: 230px; opacity: 0; }
+    .hdr small { display: block; font-size: 36px; font-weight: 500; letter-spacing: -.02em; }
+    .hdr b { display: block; font-size: 96px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+
+    .brand { position: absolute; left: 0; right: 0; top: 170px; text-align: center; font-size: 30px; }
+    .stat { position: absolute; left: 0; right: 0; top: 460px; text-align: center; }
+    .stat .lab { margin-top: 26px; font-size: 44px; font-weight: 500; letter-spacing: -.03em; opacity: 0; }
+    .blot { position: absolute; left: 430px; top: 520px; width: 220px; height: 220px; background: var(--blue); opacity: 0; }
+    .hello { position: absolute; left: 120px; top: 560px; opacity: 0; }
+    .hello .sq { vertical-align: top; margin-top: .12em; }
+    .lines { position: absolute; left: 120px; top: 560px; }
+    .lines .t { min-height: 1.06em; }
+    .lines .sq { opacity: 0; }
+
+    .roll-item { position: absolute; left: 0; right: 0; top: 680px; height: 500px; display: grid; place-items: center; opacity: 0; }
+    .roll-item .pic { width: 620px; height: 300px; background: center / contain no-repeat; }
+    /* A photo and its name stand taller than a name alone, so the item reaches higher and stays clear of the index line. */
+    .roll-item.with-photo { top: 560px; height: 700px; }
+    .roll-item .photo { width: 520px; height: 520px; border-radius: 36px; overflow: hidden; }
+    .roll-item .photo .pic { width: 100%; height: 100%; background-size: cover; }
+    /* Six ways to set a name, so a run of plain words reads like a run of different marks. */
+    .v0 { font-weight: 800; } .v1 { font-weight: 300; letter-spacing: .22em; } .v2 { font-family: Georgia, 'Noto Sans SC', serif; font-weight: 700; letter-spacing: -.02em; }
+    .v3 { font-weight: 900; font-style: italic; letter-spacing: -.06em; } .v4 { font-weight: 500; letter-spacing: .02em; } .v5 { font-family: Georgia, 'Noto Sans SC', serif; font-weight: 400; letter-spacing: .12em; }
+    .idx { position: absolute; left: 120px; top: 1290px; font-size: 26px; font-weight: 500; letter-spacing: -.01em; color: var(--soft); opacity: 0; }
+    .idx b { color: var(--ink); margin-right: 10px; font-weight: 600; }
+    .tile { position: absolute; left: 375px; top: 765px; width: 330px; height: 330px; display: grid; place-items: center; background: var(--blue); color: #FFFFFF; font-size: 60px; opacity: 0; }
+
+    .strip { position: absolute; left: 0; top: 620px; display: flex; gap: 34px; opacity: 0; }
+    .card { width: 960px; height: 625px; flex: none; border-radius: 20px; overflow: hidden; background: #FFFFFF; color: #0D0B10; }
+    .card .pic, .wall-top .pic { width: 100%; height: 100%; background: center / cover no-repeat; }
+    .solo { position: absolute; left: 60px; top: 620px; opacity: 0; }
+    .skel { height: 100%; padding: 34px 38px; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 34px; margin-bottom: 22px; }
+    .skel i { display: block; height: 16px; margin-bottom: 16px; border-radius: 8px; background: #E4E1EA; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--blue) 22%, #FFFFFF); }
+
+    .tally { position: absolute; left: 120px; top: 520px; display: flex; gap: 12px; }
+    .tally-i { opacity: 0; }
+    .duo { position: absolute; left: 120px; top: 680px; width: 840px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; opacity: 0; }
+    .duo-cell { display: grid; justify-items: start; gap: 30px; opacity: 0; }
+    .duo-n { grid-column: 1 / -1; margin-top: 70px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--soft); }
+    .duo-n b { color: var(--ink); font-weight: 600; }
+    .pair { position: absolute; left: 120px; top: 760px; }
+    .pair small { display: block; font-size: 40px; font-weight: 500; letter-spacing: -.03em; margin-bottom: 6px; opacity: 0; }
+    .pair .t { opacity: 0; }
+    .state { position: absolute; left: 120px; top: 500px; opacity: 0; }
+    .state small { display: block; font-size: 46px; font-weight: 500; line-height: 1.26; letter-spacing: -.03em; }
+    .state .t { margin-top: 0; }
+
+    .grid { position: absolute; opacity: 0; }
+    .grid u { position: absolute; background: var(--blue); }
+    .num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 18px 34px; background: var(--ground); text-align: center; opacity: 0; }
+    .num b { display: block; font-size: 120px; font-weight: 500; line-height: 1; white-space: nowrap; }
+    .num small { display: block; font-size: 24px; font-weight: 500; letter-spacing: 0; margin-top: 6px; }
+    .num.badge { padding: 30px 46px 26px; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .4); }
+    .num.badge small { font-size: 30px; margin-top: 12px; }
+
+    .wall-top { position: absolute; left: 0; top: 0; width: 1080px; height: 1150px; overflow: hidden; opacity: 0; }
+    video.wall-video { position: absolute; left: 0; top: 0; width: 1080px; height: 1150px; object-fit: cover; }
+    .full { position: absolute; inset: 0; }
+    .full .pic { width: 100%; height: 100%; background: center / cover no-repeat; }
+    video.full-video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .tilt { position: absolute; left: -500px; top: -260px; transform: rotate(-14deg); }
+    .bricks { display: grid; grid-template-columns: repeat(5, 400px); gap: 20px; }
+    .brick { height: 250px; border-radius: 14px; padding: 22px 24px; display: flex; align-items: flex-end; font-size: 36px; line-height: 1.1; letter-spacing: -.03em; }
+    .b0 { background: var(--blue); color: #FFFFFF; } .b1 { background: #F6F4F9; color: #0D0B10; } .b2 { background: #25232B; color: #F6F4F9; } .b3 { background: #D5D1DD; color: #0D0B10; }
+    .b4 { background: color-mix(in srgb, var(--blue) 55%, #000000); color: #FFFFFF; }
+    .under { position: absolute; left: 120px; top: 1230px; }
+    .under .t { line-height: 1.28; min-height: 1.28em; }
+    .under .sq { opacity: 0; }
+
+    .sign { position: absolute; left: 120px; top: 840px; }
+    .sign .sq { opacity: 0; }
+    .sign-tag { position: absolute; left: 124px; top: 1070px; transform-origin: 0 50%; font-size: 40px; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; opacity: 0; }
+    .sign-tag small { display: block; font-size: 40px; color: var(--soft); }
+    #wipe { position: absolute; left: 0; top: -1920px; width: 1080px; height: 1920px; background: var(--blue); z-index: 9; }
+    #after { position: absolute; inset: 0; background: var(--light); opacity: 0; z-index: 8; }{{LANDSCAPE}}
+  </style>
+</head>
+<body>
+  <div id="pulse-reel" data-composition-id="pulse-reel" data-start="0" data-duration="{{DURATION}}" data-width="{{W}}" data-height="{{H}}">
+{{SCENES}}
+    <div id="after"></div>
+    <div id="wipe"></div>
+{{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.text !== undefined) {
+        // Typing: the element shows as many characters as the playhead has reached.
+        var el = document.querySelector(a.sel), o = { n: 0 };
+        tl.to(o, { n: a.text.length, duration: a.d, ease: 'none', onUpdate: function() { el.textContent = a.text.slice(0, Math.round(o.n)); } }, a.t);
+      } else if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#pulse-reel', { opacity: 1 }, plan.duration);
+    window.__timelines['pulse-reel'] = tl;
+  </script>
+</body>
+</html>

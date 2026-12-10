@@ -1,0 +1,165 @@
+{
+  "language": "zh-CN",
+  "colors": {
+    "dark": "#141414",
+    "light": "#F7F7F7",
+    "accent": "#214FFD"
+  },
+  "brand": "YouMind",
+  "logo": {
+    "wordmark": "assets/brand/youmind-logo.svg",
+    "mark": "assets/brand/youmind-mark.svg"
+  },
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1,
+    "beats": []
+  },
+  "scenes": [
+    {
+      "kind": "stat",
+      "seconds": 2.19,
+      "ground": "light",
+      "value": "3分52秒",
+      "label": "3 份报告进，8 页 PPT 出。"
+    },
+    {
+      "kind": "hello",
+      "seconds": 1.26,
+      "ground": "light",
+      "word": "认识"
+    },
+    {
+      "kind": "lines",
+      "seconds": 1.5,
+      "ground": "light",
+      "lines": [
+        "为学习和创作",
+        "而生的",
+        "AI 工作室。"
+      ]
+    },
+    {
+      "kind": "lines",
+      "seconds": 1.26,
+      "ground": "light",
+      "lines": [
+        "随手",
+        "保存",
+        "一切"
+      ]
+    },
+    {
+      "kind": "roll",
+      "seconds": 4.51,
+      "ground": "light",
+      "header": {
+        "label": "随手保存",
+        "title": "一切"
+      },
+      "items": [
+        { "name": "网页", "icon": "web" },
+        { "name": "播客", "icon": "podcast" },
+        { "name": "PDF", "icon": "pdf" },
+        { "name": "你的笔记", "icon": "note" },
+        { "name": "YouTube", "icon": "youtube" },
+        { "name": "小红书", "icon": "xiaohongshu" },
+        { "name": "抖音", "icon": "douyin" },
+        { "name": "B 站", "icon": "bilibili" },
+        { "name": "TikTok", "icon": "tiktok" },
+        { "name": "Instagram", "icon": "instagram" },
+        { "name": "X", "icon": "x" },
+        { "name": "Reddit", "icon": "reddit" }
+      ],
+      "tile": "YouMind",
+      "at": [6.46, 6.96, 7.21, 7.46, 7.71, 7.96, 8.21, 8.46, 8.71, 8.96, 9.22, 9.47, 9.72]
+    },
+    {
+      "kind": "cards",
+      "seconds": 3.51,
+      "header": {
+        "label": "基于你自己的",
+        "title": "资料提问"
+      },
+      "cards": [
+        { "image": "assets/sample/card-01.jpg" },
+        { "image": "assets/sample/card-02.jpg" },
+        { "image": "assets/sample/card-03.jpg" },
+        { "image": "assets/sample/card-04.jpg" },
+        { "image": "assets/sample/card-05.jpg" },
+        { "image": "assets/sample/card-06.jpg" },
+        { "image": "assets/sample/card-07.jpg" },
+        { "image": "assets/sample/card-08.jpg" },
+        { "image": "assets/sample/card-09.jpg" },
+        { "image": "assets/sample/card-10.jpg" }
+      ],
+      "at": [12.48, 12.73, 12.98, 13.23, 13.48, 13.73, 13.98]
+    },
+    {
+      "kind": "pair",
+      "seconds": 1.51,
+      "label": "把好用的方法",
+      "word": "变成技能"
+    },
+    {
+      "kind": "list",
+      "seconds": 4.26,
+      "header": {
+        "label": "导出",
+        "title": "11 种格式"
+      },
+      "items": [
+        { "name": "PDF", "icon": "pdf" },
+        { "name": "Word", "icon": "word" },
+        { "name": "Markdown", "icon": "md" },
+        { "name": "PPTX", "icon": "ppt" },
+        { "name": "HTML 网页", "icon": "html" },
+        { "name": "MP4 视频", "icon": "video" },
+        { "name": "SRT 字幕", "icon": "srt" },
+        { "name": "图片", "icon": "image" },
+        { "name": "图文卡片", "icon": "card" },
+        { "name": "公众号", "icon": "wechat" },
+        { "name": "X 文章", "icon": "x" }
+      ],
+      "at": [16.24, 16.74, 17.24, 17.74, 18.25, 18.75],
+      "pairs": true
+    },
+    {
+      "kind": "count",
+      "seconds": 4.02,
+      "values": [
+        "0:01",
+        "0:02",
+        "0:04",
+        "0:07",
+        "0:15",
+        "0:29",
+        "0:58",
+        "1:56",
+        "3:52"
+      ],
+      "unit": "用时",
+      "final": {
+        "value": "3分52秒",
+        "label": "实际用时"
+      },
+      "at": [20.0, 20.25, 20.5, 20.75, 21.01, 21.26, 21.51, 21.76, 22.01, 22.26]
+    },
+    {
+      "kind": "wall",
+      "seconds": 3.76,
+      "lines": [
+        "大胆创作。",
+        "不止于学。"
+      ],
+      "media": "assets/sample/wall.mp4"
+    },
+    {
+      "kind": "sign",
+      "seconds": 3.42,
+      "name": "YouMind",
+      "tagline": "为学习和创作而生的 AI 工作室",
+      "url": "youmind.com"
+    }
+  ]
+}
