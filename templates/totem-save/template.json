@@ -1,0 +1,26 @@
+{
+  "language": "zh-TW",
+  "colors": {
+    "ground": "#D9D8D3",
+    "ink": "#141414",
+    "accent": "#0F9F78"
+  },
+  "brand": "YouMind",
+  "logo": {
+    "wordmark": "assets/brand/youmind-logo.svg",
+    "mark": "assets/brand/youmind-mark.svg"
+  },
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1
+  },
+  "url": "youmind.com",
+  "hook": ["報告前一晚，", "我衝進了*自己的簡報*"],
+  "slide": {
+    "title": "年度專案報告",
+    "subtitle": "團隊合作　共創雙贏",
+    "points": ["專案背景", "執行進度", "遇到的問題", "下一步"],
+    "tag": "重點！"
+  },
+  "end": ["簡報，", "*原地復活*。"]
+}
