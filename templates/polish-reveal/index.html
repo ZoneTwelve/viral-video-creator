@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Polish reveal</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/vendor/noto-sans-tc/noto-sans-tc.css">
+  <style>
+    @font-face { font-family: 'Reveal'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --ground: #141414; --ink: #F7F7F7; --accent: #EC0004; --f: 'Reveal', 'Noto Sans TC', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #polish-reveal { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--f); font-weight: 800; letter-spacing: -.035em; }
+    .scene { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .scene em { font-style: normal; color: var(--accent); }
+    .t { white-space: nowrap; line-height: 1.12; }
+    .lines { text-align: center; }
+    /* Words live in the band every platform leaves clear above its action rail: 288–840 px down, centred. */
+    .band { position: absolute; left: 0; right: 0; top: 288px; height: 552px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .fill { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    .pic { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; margin: 0 auto; }
+
+    /* Hook: the lines at the top of the band, the deck scrolling by in a window under them. */
+    .head { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    .view { position: absolute; left: 0; right: 0; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); }
+    .reel { position: absolute; left: 0; width: 1080px; }
+    .slide { position: absolute; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+
+    /* Close-up: a crop of the picture filling the frame. */
+    .full { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Before: the tag a quarter of the way down, the slide whole under it; the shade draws it into the dark. */
+    .tag { position: absolute; left: 0; right: 0; text-align: center; }
+    .bs { position: absolute; }
+    .shot { width: 100%; height: 100%; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+    .shade { position: absolute; inset: 0; background: var(--ground); opacity: 0; }
+
+    /* Drop: the lockup (lines over the wordmark) in the band, the slides under it. */
+    .top { opacity: 0; justify-content: flex-start; }
+    .top .t { line-height: 1.08; }
+    .sig { margin-top: 26px; }
+    .sig small { display: block; margin-top: 8px; font-size: 30px; font-weight: 500; letter-spacing: -.01em; color: color-mix(in srgb, var(--ink) 62%, var(--ground)); }
+    .card { position: absolute; opacity: 0; }
+    .card .in { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: #FFFFFF; }
+    /* A drawn slide: a title over grey bars. */
+    .skel { width: 100%; height: 100%; padding: 6% 7%; background: #FFFFFF; color: #141414; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 44px; margin-bottom: 30px; }
+    .skel i { display: block; height: 18px; margin-bottom: 20px; border-radius: 9px; background: #E4E2E6; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--accent) 24%, #FFFFFF); }
+    .wash { position: absolute; inset: 0; opacity: 0; }
+    .wash.white { background: var(--ink); }
+    .wash.burst { background: radial-gradient(circle at 50% 52%, #FFFFFF 0%, rgba(255, 255, 255, .85) 22%, rgba(255, 255, 255, 0) 70%); }
+    .wash.accent { background: radial-gradient(circle at 50% 52%, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 34%, transparent 76%); }
+  </style>
+</head>
+<body>
+  <div id="polish-reveal" data-composition-id="polish-reveal" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+<div id="s0" class="clip scene" data-start="0" data-duration="4.684" data-track-index="1"><span class="head"><span class="lines"><span class="t" style="font-size:97px">換個配色</span><span class="t" style="font-size:97px"><em>救不了</em>你的簡報</span></span></span><span class="view" style="top:557px;height:743px"><span class="reel" id="s0-reel" data-layout-allow-overflow style="top:44px"><span class="slide" style="left:104px;top:0px;width:873px;height:655px"><span class="pic" style="background-image:url(&quot;assets/sample/ugly-04.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span><span class="slide" style="left:104px;top:703px;width:873px;height:655px"><span class="pic" style="background-image:url(&quot;assets/sample/ugly-02.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span><span class="slide" style="left:104px;top:1406px;width:873px;height:655px"><span class="pic" style="background-image:url(&quot;assets/sample/ugly-09.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span></span></div>
+<div id="s1" class="clip scene" data-start="4.684" data-duration="2.006" data-track-index="1"><span class="full" data-layout-allow-overflow><span id="s1-z" class="pic" style="background-image:url(&quot;assets/sample/ugly-05.jpg&quot;);background-position:88% 30%;transform-origin:88% 30%"></span></span></div>
+<div id="s2" class="clip scene" data-start="6.69" data-duration="5.419" data-track-index="1"><span class="fill" id="s2-box"><span class="tag" style="top:360px"><span class="lines"><span class="t" style="font-size:120px">Before</span></span></span><span class="bs" id="s2-s" style="left:40px;top:543px;width:1000px;height:746px"><span class="shot" id="s2-g"><span class="pic" style="background-image:url(&quot;assets/sample/ugly-01.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="shade" id="s2-sh"></span></span></div>
+<div id="s3" class="clip scene" data-start="12.109" data-duration="4.891" data-track-index="1"><span class="card" id="s3-c0" style="left:20px;top:690px;width:1040px;height:582px"><span class="in" id="s3-c0i"><span id="s3-c0p" class="pic" style="background-image:url(&quot;assets/sample/good-C.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="card" id="s3-c1" style="left:20px;top:689px;width:1040px;height:585px"><span class="in" id="s3-c1i"><span id="s3-c1p" class="pic" style="background-image:url(&quot;assets/sample/good-A.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="card" id="s3-c2" style="left:20px;top:689px;width:1040px;height:585px"><span class="in" id="s3-c2i"><span id="s3-c2p" class="pic" style="background-image:url(&quot;assets/sample/good-E.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="card" id="s3-c3" style="left:20px;top:689px;width:1040px;height:585px"><span class="in" id="s3-c3i"><span id="s3-c3p" class="pic" style="background-image:url(&quot;assets/sample/good-B.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="card" id="s3-c4" style="left:20px;top:689px;width:1040px;height:585px"><span class="in" id="s3-c4i"><span id="s3-c4p" class="pic" style="background-image:url(&quot;assets/sample/good-D.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="card" id="s3-c5" style="left:20px;top:689px;width:1040px;height:585px"><span class="in" id="s3-c5i"><span id="s3-c5p" class="pic" style="background-image:url(&quot;assets/sample/good-F.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="card" id="s3-c6" style="left:20px;top:690px;width:1040px;height:582px"><span class="in" id="s3-c6i"><span id="s3-c6p" class="pic" style="background-image:url(&quot;assets/sample/good-G.jpg&quot;);background-position:50% 50%;transform-origin:50% 50%"></span></span></span><span class="band top" id="s3-top" style="top:360px;height:252px"><span id="s3-topi"><span class="lines"><span class="t" style="font-size:120px">Try this</span></span></span><span class="sig"><span class="logo" style="width:566px;height:96px;-webkit-mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;);mask-image:url(&quot;assets/brand/youmind-logo.svg&quot;)"></span></span></span><span class="wash white" id="s3-white"></span><span class="wash burst" id="s3-burst"></span><span class="wash accent" id="s3-accent"></span></div>
+<audio id="music" class="clip" src="assets/sample/music.m4a" data-start="0" data-duration="17" data-track-index="5" data-volume="1" preload="auto"></audio>
+  </div>
+  <script>
+    var plan = {"duration":17,"steps":[{"sel":"#s0-reel","t":0.036,"to":{"y":-1406},"d":4.648,"from":{"y":0},"ease":"none"},{"sel":"#s1-z","t":4.684,"to":{"scale":1.08},"d":2.006,"from":{"scale":1},"ease":"none"},{"sel":"#s2-box","t":6.69,"to":{"opacity":1},"d":0.3,"from":{"opacity":0},"ease":"power2.out"},{"sel":"#s2-s","t":6.69,"to":{"scale":1.06},"d":2.985,"from":{"scale":0.96},"ease":"none"},{"sel":"#s2-g","t":9.675,"to":{"filter":"grayscale(1) brightness(0.82)"}},{"sel":"#s2-box","t":11.804,"to":{"scale":0.84},"d":0.305,"from":{"scale":1},"ease":"none"},{"sel":"#s2-sh","t":11.804,"to":{"opacity":0.9},"d":0.305,"from":{"opacity":0},"ease":"none"},{"sel":"#s3-c0","t":12.109,"to":{"opacity":1}},{"sel":"#s3-c0i","t":12.109,"to":{"scale":1},"d":0.18,"from":{"scale":1.16},"ease":"power3.out"},{"sel":"#s3-white","t":12.109,"to":{"opacity":1}},{"sel":"#s3-top","t":12.109,"to":{"opacity":1}},{"sel":"#s3-topi","t":12.109,"to":{"scale":1},"d":0.16,"from":{"scale":1.08},"ease":"power3.out"},{"sel":"#s3-white","t":12.136,"to":{"opacity":0},"d":0.066,"ease":"power2.out"},{"sel":"#s3-c0p","t":12.413,"to":{"scale":1.06},"d":0.14,"from":{"scale":1},"ease":"power3.out"},{"sel":"#s3-c0","t":12.718,"to":{"opacity":0}},{"sel":"#s3-c1","t":12.718,"to":{"opacity":1}},{"sel":"#s3-c1i","t":12.718,"to":{"x":0,"filter":"blur(0px)"},"d":0.1,"from":{"x":760,"filter":"blur(12px)"},"ease":"power3.out"},{"sel":"#s3-c1p","t":13.023,"to":{"scale":1.06},"d":0.14,"from":{"scale":1},"ease":"power3.out"},{"sel":"#s3-c1","t":13.336,"to":{"opacity":0}},{"sel":"#s3-c2","t":13.336,"to":{"opacity":1}},{"sel":"#s3-c2i","t":13.336,"to":{"x":0,"filter":"blur(0px)"},"d":0.1,"from":{"x":-760,"filter":"blur(12px)"},"ease":"power3.out"},{"sel":"#s3-c2","t":13.937,"to":{"opacity":0}},{"sel":"#s3-c3","t":13.937,"to":{"opacity":1}},{"sel":"#s3-c3i","t":13.937,"to":{"scale":1,"filter":"blur(0px)"},"d":0.12,"from":{"scale":1.35,"filter":"blur(16px)"},"ease":"power2.out"},{"sel":"#s3-burst","t":13.937,"to":{"opacity":1}},{"sel":"#s3-burst","t":13.969,"to":{"opacity":0},"d":0.066,"ease":"power2.out"},{"sel":"#s3-c3","t":14.546,"to":{"opacity":0}},{"sel":"#s3-c4","t":14.546,"to":{"opacity":1}},{"sel":"#s3-c4","t":15.155,"to":{"opacity":0}},{"sel":"#s3-c5","t":15.155,"to":{"opacity":1}},{"sel":"#s3-c5i","t":15.155,"to":{"x":0,"filter":"blur(0px)"},"d":0.1,"from":{"x":760,"filter":"blur(12px)"},"ease":"power3.out"},{"sel":"#s3-c5","t":15.769,"to":{"opacity":0}},{"sel":"#s3-c6","t":15.769,"to":{"opacity":1}},{"sel":"#s3-white","t":15.769,"to":{"opacity":1}},{"sel":"#s3-white","t":15.802,"to":{"opacity":0},"d":0.066,"ease":"power2.out"},{"sel":"#s3-c6","t":16.374,"to":{"opacity":0}},{"sel":"#s3-accent","t":16.374,"to":{"opacity":1}},{"sel":"#s3-accent","t":16.436,"to":{"opacity":0},"d":0.066,"ease":"power2.out"}]};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#polish-reveal', { opacity: 1 }, plan.duration);
+    window.__timelines['polish-reveal'] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080,initial-scale=1">
+  <title>Polish reveal</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="{{CJK_CSS}}">
+  <style>
+    @font-face { font-family: 'Reveal'; src: url('assets/fonts/Inter.ttf'); font-weight: 100 900; }
+    :root { --ground: {{GROUND}}; --ink: {{INK}}; --accent: {{ACCENT}}; --f: 'Reveal', '{{CJK_FAMILY}}', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+    #polish-reveal { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--f); font-weight: 800; letter-spacing: -.035em; }
+    .scene { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); }
+    /* Low specificity on purpose: any class below may choose its own display. */
+    :where(.scene) span { display: block; }
+    .scene em { font-style: normal; color: var(--accent); }
+    .t { white-space: nowrap; line-height: 1.12; }
+    .lines { text-align: center; }
+    /* Words live in the band every platform leaves clear above its action rail: 288–840 px down, centred. */
+    .band { position: absolute; left: 0; right: 0; top: 288px; height: 552px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .fill { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    .pic { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; }
+    .logo { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; margin: 0 auto; }
+
+    /* Hook: the lines at the top of the band, the deck scrolling by in a window under them. */
+    .head { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    .view { position: absolute; left: 0; right: 0; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); }
+    .reel { position: absolute; left: 0; width: 1080px; }
+    .slide { position: absolute; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+
+    /* Close-up: a crop of the picture filling the frame. */
+    .full { position: absolute; inset: 0; overflow: hidden; }
+
+    /* Before: the tag a quarter of the way down, the slide whole under it; the shade draws it into the dark. */
+    .tag { position: absolute; left: 0; right: 0; text-align: center; }
+    .bs { position: absolute; }
+    .shot { width: 100%; height: 100%; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+    .shade { position: absolute; inset: 0; background: var(--ground); opacity: 0; }
+
+    /* Drop: the lockup (lines over the wordmark) in the band, the slides under it. */
+    .top { opacity: 0; justify-content: flex-start; }
+    .top .t { line-height: 1.08; }
+    .sig { margin-top: 26px; }
+    .sig small { display: block; margin-top: 8px; font-size: 30px; font-weight: 500; letter-spacing: -.01em; color: color-mix(in srgb, var(--ink) 62%, var(--ground)); }
+    .card { position: absolute; opacity: 0; }
+    .card .in { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: #FFFFFF; }
+    /* A drawn slide: a title over grey bars. */
+    .skel { width: 100%; height: 100%; padding: 6% 7%; background: #FFFFFF; color: #141414; letter-spacing: -.02em; }
+    .skel b { display: block; font-size: 44px; margin-bottom: 30px; }
+    .skel i { display: block; height: 18px; margin-bottom: 20px; border-radius: 9px; background: #E4E2E6; }
+    .skel i:nth-of-type(3n) { width: 62%; } .skel i:nth-of-type(4n) { width: 84%; background: color-mix(in srgb, var(--accent) 24%, #FFFFFF); }
+    .wash { position: absolute; inset: 0; opacity: 0; }
+    .wash.white { background: var(--ink); }
+    .wash.burst { background: radial-gradient(circle at 50% 52%, #FFFFFF 0%, rgba(255, 255, 255, .85) 22%, rgba(255, 255, 255, 0) 70%); }
+    .wash.accent { background: radial-gradient(circle at 50% 52%, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 34%, transparent 76%); }
+  </style>
+</head>
+<body>
+  <div id="polish-reveal" data-composition-id="polish-reveal" data-start="0" data-duration="{{DURATION}}" data-width="1080" data-height="1920">
+{{SCENES}}
+{{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    plan.steps.forEach(function(a) {
+      if (a.from) tl.fromTo(a.sel, a.from, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else if (a.d) tl.to(a.sel, Object.assign({ duration: a.d, ease: a.ease || 'power3.out' }, a.to), a.t);
+      else tl.set(a.sel, a.to, a.t);
+    });
+    tl.set('#polish-reveal', { opacity: 1 }, plan.duration);
+    window.__timelines['polish-reveal'] = tl;
+  </script>
+</body>
+</html>

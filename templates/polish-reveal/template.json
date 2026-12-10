@@ -1,0 +1,37 @@
+{
+  "language": "zh-TW",
+  "colors": {
+    "ground": "#141414",
+    "ink": "#F7F7F7",
+    "accent": "#EC0004"
+  },
+  "brand": "YouMind",
+  "logo": {
+    "wordmark": "assets/brand/youmind-logo.svg"
+  },
+  "music": {
+    "file": "assets/sample/music.m4a",
+    "volume": 1
+  },
+  "hook": ["換個配色", "*救不了*你的簡報"],
+  "deck": [
+    { "image": "assets/sample/ugly-04.jpg" },
+    { "image": "assets/sample/ugly-02.jpg" },
+    { "image": "assets/sample/ugly-09.jpg" }
+  ],
+  "close": { "image": "assets/sample/ugly-05.jpg", "focus": [88, 30] },
+  "before": { "tag": "Before", "image": "assets/sample/ugly-01.jpg" },
+  "drop": {
+    "lines": ["Try this"],
+    "logo": 96,
+    "cards": [
+      { "image": "assets/sample/good-C.jpg" },
+      { "image": "assets/sample/good-A.jpg" },
+      { "image": "assets/sample/good-E.jpg" },
+      { "image": "assets/sample/good-B.jpg" },
+      { "image": "assets/sample/good-D.jpg" },
+      { "image": "assets/sample/good-F.jpg" },
+      { "image": "assets/sample/good-G.jpg" }
+    ]
+  }
+}
