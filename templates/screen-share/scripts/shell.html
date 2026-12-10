@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920,initial-scale=1">
+  <title>{{TITLE}}</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    /* Traditional Chinese UI text uses the Mac's own PingFang TC (as the product does); Latin uses the system UI face. */
+    @font-face { font-family: 'UI TC'; src: local('PingFangTC-Regular'), local('PingFang TC Regular'); font-weight: 100 450; }
+    @font-face { font-family: 'UI TC'; src: local('PingFangTC-Medium'), local('PingFang TC Medium'); font-weight: 451 550; }
+    @font-face { font-family: 'UI TC'; src: local('PingFangTC-Semibold'), local('PingFang TC Semibold'); font-weight: 551 900; }
+    :root { --ui: system-ui, -apple-system, 'UI TC', sans-serif; --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E9E9EC; }
+    #ss { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #E9E9EC; font-family: var(--ui); color: #1F1F22; -webkit-font-smoothing: antialiased; }
+    #shake, #cam, #win { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .ic { display: block; flex: none; width: 18px; height: 18px; }
+
+    /* Browser chrome: one address pill, no tabs, no OS menu bar. */
+    .bbar { position: absolute; left: 0; top: 0; width: 1920px; height: 52px; background: #ECECEE; }
+    .bb-l { position: absolute; left: 22px; top: 16px; display: flex; gap: 18px; color: #8C8C92; }
+    .bb-l .ic { width: 20px; height: 20px; }
+    .bb-url { position: absolute; left: 660px; top: 10px; width: 600px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9px; background: #F8F8F9; color: #3E3E44; font-size: 15px; letter-spacing: .01em; }
+    .bb-url .ic { width: 14px; height: 14px; color: #8C8C92; }
+    .bb-r { position: absolute; right: 22px; top: 16px; display: flex; gap: 18px; color: #8C8C92; }
+    .bb-r .ic { width: 20px; height: 20px; }
+    .page { position: absolute; left: 8px; top: 52px; width: 1904px; height: 1020px; overflow: hidden; border-radius: 10px; background: #F6F6F7; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05); }
+
+    /* Pointer and click ripple, in window pixels (they zoom with the camera, like a real recording). */
+    #cursor { position: absolute; left: 0; top: 0; z-index: 50; width: 26px; height: 38px; margin: -2px 0 0 -3px; opacity: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'%3E%3Cpath d='M3 2v28l7-6.8 4.9 10.8 4.7-2.1-4.8-10.6H24Z' fill='%23111' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / contain no-repeat; }
+    #ripple { position: absolute; left: 0; top: 0; z-index: 49; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 3px solid rgba(47, 107, 234, .9); border-radius: 50%; opacity: 0; }
+
+    /* Camera bubble: a round slot in a corner; stills fill it. */
+    #bubble { position: absolute; left: {{BUB_X}}px; top: {{BUB_Y}}px; z-index: 60; width: {{BUB_D}}px; height: {{BUB_D}}px; }
+    .bub-ring { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #D9D4CC; box-shadow: 0 12px 34px rgba(0, 0, 0, .30), 0 2px 6px rgba(0, 0, 0, .18), 0 0 0 3px #FFFFFF; }
+    .bub-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+
+    /* Burned-in captions. */
+    .cap { position: absolute; left: {{CAP_L}}px; width: {{CAP_W}}px; bottom: {{CAP_B}}px; z-index: 70; display: flex; justify-content: center; }
+    .cap span { display: block; max-width: {{CAP_MAX}}px; padding: 8px 24px 10px; border-radius: 14px; background: rgba(17, 17, 21, .82); color: #FFFFFF; font-family: var(--ui); font-size: {{CAP_SIZE}}px; font-weight: 600; line-height: 1.32; letter-spacing: .01em; text-align: center; white-space: nowrap; }
+
+    /* End card. */
+    #endcard { position: absolute; left: 0; top: 0; z-index: 55; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; background: #FFFFFF; opacity: 0; }
+    .end-logo { width: 560px; height: 95px; color: #111114; }
+    .end-logo svg { width: 100%; height: 100%; }
+    .end-url { font-size: 34px; letter-spacing: .02em; color: #55555C; }
+    .end-sub { margin-top: -10px; display: flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; background: #F1F3F8; color: #2F6BEA; font-size: 26px; }
+    .end-sub .ic { width: 24px; height: 24px; }
+
+    #fx-flash { position: absolute; left: 0; top: 0; z-index: 58; width: 1920px; height: 1080px; background: #FFFFFF; opacity: 0; }
+    .ffw { position: absolute; z-index: 45; display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: rgba(17, 17, 21, .82); color: #FFFFFF; font-size: 22px; font-weight: 600; opacity: 0; }
+    .ffw .ic { width: 22px; height: 22px; }
+{{APP_CSS}}
+  </style>
+</head>
+<body>
+  <div id="ss" data-composition-id="screen-share" data-start="0" data-duration="{{DURATION}}" data-width="1920" data-height="1080">
+    <div id="shake">
+      <div id="cam">
+        <div id="win">
+          <div class="bbar">
+            <div class="bb-l">{{IC:sidebar}}{{IC:back}}{{IC:fwd}}{{IC:reload}}</div>
+            <div class="bb-url">{{IC:lock}}<span>{{URL}}</span></div>
+            <div class="bb-r">{{IC:share}}{{IC:more}}</div>
+          </div>
+          <div class="page" id="page">
+{{SCREENS}}
+          </div>
+{{OVER_WIN}}
+          <div id="ripple"></div>
+          <div id="cursor"></div>
+        </div>
+      </div>
+    </div>
+{{OVER_FRAME}}
+    <div id="endcard">
+      <div class="end-logo">{{LOGO}}</div>
+      <div class="end-url">{{END_URL}}</div>
+{{END_SUB}}
+    </div>
+    <div id="fx-flash"></div>{{PUPPET}}
+    <div id="bubble"><div class="bub-ring">
+{{BUBBLE}}
+    </div></div>
+{{CAPTIONS}}
+{{AUDIO}}
+  </div>
+  <script>
+    var plan = {{PLAN}};
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    function q(s) { return document.querySelector(s); }
+    function clockText(v) { v = Math.max(0, Math.floor(v)); var m = Math.floor(v / 60), s = v % 60; return m ? m + 'm ' + s + 's' : s + 's'; }
+    function dynText(a, now) {
+      var out = a.init;
+      for (var i = 0; i < a.segs.length; i++) {
+        var g = a.segs[i];
+        if (now < g.t0) break;
+        var p = g.t1 > g.t0 ? Math.min(1, (now - g.t0) / (g.t1 - g.t0)) : 1;
+        if (g.type === 'text') out = g.value;
+        else if (g.type === 'clock') out = g.fmt.replace('{t}', clockText(g.a + (g.b - g.a) * p));
+        else if (g.type === 'type') { var ch = Array.from(g.value); out = ch.slice(0, Math.round(p * ch.length)).join(''); }
+      }
+      return out;
+    }
+    tl.set('#cam', { transformOrigin: '0 0' }, 0);
+    plan.steps.forEach(function(a) {
+      if (a.k === 'ft') tl.fromTo(a.s, a.f, Object.assign({ duration: a.d, ease: a.e || 'power2.out', immediateRender: a.ir !== undefined ? a.ir : false }, a.v), a.t);
+      else if (a.k === 'to') tl.to(a.s, Object.assign({ duration: a.d, ease: a.e || 'power2.inOut' }, a.v), a.t);
+      else if (a.k === 'set') tl.set(a.s, a.v, a.t);
+      else if (a.k === 'dyn') {
+        var el = q(a.s), o = { n: 0 };
+        if (!a.init) a.init = el.textContent;
+        tl.fromTo(o, { n: 0 }, { n: 1, duration: Math.max(0.001, a.t1 - a.t0), ease: 'none', immediateRender: false,
+          onUpdate: function() { el.textContent = dynText(a, a.t0 + this.time()); } }, a.t0);
+      }
+    });
+    tl.set('#ss', { opacity: 1 }, plan.duration);
+    window.__timelines['screen-share'] = tl;
+  </script>
+</body>
+</html>
